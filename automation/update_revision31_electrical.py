@@ -129,11 +129,15 @@ def rewrite_electrical_svg(floor, points):
         number = f'{point_number(point_id):03d}'
         x = 183.5 + (point['x_m'] - 6.0) * 115.0
         y = 1660.0 - point['y_m'] * 115.0
+        # Stacked controls and lights share a horizontal location. Use
+        # concentric markers to keep each type visible at its true position.
+        depth = sum(abs(px-x) < 1 and abs(py-y) < 1 for px, py in positions.values())
+        radius = max(2, 8 - 3 * depth)
         positions[point_id] = (x, y)
         color = COLORS.get(point['type'], '#777b85')
         title = escape(f"{point_id} / {point.get('purpose', '')} / {point['height_aff_m']:.2f}m")
         plan.append(
-            f'<circle cx="{compact_number(x)}" cy="{compact_number(y)}" r="8" fill="{color}" '
+            f'<circle cx="{compact_number(x)}" cy="{compact_number(y)}" r="{radius}" fill="{color}" '
             f'stroke="#fff" stroke-width="2"><title>{title}</title></circle>'
         )
 
@@ -154,7 +158,7 @@ def rewrite_electrical_svg(floor, points):
     fallback_labels = 0
     offsets = [(10, -7), (10, 22), (-34, -7), (-34, 22), (-12, -20),
                (-12, 35), (16, -20), (-40, 35), (10, -35), (-34, -35),
-               (10, 42), (-34, 42)]
+               (10, 42), (-34, 42), (-44, 6), (16, 6), (-45, 30), (17, 30)]
     for point in point_rows:
         point_id = point['id']
         number = f'{point_number(point_id):03d}'
