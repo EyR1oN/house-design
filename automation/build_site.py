@@ -20,6 +20,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 from build_viewer import ROOT, MARKER, read_asset, validate_glb
+from open_stair_exit_viewer import read_glb, write_glb
 
 FIRST_PERSON_MARKER = '__FIRST_PERSON_SCRIPT__'
 
@@ -114,23 +115,57 @@ def make_pdf(output, views, image_paths, info, site_url):
     c.save()
 
 
+def mobile_model(raw):
+    """Limit texture memory on phones without changing geometry or material slots."""
+    doc, binary = read_glb(raw)
+    images = {img['bufferView']: img for img in doc.get('images', [])}
+    packed = bytearray()
+    for index, view in enumerate(doc['bufferViews']):
+        start = view.get('byteOffset', 0)
+        chunk = memoryview(binary)[start:start + view['byteLength']]
+        if index in images:
+            with Image.open(io.BytesIO(chunk)) as im:
+                if max(im.size) > 640:
+                    im.thumbnail((640, 640), Image.Resampling.LANCZOS)
+                    out = io.BytesIO()
+                    if images[index]['mimeType'] == 'image/jpeg':
+                        im.convert('RGB').save(out, 'JPEG', quality=86)
+                    else:
+                        im.save(out, 'PNG')
+                        images[index]['mimeType'] = 'image/png'
+                    chunk = out.getvalue()
+        packed.extend(b'\0' * (-len(packed) % 4))
+        view.update(byteOffset=len(packed), byteLength=len(chunk))
+        packed.extend(chunk)
+    return write_glb(doc, bytes(packed))
+
+
+def save_model(output, floor, raw):
+    digest = sha(raw)
+    parts = []
+    step = 24 * 1024 * 1024
+    for index, offset in enumerate(range(0, len(raw), step)):
+        name = f'models/floor-{floor}-{digest[:12]}-{index:02d}.gz'
+        (output / name).write_bytes(gzip.compress(raw[offset:offset + step], compresslevel=6, mtime=0))
+        parts.append(name)
+    return {'parts': parts, 'bytes': len(raw), 'sha256': digest}
+
+
 def build(output, site_url):
     output.mkdir(parents=True, exist_ok=True)
     (output / 'models').mkdir(exist_ok=True)
     (output / 'photos').mkdir(exist_ok=True)
     info = metadata()
-    data = {'models': {}, 'photos': []}
+    data = {'models': {}, 'mobile': {}, 'photos': []}
     for floor in (1, 2, 3):
         path = ROOT / f'House_Browser_Viewer/House_Floor_{floor}.glb'
         raw = read_asset(path)
         validate_glb(raw, path)
-        digest = sha(raw)
-        parts = []
-        for index, offset in enumerate(range(0, len(raw), 24 * 1024 * 1024)):
-            name = f'models/floor-{floor}-{digest[:12]}-{index:02d}.gz'
-            (output / name).write_bytes(gzip.compress(raw[offset:offset + 24 * 1024 * 1024], compresslevel=6, mtime=0))
-            parts.append(name)
-        data['models'][str(floor)] = {'parts': parts, 'bytes': len(raw), 'sha256': digest}
+        data['models'][str(floor)] = save_model(output, floor, raw)
+        if floor in (1, 2):
+            phone = mobile_model(raw)
+            validate_glb(phone, path)
+            data['mobile'][str(floor)] = save_model(output, floor, phone)
     views = json.loads((ROOT / 'House_Library_Design/data/gallery_views.json').read_text(encoding='utf-8'))
     image_paths = []
     for key, title in views:
@@ -150,7 +185,9 @@ def build(output, site_url):
     first_person = (ROOT / 'House_Browser_Viewer/first_person.js').read_text(encoding='utf-8')
     electrical_mode = (ROOT / 'House_Browser_Viewer/electrical_mode.js').read_text(encoding='utf-8')
     night_mode = (ROOT / 'House_Browser_Viewer/night_lighting.js').read_text(encoding='utf-8')
-    template = template.replace(FIRST_PERSON_MARKER, first_person + '\n' + electrical_mode + '\n' + night_mode)
+    controls = (ROOT / 'House_Browser_Viewer/controls.js').read_text(encoding='utf-8')
+    template = template.replace('__VIEWER_CSS__', (ROOT / 'House_Browser_Viewer/viewer.css').read_text(encoding='utf-8'))
+    template = template.replace(FIRST_PERSON_MARKER, first_person + '\n' + electrical_mode + '\n' + night_mode + '\n' + controls)
     old = 'const root = await new Promise((resolve, reject) => s0.parse(o0(Gu.models[i]), "", gltf => resolve(gltf.scene), reject));'
     new = 'const root = await window.loadHouseModel(i).then(buffer => new Promise((resolve, reject) => s0.parse(buffer, "", gltf => resolve(gltf.scene), reject)));'
     if template.count(old) != 1:
@@ -164,10 +201,9 @@ def build(output, site_url):
     loader = (ROOT / 'web/model_loader.js').read_text(encoding='utf-8')
     template = template.replace(prefix, prefix + '<script>' + loader + '</script>')
     template = template.replace(MARKER, json.dumps(data, ensure_ascii=False, separators=(',', ':')))
-    links = '<a class="publish-link" href="house-design.pdf" target="_blank" rel="noopener">PDF-альбом кімнат</a>'
+    links = '<a class="publish-link" href="house-design.pdf" target="_blank" rel="noopener">PDF-альбом</a>'
     links += '<a class="publish-link" href="credits.html" target="_blank" rel="noopener">Джерела моделей</a>'
-    template = template.replace('</aside>', links + f'<p class="subtle">Редакція {info["revision"]} · {info["source_date"][:10]}</p></aside>')
-    template = template.replace('</style>', '.publish-link{display:block;margin-top:12px;padding:10px 12px;border:1px solid #d8cfbf;border-radius:8px;background:#fffdf8;color:#40392e;text-decoration:none;text-align:center}</style>')
+    template = template.replace('<!--publish-links-->', links)
     (output / 'index.html').write_text(template, encoding='utf-8')
     make_pdf(output / 'house-design.pdf', views, image_paths, info, site_url)
     credits = (ROOT / 'House_Library_Design/ASSET_CREDITS.md').read_text(encoding='utf-8')

@@ -9,24 +9,15 @@
   button.type = 'button';
   button.textContent = 'Режим електрика';
   button.setAttribute('aria-pressed', 'false');
-  walkButton.insertAdjacentElement('afterend', button);
+  document.querySelector('#modes').append(button);
 
   const help = document.createElement('p');
   help.id = 'electrical-help';
+  help.setAttribute('data-design-status', 'PROPOSED');
   help.className = 'subtle';
   help.hidden = true;
-  help.innerHTML = '<strong>Електроточки на сцені</strong><br>Розетки, вимикачі, підключення, точки вентилятора та стаціонарні світильники.<br>Настільні лампи з вилкою, меблі й декор приховані. Позиції електрики попередні — PROPOSED, не виконавча схема.';
+  help.textContent = 'Показано стаціонарні світильники та запропоновані електроточки. Меблі й переносні лампи приховані.';
   button.insertAdjacentElement('afterend', help);
-
-  const style = document.createElement('style');
-  style.textContent = `
-    #electrical-help{margin:8px 0;padding:10px 11px;border-left:3px solid #b78743;background:#f0eadf;line-height:1.45}
-    #electrical-help[hidden]{display:none!important}
-    body.walk-mode #electrical-help:not([hidden]){display:block!important}
-    body.electrical-mode #pantry-toggle{display:none!important}
-    #electrical-toggle[aria-pressed="true"]{background:#665a46;color:#fff;border-color:#665a46}
-  `;
-  document.head.append(style);
 
   const changedVisibility = new Map();
   let enabled = false;
@@ -95,7 +86,7 @@
     }
     document.body.classList.toggle('electrical-mode', enabled);
     button.setAttribute('aria-pressed', String(enabled));
-    button.textContent = enabled ? 'Вийти з режиму електрика' : 'Режим електрика';
+    button.textContent = 'Режим електрика';
     help.hidden = !enabled;
   }
 

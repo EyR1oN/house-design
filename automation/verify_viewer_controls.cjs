@@ -1,0 +1,106 @@
+// Run with Playwright and an installed Chromium browser against the generated site.
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { chromium } = require('playwright');
+const mode = process.argv[2] || 'phone';
+const mobile = mode === 'phone';
+const root = path.resolve(process.argv[3] || '.site-dist');
+
+(async () => {
+ const browser = await chromium.launch({channel:process.env.BROWSER_CHANNEL || 'msedge',headless:true,
+    args:['--enable-webgl','--ignore-gpu-blocklist','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ try {
+  const page = await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1366,height:810},
+    hasTouch:mobile,isMobile:mobile,deviceScaleFactor:1});
+  const errors = [];
+  page.on('pageerror',error=>{errors.push(error.message);console.error(error.message.slice(0,200))});
+  page.setDefaultTimeout(120000);
+  const snap = async name => {
+    await page.waitForTimeout(280);
+    await page.screenshot({path:'.local-preview/ui-'+mode+'-'+name+'.png'});
+    console.log(name);
+  };
+  await page.route('https://viewer.test/**', route => {
+    const name = new URL(route.request().url()).pathname;
+    const file = path.resolve(root, '.'+(name==='/'?'/index.html':name));
+    if (!file.startsWith(root+path.sep)) return route.abort();
+    return route.fulfill({path:file});
+  });
+  await page.goto('https://viewer.test/',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>window.VIEWER_READY || window.VIEWER_ERROR);
+  assert.equal(await page.evaluate(()=>window.VIEWER_ERROR), undefined);
+  await snap('start');
+  const click = selector=>mobile?page.tap(selector):page.click(selector);
+  if (mobile) {
+    await click('#settings-toggle');
+    await snap('settings');
+    await click('#electrical-toggle');
+    await click('#dismiss');
+    await click('#settings-toggle');
+    await click('#electrical-toggle');
+    await click('#dismiss');
+  } else {
+    await click('#fold');
+    await click('#unfold');
+    await click('#photos-button');
+    assert.equal(await page.locator('#photos-grid figure').count(),39);
+    await click('#close-photos');
+  }
+  await click('#walk-toggle');
+  await page.waitForFunction(()=>window.HOUSE_WALK.active);
+  await snap('walk');
+  const state=()=>page.evaluate(()=>{
+    const c=window.VIEWER_TEST.camera;
+    return {x:c.position.x,z:c.position.z,yaw:c.rotation.y,pitch:c.rotation.x};
+  });
+  const start=await state();
+  if (mobile) {
+    const cdp=await page.context().newCDPSession(page);
+    const send=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
+    const {x,y,width:w}=await page.locator('#joystick').boundingBox();
+    const thumb={x:x+w/2,y:y+w/2,id:1};
+    const stick={...thumb,y:y+5};
+    await send('touchStart',[thumb]);
+    await send('touchMove',[stick]);
+    await send('touchStart',[stick,{x:318,y:410,id:2}]);
+    await send('touchMove',[stick,{x:247,y:438,id:2}]);
+    await send('touchMove',[stick,{x:220,y:470,id:2}]);
+    await page.waitForFunction(({yaw,x,z})=>{
+      const c=window.VIEWER_TEST.camera;
+      return Math.abs(c.rotation.y-yaw)>.1 && Math.hypot(c.position.x-x,c.position.z-z)>.02;
+    },start,{timeout:15000});
+    const moved=await state();
+    console.log({start,moved});
+    assert(Math.abs(moved.yaw-start.yaw)>.1 && Math.abs(moved.pitch-start.pitch)>.02);
+    assert(Math.hypot(moved.x-start.x,moved.z-start.z)>.02);
+    await send('touchCancel',[]);
+    await page.waitForFunction(()=>!document.querySelector('#joystick i').style.transform);
+    const stopped=await state();
+    await page.waitForTimeout(260);
+    assert.deepEqual(await state(),stopped);
+    await page.setViewportSize({width:844,height:390});
+    await snap('landscape');
+    await click('#settings-toggle');
+    await snap('options');
+    await click('#dismiss');
+  } else {
+    await page.keyboard.down('w');
+    await page.waitForTimeout(450);
+    await page.keyboard.up('w');
+    assert.notDeepEqual(await state(),start);
+  }
+  await click('#walk-toggle');
+  await page.waitForFunction(()=>!window.HOUSE_WALK.active);
+  await click('[data-floor="2"]');
+  await page.waitForSelector('[data-floor="2"].active');
+  if(mobile) {
+    await page.setViewportSize({width:320,height:568});
+    await snap('small');
+  }
+  await click('[data-floor="3"]');
+  await page.waitForSelector('[data-floor="3"].active');
+  await snap('roof');
+  assert.deepEqual(errors,[]);
+  console.log('PASS',mode);
+ } finally {await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1});
