@@ -33,7 +33,34 @@ const root = path.resolve(process.argv[3] || '.site-dist');
   await page.waitForFunction(()=>window.VIEWER_READY || window.VIEWER_ERROR);
   assert.equal(await page.evaluate(()=>window.VIEWER_ERROR), undefined);
   assert(await page.evaluate(()=>window.HOUSE_LIGHTING?.ready), 'Lighting volume failed to load');
+  // Check the rendered solids, including window groups on the hidden floor.
+  // The wall reveals and the original sill tops share a height in revision 46.
+  const sills = await page.evaluate(()=>{
+    const {models, Vector3} = window.VIEWER_TEST;
+    return [1,2].map(level=>{
+      const group = models[level].getObjectByName('PART_R_L'+level+'_WINDOWS');
+      const corners = new Set();
+      group.updateWorldMatrix(true, true);
+      group.traverse(mesh=>{
+        if (mesh.material?.name !== 'WEB_sill') return;
+        const positions = mesh.geometry.attributes.position;
+        for (let i=0; i<positions.count; i++) {
+          const point = new Vector3().fromBufferAttribute(positions,i).applyMatrix4(mesh.matrixWorld);
+          corners.add(point.toArray().map(v=>Math.round(v*1000)).join(','));
+        }
+      });
+      return [...corners].map(key=>Number(key.split(',')[1])).sort((a,b)=>a-b);
+    });
+  });
+  for (const [level, tops] of [[0,[970,970,1800]], [1,[3200,4100,4100,4200,4500]]]) {
+    const heights = tops.flatMap(top=>[...Array(4).fill(top-25), ...Array(4).fill(top)]).sort((a,b)=>a-b);
+    const separation = sills[level].map((height,i)=>height-heights[i]);
+    assert.equal(separation.length, heights.length);
+    assert(separation.every(mm=>mm>=2 && mm<=6), 'Sill overlaps a reveal or obscures the frame');
+  }
   await snap('start');
+  const cameraNear = () => page.evaluate(()=>window.VIEWER_TEST.camera.near);
+  assert(await cameraNear() > 1, 'Overview needs enough depth precision for paving and window sills');
   const click = selector=>mobile?page.tap(selector):page.click(selector);
   const nightButton = page.locator('#night-toggle');
   assert.equal((await nightButton.textContent()).trim(), 'Нічний режим');
@@ -63,6 +90,8 @@ const root = path.resolve(process.argv[3] || '.site-dist');
   await click('#walk-toggle');
   await page.waitForFunction(()=>window.HOUSE_WALK.active);
   await snap('walk');
+  const walkNear = await cameraNear();
+  assert(walkNear > 0 && walkNear <= .10, 'Walk inherited the distant overview clip plane');
   const modeCheck = await page.evaluate(()=>{
     const {scene, renderer} = window.VIEWER_TEST;
     const button = document.querySelector('#night-toggle');
@@ -116,6 +145,12 @@ const root = path.resolve(process.argv[3] || '.site-dist');
     assert.deepEqual(await state(),stopped);
     await page.setViewportSize({width:844,height:390});
     await snap('landscape');
+    const cornerDistance = await page.evaluate(()=>{
+      const {near, fov, aspect} = window.VIEWER_TEST.camera;
+      const t = Math.tan(fov * Math.PI / 360);
+      return near * Math.hypot(1, t, t * aspect);
+    });
+    assert(cornerDistance < .19, 'A wide viewport can clip through walls');
     await click('#settings-toggle');
     await snap('options');
     await click('#dismiss');
@@ -136,6 +171,7 @@ const root = path.resolve(process.argv[3] || '.site-dist');
   await click('[data-floor="3"]');
   await page.waitForSelector('[data-floor="3"].active');
   await snap('roof');
+  assert(await cameraNear() > 1, 'Roof did not restore overview depth precision');
   assert.deepEqual(errors,[]);
   console.log('PASS',mode);
  } finally {await browser.close();}
