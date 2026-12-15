@@ -76,8 +76,7 @@ def plan(floor,points):
     print(report)
 
 
-def main():
-    points = json.loads(electrical.POINTS_PATH.read_text(encoding='utf8'))
+def configure_legend():
     electrical.COLORS['PANEL'] = '#68547b'
     electrical.TYPES_UK['PANEL'] = 'Щиток'
     electrical.ROOMS_UK.update(Exterior='Фасад',Stairs='Сходи')
@@ -99,6 +98,11 @@ def main():
         'E2_112_SWITCH':'Хол · прохідний','L2_113':'Стеля','L2_114':'Підсвічування полиць',
         'L2_061':'Ліве бра','L2_062':'Праве бра',
     })
+
+
+def main():
+    points = json.loads(electrical.POINTS_PATH.read_text(encoding='utf8'))
+    configure_legend()
     for floor in (1,2):
         floor_model(floor,points)
         plan(floor,points)
