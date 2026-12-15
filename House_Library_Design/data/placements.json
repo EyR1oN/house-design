@@ -276,8 +276,8 @@
         9.930000305175781
       ],
       [
-        7.510000228881836,
-        8.09000015258789
+        7.510000705718994,
+        8.020401000976562
       ],
       [
         3.200000047683716,
@@ -306,8 +306,8 @@
         11.380000114440918
       ],
       [
-        7.510000228881836,
-        8.09000015258789
+        7.510000705718994,
+        8.020401000976562
       ],
       [
         3.200000047683716,
@@ -2425,8 +2425,8 @@
     "license": "royalty_free",
     "bounds": [
       [
-        7.25,
-        8.149999618530273
+        6.539999961853027,
+        7.440000057220459
       ],
       [
         0.23000000417232513,
@@ -2445,138 +2445,6 @@
     "objects": [
       "LIB_Entry_Bench_Cube.003_PREPARED",
       "LIB_Entry_Bench_Cube.002_PREPARED"
-    ]
-  },
-  {
-    "label": "Pendant_Dining1",
-    "role": "pendant_lamp",
-    "group": "Living_Dining",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/034ab2bf-712b-4c6c-bd4d-d2b04b5eb203/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        8.885000228881836,
-        9.315000534057617
-      ],
-      [
-        7.6949992179870605,
-        8.124999046325684
-      ],
-      [
-        2.0199999809265137,
-        2.8399999141693115
-      ]
-    ],
-    "scale": [
-      0.6231883541172121,
-      0.6231883541172121,
-      0.7135338044067588
-    ],
-    "objects": [
-      "LIB_Pendant_Dining1_Inner Bulb_PREPARED",
-      "LIB_Pendant_Dining1_Cube_PREPARED",
-      "LIB_Pendant_Dining1_Circle.003_PREPARED",
-      "LIB_Pendant_Dining1_Circle.002_PREPARED"
-    ]
-  },
-  {
-    "label": "Pendant_Dining2",
-    "role": "pendant_lamp",
-    "group": "Living_Dining",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/034ab2bf-712b-4c6c-bd4d-d2b04b5eb203/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        9.88499927520752,
-        10.3149995803833
-      ],
-      [
-        7.6949992179870605,
-        8.124999046325684
-      ],
-      [
-        2.0199999809265137,
-        2.8399999141693115
-      ]
-    ],
-    "scale": [
-      0.6231883541172121,
-      0.6231883541172121,
-      0.7135338044067588
-    ],
-    "objects": [
-      "LIB_Pendant_Dining2_Inner Bulb_PREPARED",
-      "LIB_Pendant_Dining2_Cube_PREPARED",
-      "LIB_Pendant_Dining2_Circle.003_PREPARED",
-      "LIB_Pendant_Dining2_Circle.002_PREPARED"
-    ]
-  },
-  {
-    "label": "Pendant_Bedroom",
-    "role": "pendant_lamp",
-    "group": "Bedroom",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/034ab2bf-712b-4c6c-bd4d-d2b04b5eb203/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        9.505000114440918,
-        9.9350004196167
-      ],
-      [
-        9.404999732971191,
-        9.834999084472656
-      ],
-      [
-        5.420000076293945,
-        5.849999904632568
-      ]
-    ],
-    "scale": [
-      0.6231883541172121,
-      0.6231883541172121,
-      0.37417016572549555
-    ],
-    "objects": [
-      "LIB_Pendant_Bedroom_Inner Bulb_PREPARED",
-      "LIB_Pendant_Bedroom_Cube_PREPARED",
-      "LIB_Pendant_Bedroom_Circle.003_PREPARED",
-      "LIB_Pendant_Bedroom_Circle.002_PREPARED"
-    ]
-  },
-  {
-    "label": "Pendant_Office",
-    "role": "pendant_lamp",
-    "group": "Office",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/034ab2bf-712b-4c6c-bd4d-d2b04b5eb203/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        9.53499984741211,
-        9.96500015258789
-      ],
-      [
-        2.8849997520446777,
-        3.31499981880188
-      ],
-      [
-        5.449999809265137,
-        5.849999904632568
-      ]
-    ],
-    "scale": [
-      0.6231883541172121,
-      0.6231883541172121,
-      0.34806527044232144
-    ],
-    "objects": [
-      "LIB_Pendant_Office_Inner Bulb_PREPARED",
-      "LIB_Pendant_Office_Cube_PREPARED",
-      "LIB_Pendant_Office_Circle.003_PREPARED",
-      "LIB_Pendant_Office_Circle.002_PREPARED"
     ]
   },
   {
@@ -3228,72 +3096,6 @@
     ]
   },
   {
-    "label": "Bedroom_Bedside_Pendant_8.82",
-    "role": "pendant_lamp",
-    "group": "Bedroom",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/034ab2bf-712b-4c6c-bd4d-d2b04b5eb203/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        10.829999923706055,
-        11.049999237060547
-      ],
-      [
-        8.709999084472656,
-        8.929999351501465
-      ],
-      [
-        4.420000076293945,
-        5.875
-      ]
-    ],
-    "scale": [
-      0.3188405532692713,
-      0.3188405532692713,
-      1.2660874212339441
-    ],
-    "objects": [
-      "LIB_Bedroom_Bedside_Pendant_8.82_Inner Bulb_PREPARED",
-      "LIB_Bedroom_Bedside_Pendant_8.82_Cube_PREPARED",
-      "LIB_Bedroom_Bedside_Pendant_8.82_Circle.003_PREPARED",
-      "LIB_Bedroom_Bedside_Pendant_8.82_Circle.002_PREPARED"
-    ]
-  },
-  {
-    "label": "Bedroom_Bedside_Pendant_11.2",
-    "role": "pendant_lamp",
-    "group": "Bedroom",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/034ab2bf-712b-4c6c-bd4d-d2b04b5eb203/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        10.829999923706055,
-        11.049999237060547
-      ],
-      [
-        11.089999198913574,
-        11.309999465942383
-      ],
-      [
-        4.420000076293945,
-        5.875
-      ]
-    ],
-    "scale": [
-      0.3188405532692713,
-      0.3188405532692713,
-      1.2660874212339441
-    ],
-    "objects": [
-      "LIB_Bedroom_Bedside_Pendant_11.2_Inner Bulb_PREPARED",
-      "LIB_Bedroom_Bedside_Pendant_11.2_Cube_PREPARED",
-      "LIB_Bedroom_Bedside_Pendant_11.2_Circle.003_PREPARED",
-      "LIB_Bedroom_Bedside_Pendant_11.2_Circle.002_PREPARED"
-    ]
-  },
-  {
     "label": "Ground_Flush_Entry",
     "role": "ceiling_light",
     "group": "Entry",
@@ -3696,8 +3498,8 @@
     "license": "royalty_free",
     "bounds": [
       [
-        7.360000133514404,
-        7.539999961853027
+        6.650000095367432,
+        6.829999923706055
       ],
       [
         0.3400000035762787,
@@ -3727,8 +3529,8 @@
     "license": "royalty_free",
     "bounds": [
       [
-        7.680000305175781,
-        7.880000114440918
+        6.970000267028809,
+        7.170000076293945
       ],
       [
         0.3349999785423279,
@@ -5558,8 +5360,8 @@
     "level": 1,
     "bounds": [
       [
-        6.37,
-        6.93
+        7.61,
+        8.17
       ],
       [
         0.2,
@@ -5580,8 +5382,8 @@
     "level": 1,
     "bounds": [
       [
-        6.450000286102295,
-        6.849999904632568
+        7.690000057220459,
+        8.09000015258789
       ],
       [
         0.20000000298023224,
@@ -5597,5 +5399,505 @@
       "E1_106_PANEL_cover",
       "E1_106_PANEL_latch"
     ]
+  },
+  {
+    "label": "Flush_L1_055",
+    "group": "Living",
+    "level": 1,
+    "role": "ceiling_light",
+    "bounds": [
+      [
+        8.9350004196167,
+        9.265000343322754
+      ],
+      [
+        7.744999885559082,
+        8.074999809265137
+      ],
+      [
+        2.819714307785034,
+        2.8919999599456787
+      ]
+    ],
+    "objects": [
+      "LIB_Flush_L1_055_0",
+      "LIB_Flush_L1_055_1",
+      "LIB_Flush_L1_055_2",
+      "LIB_Flush_L1_055_3",
+      "LIB_Flush_L1_055_4",
+      "LIB_Flush_L1_055_5",
+      "LIB_Flush_L1_055_6",
+      "LIB_Flush_L1_055_7",
+      "LIB_Flush_L1_055_8"
+    ],
+    "license": "royalty_free",
+    "source_url": "https://www.blenderkit.com/asset-gallery-detail/c8c6bf76-0991-4a38-b340-c155bc2e925c/"
+  },
+  {
+    "label": "Flush_L1_056",
+    "group": "Living",
+    "level": 1,
+    "role": "ceiling_light",
+    "bounds": [
+      [
+        9.9350004196167,
+        10.265000343322754
+      ],
+      [
+        7.744999885559082,
+        8.074999809265137
+      ],
+      [
+        2.819714307785034,
+        2.8919999599456787
+      ]
+    ],
+    "objects": [
+      "LIB_Flush_L1_056_0",
+      "LIB_Flush_L1_056_1",
+      "LIB_Flush_L1_056_2",
+      "LIB_Flush_L1_056_3",
+      "LIB_Flush_L1_056_4",
+      "LIB_Flush_L1_056_5",
+      "LIB_Flush_L1_056_6",
+      "LIB_Flush_L1_056_7",
+      "LIB_Flush_L1_056_8"
+    ],
+    "license": "royalty_free",
+    "source_url": "https://www.blenderkit.com/asset-gallery-detail/c8c6bf76-0991-4a38-b340-c155bc2e925c/"
+  },
+  {
+    "label": "Flush_L1_110",
+    "group": "Kitchen",
+    "level": 1,
+    "role": "ceiling_light",
+    "bounds": [
+      [
+        9.819999694824219,
+        9.999999046325684
+      ],
+      [
+        4.850000381469727,
+        5.03000020980835
+      ],
+      [
+        2.852571487426758,
+        2.8919999599456787
+      ]
+    ],
+    "objects": [
+      "LIB_Flush_L1_110_0",
+      "LIB_Flush_L1_110_1",
+      "LIB_Flush_L1_110_2",
+      "LIB_Flush_L1_110_3",
+      "LIB_Flush_L1_110_4",
+      "LIB_Flush_L1_110_5",
+      "LIB_Flush_L1_110_6",
+      "LIB_Flush_L1_110_7",
+      "LIB_Flush_L1_110_8"
+    ],
+    "license": "royalty_free",
+    "source_url": "https://www.blenderkit.com/asset-gallery-detail/c8c6bf76-0991-4a38-b340-c155bc2e925c/"
+  },
+  {
+    "label": "Flush_L1_111",
+    "group": "Kitchen",
+    "level": 1,
+    "role": "ceiling_light",
+    "bounds": [
+      [
+        9.819999694824219,
+        9.999999046325684
+      ],
+      [
+        5.7300004959106445,
+        5.910000324249268
+      ],
+      [
+        2.852571487426758,
+        2.8919999599456787
+      ]
+    ],
+    "objects": [
+      "LIB_Flush_L1_111_0",
+      "LIB_Flush_L1_111_1",
+      "LIB_Flush_L1_111_2",
+      "LIB_Flush_L1_111_3",
+      "LIB_Flush_L1_111_4",
+      "LIB_Flush_L1_111_5",
+      "LIB_Flush_L1_111_6",
+      "LIB_Flush_L1_111_7",
+      "LIB_Flush_L1_111_8"
+    ],
+    "license": "royalty_free",
+    "source_url": "https://www.blenderkit.com/asset-gallery-detail/c8c6bf76-0991-4a38-b340-c155bc2e925c/"
+  },
+  {
+    "label": "Stair_Oak_Rail",
+    "group": "Stairs",
+    "level": 1,
+    "role": "wall_rail",
+    "bounds": [
+      [
+        5.489999771118164,
+        6.383372783660889
+      ],
+      [
+        7.440000057220459,
+        11.829999923706055
+      ],
+      [
+        1.0677999258041382,
+        4.121614933013916
+      ]
+    ],
+    "objects": [
+      "R_STAIR_Oak_grip",
+      "R_STAIR_Rail_bracket_0_0",
+      "R_STAIR_Rail_bracket_0_1",
+      "R_STAIR_Rail_bracket_2_0",
+      "R_STAIR_Rail_bracket_2_1",
+      "R_STAIR_Rail_bracket_3_0",
+      "R_STAIR_Rail_bracket_3_1",
+      "R_STAIR_Rail_bracket_3_2",
+      "R_STAIR_Rail_bracket_3_3",
+      "R_STAIR_Rail_bracket_4_0",
+      "R_STAIR_Rail_bracket_4_1",
+      "R_STAIR_Rail_bracket_6_0",
+      "R_STAIR_Rail_bracket_6_1"
+    ]
+  },
+  {
+    "label": "Flush_L2_113",
+    "group": "Child_Room",
+    "level": 2,
+    "role": "ceiling_light",
+    "bounds": [
+      [
+        6.725000858306885,
+        7.155000686645508
+      ],
+      [
+        1.9050003290176392,
+        2.3350000381469727
+      ],
+      [
+        5.800000190734863,
+        5.892000198364258
+      ]
+    ],
+    "objects": [
+      "LIB_Flush_L2_113_0",
+      "LIB_Flush_L2_113_1",
+      "LIB_Flush_L2_113_2",
+      "LIB_Flush_L2_113_3",
+      "LIB_Flush_L2_113_4",
+      "LIB_Flush_L2_113_5",
+      "LIB_Flush_L2_113_6",
+      "LIB_Flush_L2_113_7",
+      "LIB_Flush_L2_113_8"
+    ],
+    "license": "royalty_free",
+    "source_url": "https://www.blenderkit.com/asset-gallery-detail/c8c6bf76-0991-4a38-b340-c155bc2e925c/"
+  },
+  {
+    "label": "Flush_L2_060",
+    "group": "Bedroom",
+    "level": 2,
+    "role": "ceiling_light",
+    "bounds": [
+      [
+        9.480001449584961,
+        9.960000991821289
+      ],
+      [
+        9.380001068115234,
+        9.860000610351562
+      ],
+      [
+        5.800000190734863,
+        5.892000198364258
+      ]
+    ],
+    "objects": [
+      "LIB_Flush_L2_060_0",
+      "LIB_Flush_L2_060_1",
+      "LIB_Flush_L2_060_2",
+      "LIB_Flush_L2_060_3",
+      "LIB_Flush_L2_060_4",
+      "LIB_Flush_L2_060_5",
+      "LIB_Flush_L2_060_6",
+      "LIB_Flush_L2_060_7",
+      "LIB_Flush_L2_060_8"
+    ],
+    "license": "royalty_free",
+    "source_url": "https://www.blenderkit.com/asset-gallery-detail/c8c6bf76-0991-4a38-b340-c155bc2e925c/"
+  },
+  {
+    "label": "Flush_L2_063",
+    "group": "Office",
+    "level": 2,
+    "role": "ceiling_light",
+    "bounds": [
+      [
+        9.535000801086426,
+        9.965001106262207
+      ],
+      [
+        2.885000467300415,
+        3.315000057220459
+      ],
+      [
+        5.800000190734863,
+        5.892000198364258
+      ]
+    ],
+    "objects": [
+      "LIB_Flush_L2_063_0",
+      "LIB_Flush_L2_063_1",
+      "LIB_Flush_L2_063_2",
+      "LIB_Flush_L2_063_3",
+      "LIB_Flush_L2_063_4",
+      "LIB_Flush_L2_063_5",
+      "LIB_Flush_L2_063_6",
+      "LIB_Flush_L2_063_7",
+      "LIB_Flush_L2_063_8"
+    ],
+    "license": "royalty_free",
+    "source_url": "https://www.blenderkit.com/asset-gallery-detail/c8c6bf76-0991-4a38-b340-c155bc2e925c/"
+  },
+  {
+    "label": "Bedroom_Reading_LEFT",
+    "group": "Bedroom",
+    "level": 2,
+    "role": "sconce",
+    "bounds": [
+      [
+        11.279949188232422,
+        11.39995002746582
+      ],
+      [
+        11.25999927520752,
+        11.380000114440918
+      ],
+      [
+        4.350000381469727,
+        4.650000095367432
+      ]
+    ],
+    "objects": [
+      "L2_061",
+      "L2_061_Library_1",
+      "L2_061_Library_2",
+      "L2_061_Library_3",
+      "L2_061_Library_4",
+      "L2_061_Library_5"
+    ],
+    "license": "royalty_free",
+    "source_url": "https://www.blenderkit.com/asset-gallery-detail/31efb392-2e16-4b9c-8046-8bf1f5f1f56c/"
+  },
+  {
+    "label": "Bedroom_Reading_RIGHT",
+    "group": "Bedroom",
+    "level": 2,
+    "role": "sconce",
+    "bounds": [
+      [
+        11.279949188232422,
+        11.39995002746582
+      ],
+      [
+        8.719999313354492,
+        8.84000015258789
+      ],
+      [
+        4.350000381469727,
+        4.650000095367432
+      ]
+    ],
+    "objects": [
+      "L2_062",
+      "L2_062_Library_1",
+      "L2_062_Library_2",
+      "L2_062_Library_3",
+      "L2_062_Library_4",
+      "L2_062_Library_5"
+    ],
+    "license": "royalty_free",
+    "source_url": "https://www.blenderkit.com/asset-gallery-detail/31efb392-2e16-4b9c-8046-8bf1f5f1f56c/"
+  },
+  {
+    "label": "Bedroom_Sliding_Facades",
+    "group": "Bedroom",
+    "level": 2,
+    "role": "sliding_fronts",
+    "bounds": [
+      [
+        8.480000495910645,
+        11.380000114440918
+      ],
+      [
+        8.019499778747559,
+        8.088500022888184
+      ],
+      [
+        3.2074999809265137,
+        5.866499900817871
+      ]
+    ],
+    "objects": [
+      "Wardrobe_Slider_0",
+      "Slider_Profile_0_0",
+      "Slider_Profile_0_1",
+      "Slider_Pull_0",
+      "Wardrobe_Slider_1",
+      "Slider_Profile_1_0",
+      "Slider_Profile_1_1",
+      "Slider_Pull_1",
+      "Wardrobe_Slider_2",
+      "Slider_Profile_2_0",
+      "Slider_Profile_2_1",
+      "Slider_Pull_2",
+      "Wardrobe_Slider_3",
+      "Slider_Profile_3_0",
+      "Slider_Profile_3_1",
+      "Slider_Pull_3",
+      "Slider_Track_0",
+      "Slider_Track_1"
+    ]
+  },
+  {
+    "label": "Closet_LED",
+    "group": "Wardrobe",
+    "level": 2,
+    "role": "shelf_lighting",
+    "bounds": [
+      [
+        6.0385003089904785,
+        6.896999835968018
+      ],
+      [
+        4.868500232696533,
+        6.4614996910095215
+      ],
+      [
+        3.830000162124634,
+        5.770000457763672
+      ]
+    ],
+    "objects": [
+      "R3_LED_Closet_West_0",
+      "R3_LED_Closet_West_1",
+      "R3_LED_Closet_West_2",
+      "R3_LED_Closet_West_3",
+      "R3_LED_Closet_End_0_0",
+      "R3_LED_Closet_End_0_1",
+      "R3_LED_Closet_End_1_0",
+      "R3_LED_Closet_End_1_1"
+    ]
+  },
+  {
+    "label": "Office_PC_1",
+    "group": "Office",
+    "level": 2,
+    "role": "desktop_tower",
+    "bounds": [
+      [
+        10.79699993133545,
+        11.252500534057617
+      ],
+      [
+        2.7179999351501465,
+        2.921999931335449
+      ],
+      [
+        3.200000047683716,
+        3.6549999713897705
+      ]
+    ],
+    "objects": [
+      "PC_1_Enclosure",
+      "PC_1_Front",
+      "PC_1_Vent",
+      "PC_1_Fin_0",
+      "PC_1_Fin_1",
+      "PC_1_Fin_2",
+      "PC_1_Fin_3",
+      "PC_1_Fin_4",
+      "PC_1_Fin_5",
+      "PC_1_Fin_6",
+      "PC_1_Fin_7",
+      "PC_1_Fin_8",
+      "PC_1_Fin_9",
+      "PC_1_Fin_10",
+      "PC_1_Fin_11",
+      "PC_1_Fin_12",
+      "PC_1_Fin_13",
+      "PC_1_Fin_14",
+      "PC_1_Fin_15",
+      "PC_1_Fin_16",
+      "PC_1_Fin_17",
+      "PC_1_Fin_18",
+      "PC_1_Power",
+      "PC_1_USB_0",
+      "PC_1_Foot_0",
+      "PC_1_USB_1",
+      "PC_1_Foot_1"
+    ],
+    "source_url": "https://kenney.nl/assets/furniture-kit",
+    "license": "CC0",
+    "note": "Adapted enclosure for clearance planning. Approx. 45 x 20 x 46 cm."
+  },
+  {
+    "label": "Office_PC_2",
+    "group": "Office",
+    "level": 2,
+    "role": "desktop_tower",
+    "bounds": [
+      [
+        10.79699993133545,
+        11.252500534057617
+      ],
+      [
+        4.817999839782715,
+        5.022000312805176
+      ],
+      [
+        3.200000047683716,
+        3.6549999713897705
+      ]
+    ],
+    "objects": [
+      "PC_2_Enclosure",
+      "PC_2_Front",
+      "PC_2_Vent",
+      "PC_2_Fin_0",
+      "PC_2_Fin_1",
+      "PC_2_Fin_2",
+      "PC_2_Fin_3",
+      "PC_2_Fin_4",
+      "PC_2_Fin_5",
+      "PC_2_Fin_6",
+      "PC_2_Fin_7",
+      "PC_2_Fin_8",
+      "PC_2_Fin_9",
+      "PC_2_Fin_10",
+      "PC_2_Fin_11",
+      "PC_2_Fin_12",
+      "PC_2_Fin_13",
+      "PC_2_Fin_14",
+      "PC_2_Fin_15",
+      "PC_2_Fin_16",
+      "PC_2_Fin_17",
+      "PC_2_Fin_18",
+      "PC_2_Power",
+      "PC_2_USB_0",
+      "PC_2_Foot_0",
+      "PC_2_USB_1",
+      "PC_2_Foot_1"
+    ],
+    "source_url": "https://kenney.nl/assets/furniture-kit",
+    "license": "CC0",
+    "note": "Adapted enclosure for clearance planning. Approx. 45 x 20 x 46 cm."
   }
 ]
