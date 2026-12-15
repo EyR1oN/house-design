@@ -5,6 +5,7 @@ import gzip
 import hashlib
 import json
 import re
+import struct
 import sys
 from pypdf import PdfReader
 
@@ -37,6 +38,17 @@ def verify(root):
     assert 'id="joystick"' in page and 'id="settings-toggle"' in page
     assert '__VIEWER_CSS__' not in page
     assert 'window.HOUSE_ELECTRICAL_MODE' in page
+    volume = re.search(r"fetch\('(lighting-([0-9a-f]{12})\.bin)'\)", page)
+    assert volume and '__LIGHT_VOLUME__' not in page, 'Expected a light volume URL'
+    compressed = (root / volume[1]).read_bytes()
+    assert hashlib.sha256(compressed).hexdigest()[:12] == volume[2]
+    raw = gzip.decompress(compressed)
+    w, h, d, x, y, z, step = struct.unpack_from('<3I4f', raw)
+    count = w * h * d
+    assert len(raw) == 28 + 4 * count and 0 < step < .2
+    for index in range(4):
+        plane = raw[28 + index * count:28 + (index + 1) * count]
+        assert max(plane) > min(plane), f'Empty lighting channel {index}'
     assert 'electrical-toggle' in page
     assert 'data-design-status' in page and 'PROPOSED' in page
     assert 'KeyW' in page and 'ArrowUp' in page

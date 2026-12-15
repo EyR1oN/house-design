@@ -19,7 +19,7 @@ from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
-from build_viewer import ROOT, MARKER, read_asset, validate_glb
+from build_viewer import lighting_script, ROOT, MARKER, read_asset, validate_glb
 from open_stair_exit_viewer import read_glb, write_glb
 
 FIRST_PERSON_MARKER = '__FIRST_PERSON_SCRIPT__'
@@ -184,10 +184,11 @@ def build(output, site_url):
         raise ValueError('Viewer template must contain exactly one first-person script marker.')
     first_person = (ROOT / 'House_Browser_Viewer/first_person.js').read_text(encoding='utf-8')
     electrical_mode = (ROOT / 'House_Browser_Viewer/electrical_mode.js').read_text(encoding='utf-8')
+    lighting = lighting_script(output)
     night_mode = (ROOT / 'House_Browser_Viewer/night_lighting.js').read_text(encoding='utf-8')
     controls = (ROOT / 'House_Browser_Viewer/controls.js').read_text(encoding='utf-8')
     template = template.replace('__VIEWER_CSS__', (ROOT / 'House_Browser_Viewer/viewer.css').read_text(encoding='utf-8'))
-    template = template.replace(FIRST_PERSON_MARKER, first_person + '\n' + electrical_mode + '\n' + night_mode + '\n' + controls)
+    template = template.replace(FIRST_PERSON_MARKER, first_person + '\n' + lighting + '\n' + electrical_mode + '\n' + night_mode + '\n' + controls)
     old = 'const root = await new Promise((resolve, reject) => s0.parse(o0(Gu.models[i]), "", gltf => resolve(gltf.scene), reject));'
     new = 'const root = await window.loadHouseModel(i).then(buffer => new Promise((resolve, reject) => s0.parse(buffer, "", gltf => resolve(gltf.scene), reject)));'
     if template.count(old) != 1:

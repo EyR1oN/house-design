@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse
 import base64
+import hashlib
 import json
 import struct
 
@@ -71,6 +72,17 @@ def reachable_node_indices(document):
     return active
 
 
+def lighting_script(site=None):
+    folder = ROOT / 'House_Browser_Viewer'
+    payload = read_asset(folder / 'lighting.bin.gz')
+    if site is None:
+        url = 'data:application/octet-stream;base64,' + base64.b64encode(payload).decode('ascii')
+    else:
+        url = 'lighting-' + hashlib.sha256(payload).hexdigest()[:12] + '.bin'
+        (site / url).write_bytes(payload)
+    return (folder / 'lighting.js').read_text(encoding='utf-8').replace('__LIGHT_VOLUME__', url)
+
+
 def build(output):
     if output.suffix.lower() != '.html':
         raise ValueError('Output must be an HTML file.')
@@ -84,6 +96,7 @@ def build(output):
         raise ValueError('Viewer template must contain exactly one first-person script marker.')
     first_person = (ROOT / 'House_Browser_Viewer/first_person.js').read_text(encoding='utf-8')
     electrical_mode = (ROOT / 'House_Browser_Viewer/electrical_mode.js').read_text(encoding='utf-8')
+    lighting = lighting_script()
     night_mode = (ROOT / 'House_Browser_Viewer/night_lighting.js').read_text(encoding='utf-8')
     controls = (ROOT / 'House_Browser_Viewer/controls.js').read_text(encoding='utf-8')
     template = template.replace('__VIEWER_CSS__', (ROOT / 'House_Browser_Viewer/viewer.css').read_text(encoding='utf-8'))
@@ -127,7 +140,7 @@ def build(output):
         data['photos'].append({'title': title, 'mime': 'image/png'})
         asset_tags.append(f'<script type="application/octet-stream" id="house-photo-{index}">{base64.b64encode(raw).decode("ascii")}</script>')
     prefix, suffix = template.split(MARKER)
-    suffix = suffix.replace(FIRST_PERSON_MARKER, first_person + '\n' + electrical_mode + '\n' + night_mode + '\n' + controls)
+    suffix = suffix.replace(FIRST_PERSON_MARKER, first_person + '\n' + lighting + '\n' + electrical_mode + '\n' + night_mode + '\n' + controls)
     suffix = suffix.replace(ASSET_MARKER, ''.join(asset_tags), 1)
     old_model_source = 'o0(Gu.models[i])'
     if old_model_source not in suffix:

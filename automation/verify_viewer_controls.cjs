@@ -13,6 +13,9 @@ const root = path.resolve(process.argv[3] || '.site-dist');
   const page = await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1366,height:810},
     hasTouch:mobile,isMobile:mobile,deviceScaleFactor:1});
   const errors = [];
+  page.on('console',message=>{
+    if (message.type()==='error' && /WebGL|Shader Error/i.test(message.text())) errors.push(message.text().slice(0,300));
+  });
   page.on('pageerror',error=>{errors.push(error.message);console.error(error.message.slice(0,200))});
   page.setDefaultTimeout(120000);
   const snap = async name => {
@@ -29,8 +32,19 @@ const root = path.resolve(process.argv[3] || '.site-dist');
   await page.goto('https://viewer.test/',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.VIEWER_READY || window.VIEWER_ERROR);
   assert.equal(await page.evaluate(()=>window.VIEWER_ERROR), undefined);
+  assert(await page.evaluate(()=>window.HOUSE_LIGHTING?.ready), 'Lighting volume failed to load');
   await snap('start');
   const click = selector=>mobile?page.tap(selector):page.click(selector);
+  const nightButton = page.locator('#night-toggle');
+  assert.equal((await nightButton.textContent()).trim(), 'Нічний режим');
+  if (mobile) await click('#settings-toggle');
+  await click('#night-toggle');
+  assert.equal(await nightButton.getAttribute('aria-pressed'), 'true');
+  if (mobile) await click('#dismiss');
+  await snap('night');
+  if (mobile) await click('#settings-toggle');
+  await click('#night-toggle');
+  if (mobile) await click('#dismiss');
   if (mobile) {
     await click('#settings-toggle');
     await snap('settings');
@@ -49,6 +63,28 @@ const root = path.resolve(process.argv[3] || '.site-dist');
   await click('#walk-toggle');
   await page.waitForFunction(()=>window.HOUSE_WALK.active);
   await snap('walk');
+  const modeCheck = await page.evaluate(()=>{
+    const {scene, renderer} = window.VIEWER_TEST;
+    const button = document.querySelector('#night-toggle');
+    const original = scene.background;
+    button.click();
+    let dynamicLights = 0, refractive = 0, sconces = 0, guides = 0, hood = 0;
+    scene.traverse(node=>{
+      if (node.isPointLight) dynamicLights++;
+      if (node.material?.transmission > 0) refractive++;
+      if (node.material?.emissiveIntensity > 2) {
+        if (/^(Stair sconces - unlit bulb|Emmision\.001)$/.test(node.material.name)) sconces++;
+        if (node.userData.night_diffuser) guides++;
+        if (node.name.startsWith('R15_Hood_Underside_Light')) hood++;
+      }
+    });
+    const changed = scene.background !== original;
+    button.click();
+    return {changed, restored: scene.background === original, dynamicLights, refractive,
+      sconces, guides, hood, shadows: renderer.shadowMap.enabled};
+  });
+  assert.deepEqual(modeCheck, {changed:true, restored:true, dynamicLights:0, refractive:0,
+    sconces:9, guides:11, hood:2, shadows:false});
   const state=()=>page.evaluate(()=>{
     const c=window.VIEWER_TEST.camera;
     return {x:c.position.x,z:c.position.z,yaw:c.rotation.y,pitch:c.rotation.x};

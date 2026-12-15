@@ -98,6 +98,7 @@ figcaption{padding:10px 4px;font-weight:600}
   #actions #expand[hidden]{display:none!important}
   #links{font-size:14px}
   #links a{padding:12px 3px}
+  body.night{background:#101c34}
   .night header{color:#fff}
 }
 @media(max-width:380px){

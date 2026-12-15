@@ -4005,6 +4005,8 @@ async function loadFloor(i) {
     const duplicateStairs = root.getObjectByName("PART_R_STAIRS");
     if (duplicateStairs) duplicateStairs.visible = false;
   }
+  if (i === 2) await window.HOUSE_LIGHTING?.prepare(ya[1], root);
+  if (i === 3) await window.HOUSE_LIGHTING?.prepare(root);
   ya[i] = root;
   return root;
 }
@@ -4060,7 +4062,7 @@ async function El(i) {
     document.body.classList.add("load-error");
   }
 }
-document.querySelectorAll("[data-floor]").forEach(i=>i.onclick=()=>El(Number(i.dataset.floor)));Ke("rooms").onchange=i=>Cs(i.target.value);Ke("reset").onclick=()=>{Ma="orbit",Ke("rooms").value="all",Cs()};Ke("cut").onchange=i=>{Ku=i.target.checked,Ju()};Ke("height").oninput=Ju;Ke("auto").onchange=i=>{bl=i.target.checked,rn.autoRotate=bl};Ke("capture").onclick=()=>{$t.render(Ln,xn);let i=document.createElement("a");i.download="House_Floor_"+va+".png",i.href=$t.domElement.toDataURL("image/png"),i.click()};Ke("photos-button").onclick=()=>{Ke("photos").classList.add("open")};Ke("close-photos").onclick=()=>{Ke("photos").classList.remove("open")};Ke("photos-grid").innerHTML=Gu.photos.map(i=>`<figure><img loading="lazy" alt="${i.title}" src="data:${i.mime||'image/jpeg'};base64,${i.image}"><figcaption>${i.title}</figcaption></figure>`).join("");rn.addEventListener("change",()=>Bi=!0);function $u(){let i=Ke("viewport").getBoundingClientRect();$t.setSize(i.width,i.height),xn.aspect=i.width/i.height,xn.updateProjectionMatrix(),Bi=!0}new ResizeObserver($u).observe(Ke("viewport"));$u();function ju(){if(requestAnimationFrame(ju),document.hidden)return;let i=window.HOUSE_WALK?.active?window.HOUSE_WALK.update():rn.update();(Bi||i||bl)&&($t.render(Ln,xn),Bi=!1)}ju();El(1);window.VIEWER_TEST={PointLight:wi,renderer:$t,scene:Ln,camera:xn,controls:rn,showFloor:El,loadAllFloors,fit:Cs,models:ya,Vector3:P,setInternalMode(m){Ma=m},setCut(v){Ku=v;Ju()},markDirty(){Bi=!0}};})();
+document.querySelectorAll("[data-floor]").forEach(i=>i.onclick=()=>El(Number(i.dataset.floor)));Ke("rooms").onchange=i=>Cs(i.target.value);Ke("reset").onclick=()=>{Ma="orbit",Ke("rooms").value="all",Cs()};Ke("cut").onchange=i=>{Ku=i.target.checked,Ju()};Ke("height").oninput=Ju;Ke("auto").onchange=i=>{bl=i.target.checked,rn.autoRotate=bl};Ke("capture").onclick=()=>{$t.render(Ln,xn);let i=document.createElement("a");i.download="House_Floor_"+va+".png",i.href=$t.domElement.toDataURL("image/png"),i.click()};Ke("photos-button").onclick=()=>{Ke("photos").classList.add("open")};Ke("close-photos").onclick=()=>{Ke("photos").classList.remove("open")};Ke("photos-grid").innerHTML=Gu.photos.map(i=>`<figure><img loading="lazy" alt="${i.title}" src="data:${i.mime||'image/jpeg'};base64,${i.image}"><figcaption>${i.title}</figcaption></figure>`).join("");rn.addEventListener("change",()=>Bi=!0);function $u(){let i=Ke("viewport").getBoundingClientRect();$t.setSize(i.width,i.height),xn.aspect=i.width/i.height,xn.updateProjectionMatrix(),Bi=!0}new ResizeObserver($u).observe(Ke("viewport"));$u();function ju(){if(requestAnimationFrame(ju),document.hidden)return;let i=window.HOUSE_WALK?.active?window.HOUSE_WALK.update():rn.update();(Bi||i||bl)&&($t.render(Ln,xn),Bi=!1)}ju();El(1);window.VIEWER_TEST={PointLight:wi,Data3DTexture:eo,renderer:$t,scene:Ln,camera:xn,controls:rn,showFloor:El,loadAllFloors,fit:Cs,models:ya,Vector3:P,setInternalMode(m){Ma=m},setCut(v){Ku=v;Ju()},markDirty(){Bi=!0}};})();
 /**
  * @license
  * Copyright 2010-2025 Three.js Authors
