@@ -84,6 +84,7 @@ def build(output):
         raise ValueError('Viewer template must contain exactly one first-person script marker.')
     first_person = (ROOT / 'House_Browser_Viewer/first_person.js').read_text(encoding='utf-8')
     electrical_mode = (ROOT / 'House_Browser_Viewer/electrical_mode.js').read_text(encoding='utf-8')
+    night_mode = (ROOT / 'House_Browser_Viewer/night_lighting.js').read_text(encoding='utf-8')
     for structural_node in ('R_L2_STRUCTURAL_SLAB', 'R_L2_SCREED'):
         if structural_node not in electrical_mode:
             raise ValueError(f'Electrical mode must keep the inter-floor structure: {structural_node}')
@@ -124,7 +125,7 @@ def build(output):
         data['photos'].append({'title': title, 'mime': 'image/png'})
         asset_tags.append(f'<script type="application/octet-stream" id="house-photo-{index}">{base64.b64encode(raw).decode("ascii")}</script>')
     prefix, suffix = template.split(MARKER)
-    suffix = suffix.replace(FIRST_PERSON_MARKER, first_person + '\n' + electrical_mode)
+    suffix = suffix.replace(FIRST_PERSON_MARKER, first_person + '\n' + electrical_mode + '\n' + night_mode)
     suffix = suffix.replace(ASSET_MARKER, ''.join(asset_tags), 1)
     old_model_source = 'o0(Gu.models[i])'
     if old_model_source not in suffix:

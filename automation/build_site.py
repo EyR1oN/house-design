@@ -149,7 +149,8 @@ def build(output, site_url):
         raise ValueError('Viewer template must contain exactly one first-person script marker.')
     first_person = (ROOT / 'House_Browser_Viewer/first_person.js').read_text(encoding='utf-8')
     electrical_mode = (ROOT / 'House_Browser_Viewer/electrical_mode.js').read_text(encoding='utf-8')
-    template = template.replace(FIRST_PERSON_MARKER, first_person + '\n' + electrical_mode)
+    night_mode = (ROOT / 'House_Browser_Viewer/night_lighting.js').read_text(encoding='utf-8')
+    template = template.replace(FIRST_PERSON_MARKER, first_person + '\n' + electrical_mode + '\n' + night_mode)
     old = 'const root = await new Promise((resolve, reject) => s0.parse(o0(Gu.models[i]), "", gltf => resolve(gltf.scene), reject));'
     new = 'const root = await window.loadHouseModel(i).then(buffer => new Promise((resolve, reject) => s0.parse(buffer, "", gltf => resolve(gltf.scene), reject)));'
     if template.count(old) != 1:
