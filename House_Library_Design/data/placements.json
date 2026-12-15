@@ -5407,8 +5407,8 @@
     "role": "ceiling_light",
     "bounds": [
       [
-        8.9350004196167,
-        9.265000343322754
+        9.4350004196167,
+        9.765000343322754
       ],
       [
         7.744999885559082,
@@ -5429,105 +5429,6 @@
       "LIB_Flush_L1_055_6",
       "LIB_Flush_L1_055_7",
       "LIB_Flush_L1_055_8"
-    ],
-    "license": "royalty_free",
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/c8c6bf76-0991-4a38-b340-c155bc2e925c/"
-  },
-  {
-    "label": "Flush_L1_056",
-    "group": "Living",
-    "level": 1,
-    "role": "ceiling_light",
-    "bounds": [
-      [
-        9.9350004196167,
-        10.265000343322754
-      ],
-      [
-        7.744999885559082,
-        8.074999809265137
-      ],
-      [
-        2.819714307785034,
-        2.8919999599456787
-      ]
-    ],
-    "objects": [
-      "LIB_Flush_L1_056_0",
-      "LIB_Flush_L1_056_1",
-      "LIB_Flush_L1_056_2",
-      "LIB_Flush_L1_056_3",
-      "LIB_Flush_L1_056_4",
-      "LIB_Flush_L1_056_5",
-      "LIB_Flush_L1_056_6",
-      "LIB_Flush_L1_056_7",
-      "LIB_Flush_L1_056_8"
-    ],
-    "license": "royalty_free",
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/c8c6bf76-0991-4a38-b340-c155bc2e925c/"
-  },
-  {
-    "label": "Flush_L1_110",
-    "group": "Kitchen",
-    "level": 1,
-    "role": "ceiling_light",
-    "bounds": [
-      [
-        9.819999694824219,
-        9.999999046325684
-      ],
-      [
-        4.850000381469727,
-        5.03000020980835
-      ],
-      [
-        2.852571487426758,
-        2.8919999599456787
-      ]
-    ],
-    "objects": [
-      "LIB_Flush_L1_110_0",
-      "LIB_Flush_L1_110_1",
-      "LIB_Flush_L1_110_2",
-      "LIB_Flush_L1_110_3",
-      "LIB_Flush_L1_110_4",
-      "LIB_Flush_L1_110_5",
-      "LIB_Flush_L1_110_6",
-      "LIB_Flush_L1_110_7",
-      "LIB_Flush_L1_110_8"
-    ],
-    "license": "royalty_free",
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/c8c6bf76-0991-4a38-b340-c155bc2e925c/"
-  },
-  {
-    "label": "Flush_L1_111",
-    "group": "Kitchen",
-    "level": 1,
-    "role": "ceiling_light",
-    "bounds": [
-      [
-        9.819999694824219,
-        9.999999046325684
-      ],
-      [
-        5.7300004959106445,
-        5.910000324249268
-      ],
-      [
-        2.852571487426758,
-        2.8919999599456787
-      ]
-    ],
-    "objects": [
-      "LIB_Flush_L1_111_0",
-      "LIB_Flush_L1_111_1",
-      "LIB_Flush_L1_111_2",
-      "LIB_Flush_L1_111_3",
-      "LIB_Flush_L1_111_4",
-      "LIB_Flush_L1_111_5",
-      "LIB_Flush_L1_111_6",
-      "LIB_Flush_L1_111_7",
-      "LIB_Flush_L1_111_8"
     ],
     "license": "royalty_free",
     "source_url": "https://www.blenderkit.com/asset-gallery-detail/c8c6bf76-0991-4a38-b340-c155bc2e925c/"
