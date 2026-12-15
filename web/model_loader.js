@@ -1,6 +1,8 @@
-// Download only the selected floor. Gzip changes transport size, never geometry.
+// Keep the same asset profile through orientation changes and floor switches.
+const phoneTextures = matchMedia('(pointer: coarse)').matches ||
+  (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 900);
 window.loadHouseModel = async function (floor) {
-  const item = window.HOUSE_DATA.models[String(floor)];
+  const item = (phoneTextures && window.HOUSE_DATA.mobile?.[floor]) || window.HOUSE_DATA.models[floor];
   if (!item || !Array.isArray(item.parts)) throw new Error('Модель поверху відсутня.');
   if (typeof DecompressionStream === 'undefined') {
     throw new Error('Для перегляду потрібен актуальний Chrome, Edge, Firefox або Safari.');

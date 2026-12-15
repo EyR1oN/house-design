@@ -12,17 +12,7 @@
   const fovControl = document.createElement('label');
   fovControl.id = 'walk-fov-control';
   fovControl.innerHTML = 'Поле зору <span id="walk-fov-value">85°</span><input id="walk-fov" type="range" min="65" max="95" value="85" step="1">';
-  button.insertAdjacentElement('afterend', fovControl);
-  const sidebarModeStyle = document.createElement('style');
-  sidebarModeStyle.textContent = `
-    body.walk-mode aside > p{display:none!important}
-    body.walk-mode aside{overflow-anchor:none}
-    #walk-fov-control{display:none;margin:10px 0 4px;font-size:13px}
-    body.walk-mode #walk-fov-control{display:block}
-    #walk-fov-value{float:right;font-variant-numeric:tabular-nums;color:#665a46}
-    #walk-fov{display:block;width:100%;margin:8px 0 0;accent-color:#665a46}
-  `;
-  document.head.append(sidebarModeStyle);
+  document.querySelector('#settings').insertBefore(fovControl, document.querySelector('#modes'));
   const fovSlider = fovControl.querySelector('#walk-fov');
   const fovValue = fovControl.querySelector('#walk-fov-value');
   fovSlider.addEventListener('input', () => {
@@ -373,13 +363,9 @@
   function updatePointerState() {
     const locked = document.pointerLockElement === renderer.domElement;
     if (!locked) keyState.clear();
-    help.hidden = !active || locked;
-    if (active) {
-      status.textContent = locked
-        ? 'WASD або стрілки — рух · Q/E — поворот · миша — огляд · Shift — повільніше · Esc — курсор'
-        : 'WASD — рух · Q/E — поворот · курсор по 3D або права кнопка + рух — огляд · кнопка вище — вихід';
-      if (!locked) help.textContent = 'W/A/S/D або стрілки — рухатися, Q/E — повертатися ліворуч/праворуч, Shift — повільніше. Для огляду веди курсор по 3D; тачпадом можна також затиснути праву кнопку й тягнути.';
-    }
+    help.hidden = true;
+    document.body.classList.toggle('walking', active);
+    if (active) status.textContent = 'Прогулянка';
     api.markDirty();
   }
 
@@ -442,7 +428,7 @@
       api.setInternalMode('walk');
       active = true;
       previousTime = performance.now();
-      button.textContent = 'Вийти з прогулянки';
+      button.textContent = 'Вийти';
       updatePointerState();
     } catch (error) {
       active = false;
@@ -459,7 +445,7 @@
       camera.fov = savedFov;
       camera.updateProjectionMatrix();
       help.hidden = true;
-      button.textContent = 'Прогулянка по будинку';
+      button.textContent = 'Прогулянка';
       status.textContent = 'Не вдалося підготувати режим прогулянки.';
       console.error(error);
       try { await api.showFloor(view); } catch (_) {}
@@ -474,7 +460,8 @@
     if (!active) return;
     const selected = feetY >= floorOffset / 2 ? 2 : 1;
     active = false;
-    keyState.clear();
+    stopInput();
+    document.body.classList.remove('walking');
     if (document.pointerLockElement === renderer.domElement) document.exitPointerLock();
     scene.remove(...floorModels.map(item => item.root));
     const upper = api.models[2];
@@ -488,7 +475,7 @@
     camera.fov = savedFov;
     camera.updateProjectionMatrix();
     document.body.classList.remove('walk-mode');
-    button.textContent = 'Прогулянка по будинку';
+    button.textContent = 'Прогулянка';
     help.hidden = true;
     await api.showFloor(selected);
     api.markDirty();
@@ -525,9 +512,9 @@
   function update(deltaTime) {
     if (!active) return false;
     const forwardInput = Number(keyState.has('KeyW') || keyState.has('ArrowUp'))
-      - Number(keyState.has('KeyS') || keyState.has('ArrowDown'));
+      - Number(keyState.has('KeyS') || keyState.has('ArrowDown')) - stick.y;
     const rightInput = Number(keyState.has('KeyD') || keyState.has('ArrowRight'))
-      - Number(keyState.has('KeyA') || keyState.has('ArrowLeft'));
+      - Number(keyState.has('KeyA') || keyState.has('ArrowLeft')) + stick.x;
     const turnInput = Number(keyState.has('KeyQ')) - Number(keyState.has('KeyE'));
     if (!forwardInput && !rightInput && !turnInput) return false;
     if (turnInput) {
@@ -535,7 +522,7 @@
       camera.rotation.set(pitch, yaw, 0, 'YXZ');
     }
     if (!forwardInput && !rightInput) return true;
-    const magnitude = Math.hypot(forwardInput, rightInput);
+    const magnitude = Math.max(1, Math.hypot(forwardInput, rightInput));
     const speed = keyState.has('ShiftLeft') || keyState.has('ShiftRight') ? 0.9 : 2.35;
     const distance = speed * deltaTime / magnitude;
     const dx = -Math.sin(yaw) * forwardInput * distance + Math.cos(yaw) * rightInput * distance;
@@ -544,8 +531,9 @@
   }
 
   button.addEventListener('click', () => active ? void exitWalk() : void enterWalk());
-  renderer.domElement.addEventListener('click', () => {
-    if (active && document.pointerLockElement !== renderer.domElement) lockPointer();
+  renderer.domElement.addEventListener('click', event => {
+    if (active && event.pointerType !== 'touch' && !event.sourceCapabilities?.firesTouchEvents &&
+        document.pointerLockElement !== renderer.domElement) lockPointer();
   });
   function applyLook(deltaX, deltaY) {
     yaw -= deltaX * 0.0022;
@@ -553,9 +541,71 @@
     camera.rotation.set(pitch, yaw, 0, 'YXZ');
     api.markDirty();
   }
+  // Two independent captured pointers let one thumb turn while the other walks.
+  const joystick = document.querySelector('#joystick');
+  const knob = joystick.querySelector('i');
+  const stick = { x: 0, y: 0 };
+  function center() {
+    stick.x = stick.y = 0;
+    knob.style.transform = '';
+  }
+  function steer(event) {
+    const rect = joystick.getBoundingClientRect();
+    const dx = event.clientX - rect.left - rect.width / 2;
+    const dy = event.clientY - rect.top - rect.height / 2;
+    const radius = (rect.width - knob.offsetWidth) / 2;
+    const distance = Math.hypot(dx, dy);
+    const scale = Math.max(distance, radius);
+    const strength = clamp((distance / radius - .1) / .9, 0, 1);
+    stick.x = dx / (distance || 1) * strength;
+    stick.y = dy / (distance || 1) * strength;
+    knob.style.transform = `translate(${dx * radius / scale}px,${dy * radius / scale}px)`;
+  }
+  function bindPointer(target, start, change, end) {
+    let id = null;
+    function release(event) {
+      if (id === null || (event && event.pointerId !== id)) return;
+      const previous = id;
+      id = null;
+      if (target.hasPointerCapture(previous)) target.releasePointerCapture(previous);
+      end?.();
+    }
+    target.addEventListener('pointerdown', event => {
+      if (!active || id !== null || (target !== joystick && event.pointerType === 'mouse')) return;
+      event.preventDefault();
+      id = event.pointerId;
+      target.setPointerCapture(id);
+      start(event);
+    });
+    target.addEventListener('pointermove', event => {
+      if (active && event.pointerId === id) change(event);
+    });
+    for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      target.addEventListener(name, release);
+    }
+    return release;
+  }
+  const stopStick = bindPointer(joystick, steer, steer, center);
+  let lookX, lookY;
+  const stopLook = bindPointer(renderer.domElement, event => {
+    lookX = event.clientX;
+    lookY = event.clientY;
+    document.body.classList.add('look-used');
+  }, event => {
+    const speed = 1050 / Math.min(700, Math.max(320, renderer.domElement.clientWidth));
+    applyLook((event.clientX - lookX) * speed, (event.clientY - lookY) * speed);
+    lookX = event.clientX;
+    lookY = event.clientY;
+  });
+  function stopInput() {
+    stopStick();
+    stopLook();
+    dragLooking = false;
+    keyState.clear();
+  }
   document.addEventListener('pointerlockchange', updatePointerState);
   document.addEventListener('mousemove', event => {
-    if (!active) return;
+    if (!active || event.sourceCapabilities?.firesTouchEvents) return;
     if (document.pointerLockElement === renderer.domElement) {
       applyLook(event.movementX, event.movementY);
     } else if (dragLooking) {
@@ -583,12 +633,15 @@
   });
   document.addEventListener('keydown', event => {
     if (!active || !['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight'].includes(event.code)) return;
-    if (event.target instanceof HTMLElement && event.target.closest('input,button,select,textarea')) return;
+    if (event.target instanceof HTMLElement && event.target.closest('input,select,textarea')) return;
     event.preventDefault();
     keyState.add(event.code);
   });
   document.addEventListener('keyup', event => keyState.delete(event.code));
-  window.addEventListener('blur', () => keyState.clear());
+  window.addEventListener('blur', stopInput);
+  window.addEventListener('resize', stopInput);
+  document.addEventListener('visibilitychange', stopInput);
+  window.addEventListener('housesettings', stopInput);
 
   window.HOUSE_WALK = {
     get active() { return active; },

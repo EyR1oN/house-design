@@ -75,7 +75,10 @@ const document = {
   body: { classList: { toggle() {}, add() {}, remove() {} } },
   head: { append() {} },
   createElement: element,
-  querySelector(selector) { return selector === '#walk-toggle' ? walkButton : null; },
+  querySelector(selector) {
+    if (selector === '#modes') return { append(child) { inserted.set(child.id, child); } };
+    return selector === '#walk-toggle' ? walkButton : null;
+  },
 };
 const api = {
   models: { 1: makeFloor(1) },

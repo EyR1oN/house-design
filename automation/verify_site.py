@@ -16,7 +16,8 @@ def verify(root):
     data, _ = json.JSONDecoder().raw_decode(page[page.index(marker) + len(marker):])
     assert set(data['models']) == {'1', '2', '3'}, 'Expected both floors and the separate roof'
     assert 'data-floor="3"' in page, 'Roof view control is missing'
-    for floor, item in data['models'].items():
+    assert set(data['mobile']) == {'1', '2'}
+    for floor, item in [*data['models'].items(), *data['mobile'].items()]:
         raw = b''.join(gzip.decompress((root / part).read_bytes()) for part in item['parts'])
         assert len(raw) == item['bytes'], f'Floor {floor} length mismatch'
         assert hashlib.sha256(raw).hexdigest() == item['sha256'], f'Floor {floor} hash mismatch'
@@ -33,9 +34,11 @@ def verify(root):
     assert 'Будинок' in pdf.pages[0].extract_text()
     assert 'window.CORNER_PANTRY=' in page
     assert 'window.HOUSE_WALK' in page
+    assert 'id="joystick"' in page and 'id="settings-toggle"' in page
+    assert '__VIEWER_CSS__' not in page
     assert 'window.HOUSE_ELECTRICAL_MODE' in page
     assert 'electrical-toggle' in page
-    assert 'PROPOSED' in page
+    assert 'data-design-status' in page and 'PROPOSED' in page
     assert 'KeyW' in page and 'ArrowUp' in page
     assert '__FIRST_PERSON_SCRIPT__' not in page
     assert '__HOUSE_DATA_JSON__' not in page
