@@ -147,6 +147,19 @@
       materials.add(ground.material);
     }
     for (const material of materials) {
+      // Keep the microwave's thin glass layers visually separate.
+      if (material.name === 'WEB_Vidro.001') {
+        material.polygonOffset = true;
+        material.polygonOffsetUnits = -6;
+      }
+      // A shared fabric normal map needs this adjustment once per material.
+      if (material.name === 'Fabric' && material.normalMap) material.normalScale.multiplyScalar(.35);
+      if (material.name === 'FabricDenim003_3K') {
+        // Exported roughness averages 0.02, producing mirror-like flashes on folds.
+        material.roughnessMap = null;
+        material.roughness = .86;
+        material.normalScale.multiplyScalar(.45);
+      }
       if (volume.value) {
         material.onBeforeCompile = shade;
         const key = material.name === 'WEB_LIBRARY_PBR_Oak_Floor' ? 'room-oak'

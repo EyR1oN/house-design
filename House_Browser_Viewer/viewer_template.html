@@ -3893,6 +3893,22 @@ Tl[2].rearBalcony = [9.15, .65, -12.23, 6.1];
 Tl[3] = { all: [8.95, 4.4, -6.12, 23] };
 Object.assign(r0, {porch: "Вхід з вулиці", frontBalcony: "Балкон кабінету", rearBalcony: "Балкон спальні"});
 // Fit the projected building envelope, including the nearer porch corners.
+// At overview distances a fixed 5 cm near plane cannot separate millimetre
+// finishes. Bound the safe empty space using the widest ray of the frustum.
+const houseBounds = new Zt();
+function updateDepthRange() {
+  const tangent = Math.tan(xn.fov * Math.PI / 360);
+  const corner = Math.hypot(1, tangent, tangent * xn.aspect);
+  const distance = houseBounds.isEmpty() ? 0 : houseBounds.distanceToPoint(xn.position);
+  // Keep even the corner of a wide phone view within the walker's 19 cm radius.
+  const close = Math.min(.10, .18 / corner);
+  const near = Math.max(close, .5 * distance / corner);
+  if (xn.near !== near) {
+    xn.near = near;
+    xn.updateProjectionMatrix();
+  }
+}
+
 function frameHouse() {
   const tall = xn.aspect < .94;
   const eye = new P(tall ? .20 : .53, va === 3 ? .48 : tall ? .94 : .68, .68).normalize();
@@ -3942,6 +3958,7 @@ function Cs(i="all") {
   }
   xn.lookAt(rn.target);
   rn.update();
+  updateDepthRange();
   Bi = true;
 }
 function Ju() {
@@ -3990,6 +4007,12 @@ async function loadFloor(i) {
   root.position.y = i === 2 ? FLOOR_OFFSET : 0;
   root.traverse(mesh => {
     if (!mesh.isMesh) return;
+    // Both window groups export the top of the 25 mm sills exactly flush
+    // with the masonry. Separate the solid slabs from the reveals once,
+    // leaving the frame, glass and opening dimensions untouched.
+    if (mesh.parent?.name === `PART_R_L${i}_WINDOWS` && mesh.material.name === 'WEB_sill') {
+      mesh.position.y += .004;
+    }
     mesh.frustumCulled = true;
     if (mesh.parent?.userData.viewer_clip_with_walls) mesh.userData.viewer_clip_with_walls = true;
     if (clipsWithHeight(i, mesh)) {
@@ -4001,6 +4024,7 @@ async function loadFloor(i) {
       material.side = Vt;
     }
   });
+  houseBounds.expandByObject(root);
   if (i === 2) {
     const duplicateStairs = root.getObjectByName("PART_R_STAIRS");
     if (duplicateStairs) duplicateStairs.visible = false;
@@ -4062,7 +4086,18 @@ async function El(i) {
     document.body.classList.add("load-error");
   }
 }
-document.querySelectorAll("[data-floor]").forEach(i=>i.onclick=()=>El(Number(i.dataset.floor)));Ke("rooms").onchange=i=>Cs(i.target.value);Ke("reset").onclick=()=>{Ma="orbit",Ke("rooms").value="all",Cs()};Ke("cut").onchange=i=>{Ku=i.target.checked,Ju()};Ke("height").oninput=Ju;Ke("auto").onchange=i=>{bl=i.target.checked,rn.autoRotate=bl};Ke("capture").onclick=()=>{$t.render(Ln,xn);let i=document.createElement("a");i.download="House_Floor_"+va+".png",i.href=$t.domElement.toDataURL("image/png"),i.click()};Ke("photos-button").onclick=()=>{Ke("photos").classList.add("open")};Ke("close-photos").onclick=()=>{Ke("photos").classList.remove("open")};Ke("photos-grid").innerHTML=Gu.photos.map(i=>`<figure><img loading="lazy" alt="${i.title}" src="data:${i.mime||'image/jpeg'};base64,${i.image}"><figcaption>${i.title}</figcaption></figure>`).join("");rn.addEventListener("change",()=>Bi=!0);function $u(){let i=Ke("viewport").getBoundingClientRect();$t.setSize(i.width,i.height),xn.aspect=i.width/i.height,xn.updateProjectionMatrix(),Bi=!0}new ResizeObserver($u).observe(Ke("viewport"));$u();function ju(){if(requestAnimationFrame(ju),document.hidden)return;let i=window.HOUSE_WALK?.active?window.HOUSE_WALK.update():rn.update();(Bi||i||bl)&&($t.render(Ln,xn),Bi=!1)}ju();El(1);window.VIEWER_TEST={PointLight:wi,Data3DTexture:eo,renderer:$t,scene:Ln,camera:xn,controls:rn,showFloor:El,loadAllFloors,fit:Cs,models:ya,Vector3:P,setInternalMode(m){Ma=m},setCut(v){Ku=v;Ju()},markDirty(){Bi=!0}};})();
+document.querySelectorAll("[data-floor]").forEach(i=>i.onclick=()=>El(Number(i.dataset.floor)));Ke("rooms").onchange=i=>Cs(i.target.value);Ke("reset").onclick=()=>{Ma="orbit",Ke("rooms").value="all",Cs()};Ke("cut").onchange=i=>{Ku=i.target.checked,Ju()};Ke("height").oninput=Ju;Ke("auto").onchange=i=>{bl=i.target.checked,rn.autoRotate=bl};Ke("capture").onclick=()=>{$t.render(Ln,xn);let i=document.createElement("a");i.download="House_Floor_"+va+".png",i.href=$t.domElement.toDataURL("image/png"),i.click()};Ke("photos-button").onclick=()=>{Ke("photos").classList.add("open")};Ke("close-photos").onclick=()=>{Ke("photos").classList.remove("open")};Ke("photos-grid").innerHTML=Gu.photos.map(i=>`<figure><img loading="lazy" alt="${i.title}" src="data:${i.mime||'image/jpeg'};base64,${i.image}"><figcaption>${i.title}</figcaption></figure>`).join("");rn.addEventListener("change",()=>Bi=!0);function $u(){let i=Ke("viewport").getBoundingClientRect();$t.setSize(i.width,i.height),xn.aspect=i.width/i.height,xn.updateProjectionMatrix(),Bi=!0}new ResizeObserver($u).observe(Ke("viewport"));$u();
+function ju() {
+  requestAnimationFrame(ju);
+  if (document.hidden) return;
+  const changed = window.HOUSE_WALK?.active ? window.HOUSE_WALK.update() : rn.update();
+  if (Bi || changed || bl) {
+    updateDepthRange();
+    $t.render(Ln, xn);
+    Bi = false;
+  }
+}
+ju();El(1);window.VIEWER_TEST={PointLight:wi,Data3DTexture:eo,renderer:$t,scene:Ln,camera:xn,controls:rn,showFloor:El,loadAllFloors,fit:Cs,models:ya,Vector3:P,setInternalMode(m){Ma=m;updateDepthRange()},setCut(v){Ku=v;Ju()},markDirty(){Bi=!0}};})();
 /**
  * @license
  * Copyright 2010-2025 Three.js Authors
