@@ -77,6 +77,7 @@
 
   function setEnabled(value) {
     enabled = value;
+    window.HOUSE_LIGHTING?.setElectrical(enabled);
     if (enabled) {
       applyToLoadedModels();
     } else {

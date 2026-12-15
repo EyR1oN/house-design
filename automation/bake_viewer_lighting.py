@@ -1,0 +1,179 @@
+"""Bake RGBA8 room lighting for both viewers. Run after geometry/fixture changes.
+
+Optional build dependencies: numpy, scipy, embreex 4.4.0.post1.
+The site build only needs the checked-in compressed result.
+"""
+import gzip
+import json
+import struct
+from pathlib import Path
+
+import numpy as np
+from embreex.mesh_construction import TriangleMesh
+from embreex.rtcore_scene import EmbreeScene
+from scipy.ndimage import gaussian_filter
+from scipy.spatial.transform import Rotation
+
+from open_stair_exit_viewer import read_glb
+
+ROOT = Path(__file__).resolve().parents[1]
+VIEWER = ROOT / 'House_Browser_Viewer'
+ORIGIN = (4.96, -.24, -12.93)
+SHAPE = (116, 104, 224)  # x, height, -plan y. X varies fastest in WebGL.
+STEP = .0625
+UPPER = 3.2
+
+
+def geometry(level, accents, night_accents):
+    doc, buf = read_glb((VIEWER / f'House_Floor_{level}.glb').read_bytes())
+
+    def values(index, width):
+        a = doc['accessors'][index]
+        view = doc['bufferViews'][a['bufferView']]
+        dtype = np.dtype({5126: '<f4', 5125: '<u4', 5123: '<u2', 5121: 'u1'}[a['componentType']])
+        return np.ndarray((a['count'], width), dtype=dtype, buffer=buf,
+                          offset=view.get('byteOffset', 0) + a.get('byteOffset', 0),
+                          strides=(view.get('byteStride', width * dtype.itemsize), dtype.itemsize))
+
+    def visit(index, parent):
+        node = doc['nodes'][index]
+        name = node.get('name', '')
+        # The movable corner rack must not leave a permanent shadow when open.
+        if node.get('extras', {}).get('pantry_role') == 'pivot' or (level == 2 and name == 'PART_R_STAIRS'):
+            return
+        if 'matrix' in node:
+            local = np.reshape(node['matrix'], (4, 4)).T
+        else:
+            local = np.eye(4)
+            local[:3, :3] = Rotation.from_quat(node.get('rotation', [0, 0, 0, 1])).as_matrix()
+            local[:3, :3] *= node.get('scale', [1, 1, 1])
+            local[:3, 3] = node.get('translation', [0, 0, 0])
+        world = (parent @ local).astype('f')
+        for child in node.get('children', []):
+            yield from visit(child, world)
+        if 'mesh' not in node:
+            return
+        if name.startswith('R3_LED_Living_'):
+            for t in np.linspace(-.45, .45, 8):
+                accents.append((world[:3, 3] + t * world[:3, :3].sum(axis=1) - [0, .09, 0], .09))
+        if name.startswith('R15_Hood_Underside_Light'):
+            accents.append((world[:3, 3] - [0, .07, 0], .19))
+        for p in doc['meshes'][node['mesh']]['primitives']:
+            material = doc['materials'][p['material']] if 'material' in p else {}
+            if material.get('alphaMode') == 'BLEND' or p.get('mode', 4) != 4:
+                continue
+            points = values(p['attributes']['POSITION'], 3) @ world[:3, :3].T + world[:3, 3]
+            # The two desk lamps and built-in strips have no separate outlet
+            # coordinates for each emitter. Sample their actual geometry.
+            if name.startswith('LIB_Office_Task_Lamp_'):
+                head = points[points[:, 1] > points[:, 1].max() - .08]
+                center = (head.min(0) + head.max(0)) * .5
+                night_accents.append((center - [.04, .13, 0], .43, 1.2))
+            if name.startswith('R3_LED_Closet_'):
+                center = (points.min(0) + points.max(0)) * .5
+                for dy in (-.72, -.24, .24, .72):
+                    night_accents.append((center + [0, dy, 0], .052, 1.1))
+            if material.get('name') == 'WEB_R3 LED warm dimmable diffuser':
+                # Two perpendicular ceiling strips in the bedroom.
+                for axis in (0, 2):
+                    cross = 2 - axis
+                    side = points[:, cross]
+                    edge = side.min() if axis == 0 else side.max()
+                    strip = points[np.abs(side - edge) < .04]
+                    center = (strip.min(0) + strip.max(0)) * .5 - [0, .11, 0]
+                    for pos in np.arange(strip[:, axis].min() + .18, strip[:, axis].max(), .38):
+                        center[axis] = pos
+                        night_accents.append((center.copy(), .095, 1.9))
+            if 'indices' in p:
+                points = points[values(p['indices'], 1).ravel()]
+            yield points.reshape(-1, 3, 3)
+
+    base = np.eye(4)
+    base[1, 3] = (level - 1) * UPPER
+    for index in doc['scenes'][doc.get('scene', 0)]['nodes']:
+        yield from visit(index, base)
+
+
+def bake():
+    accents = []
+    night_accents = []
+    scene = EmbreeScene()
+    triangles = np.concatenate([tri for i in (1, 2) for tri in geometry(i, accents, night_accents)])
+    TriangleMesh(scene, triangles)
+    print('Triangles:', len(triangles), flush=True)
+    del triangles
+    grid = np.indices(SHAPE[::-1], dtype='f')[::-1].reshape(3, -1).T
+    xyz = np.ascontiguousarray((grid + .5) * STEP + np.array(ORIGIN, 'f'))
+
+    def blur(field, radius):
+        return gaussian_filter(field.reshape(SHAPE[::-1]), radius).ravel()
+
+    def trace(direction):
+        rays = np.empty_like(xyz)
+        rays[:] = direction
+        return scene.run(xyz, rays, query='DISTANCE')
+
+    # A low-discrepancy sphere estimates short-range occlusion and sky visibility.
+    ao = np.zeros(len(xyz), 'f')
+    sky = np.zeros_like(ao)
+    samples = 32
+    for i in range(samples):
+        y = (i + .5) * 2 / samples - 1
+        angle = i * 2.39996323
+        r = np.sqrt(1 - y*y)
+        d = trace([r*np.cos(angle), y, r*np.sin(angle)])
+        ao += .68 * np.exp(-d / .23) + .32 * np.exp(-d / 1.1)
+        if y > -.2:
+            sky += (d > 20)
+        if i % 8 == 7:
+            print('Ambient samples:', i + 1, flush=True)
+    openness = np.clip(1.16 - blur(ao / samples, .63) * 1.38, .18, 1)
+    sun = blur((trace([.84, .53, -.64]) > 20).astype('f'), 1.32)
+    daylight = np.clip(blur(sky, 2.8) * .06 + .68 * sun, 0, 1)
+    warm = np.zeros_like(ao)
+    night = np.zeros_like(ao)
+
+    def illuminate(target, center, strength, radius):
+        center = np.asarray(center, 'f')
+        region = np.flatnonzero(np.all(np.abs(xyz - center) < radius, axis=1))
+        start = xyz[region]
+        delta = center - start
+        distance = np.linalg.norm(delta, axis=1).clip(.001)
+        hit = scene.run(start, delta / distance[:, None], query='DISTANCE')
+        visible = hit >= distance - .018
+        falloff = (1 - np.minimum(distance / radius, 1)**2)**2
+        target[region] += strength * visible * falloff / (.32 + distance**2)
+
+    devices = ROOT / 'House_Library_Design/data/electrical_points.json'
+    for light in json.loads(devices.read_text(encoding='utf-8')):
+        if light['type'] != 'LIGHT_POINT':
+            continue
+        height = light['height_aff_m'] + (light['level'] - 1) * UPPER
+        center = np.array([light['x_m'], height, -light['y_m']])
+        if light['face'] == 'CEILING_OR_FIXTURE':
+            illuminate(warm, center - [0, .19, 0], 1.35, 4.1)
+        else:
+            dx, dz = {'N': (0, -1), 'S': (0, 1), 'E': (1, 0), 'W': (-1, 0)}[light['face']]
+            if light['proposed_group'].startswith('NIGHT_'):
+                illuminate(night, center + [.13 * dx, -.045, .13 * dz], .38, 1.38)
+            else:
+                # Set the virtual source just clear of the shade and mounting plate.
+                illuminate(night, center + [.19 * dx, .08, .19 * dz], .86, 2.75)
+    for center, strength, radius in night_accents:
+        illuminate(night, center, strength, radius)
+    for center, strength in accents:
+        illuminate(warm, center, strength, 1.9)
+
+    # Store linear light with a soft shoulder near each lamp.
+    channels = (openness, daylight, 1 - np.exp(-blur(warm, 1.7)), 1 - np.exp(-blur(night, 1.18)))
+    rgba = np.rint(np.column_stack(channels) * 255).astype('u1')
+    header = struct.pack('<3I4f', *SHAPE, *ORIGIN, STEP)
+    # Planar layout compresses the mostly-empty night channel efficiently.
+    planes = ((rgba.T.astype('u2') + 1) // 3 * 3).astype('u1')
+    compressed = gzip.compress(header + planes.tobytes(), compresslevel=6, mtime=0)
+    (VIEWER / 'lighting.bin.gz').write_bytes(compressed)
+    print('Lighting bytes:', len(compressed), 'channel maxima:', rgba.max(axis=0))
+
+
+if __name__ == '__main__':
+    bake()
