@@ -3490,75 +3490,6 @@
     ]
   },
   {
-    "label": "Entry_Ready_Plant",
-    "role": "potted_plant",
-    "group": "Entry",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/3190e179-4d27-4c4d-9b8e-2cd375cf0112/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        6.650000095367432,
-        6.829999923706055
-      ],
-      [
-        0.3400000035762787,
-        0.5199999809265137
-      ],
-      [
-        0.4699999988079071,
-        0.6800000071525574
-      ]
-    ],
-    "scale": [
-      0.4433665597779804,
-      0.3893806763884867,
-      0.5790262777048609
-    ],
-    "objects": [
-      "LIB_Entry_Ready_Plant_pot_PREPARED",
-      "LIB_Entry_Ready_Plant_plant_PREPARED"
-    ]
-  },
-  {
-    "label": "Entry_Ready_Books",
-    "role": "books",
-    "group": "Entry",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/585219d4-27fe-4d13-ac40-f8dfbfab8c62/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        6.970000267028809,
-        7.170000076293945
-      ],
-      [
-        0.3349999785423279,
-        0.5049999952316284
-      ],
-      [
-        0.4699999988079071,
-        0.6499999761581421
-      ]
-    ],
-    "scale": [
-      0.7606472037354519,
-      0.6372970510232834,
-      0.5842221708807439
-    ],
-    "objects": [
-      "LIB_Entry_Ready_Books_sapiens_PREPARED",
-      "LIB_Entry_Ready_Books_Mark Manson_PREPARED",
-      "LIB_Entry_Ready_Books_ikigai_PREPARED",
-      "LIB_Entry_Ready_Books_hygge_PREPARED",
-      "LIB_Entry_Ready_Books_how to_PREPARED",
-      "LIB_Entry_Ready_Books_green_PREPARED",
-      "LIB_Entry_Ready_Books_factfullness_PREPARED",
-      "LIB_Entry_Ready_Books_Book Collectipon 01_PREPARED",
-      "LIB_Entry_Ready_Books_1984_PREPARED"
-    ]
-  },
-  {
     "label": "Kitchen_Cutting_Boards",
     "role": "kitchen_accessories",
     "group": "Kitchen",
@@ -3923,16 +3854,16 @@
     "license": "royalty_free",
     "bounds": [
       [
-        7.747757911682129,
-        8.444055557250977
+        7.747758,
+        8.444056
       ],
       [
-        2.5524415969848633,
-        3.299999952316284
+        2.6,
+        3.347558
       ],
       [
-        0.006000000052154064,
-        2.0999999046325684
+        0.006,
+        2.1
       ]
     ],
     "scale": [
@@ -5297,16 +5228,16 @@
     ],
     "bounds": [
       [
-        8.878000259399414,
-        8.998001098632812
+        8.878,
+        8.998001
       ],
       [
-        1.9299997091293335,
-        2.049999713897705
+        1.36,
+        1.48
       ],
       [
-        1.8000001907348633,
-        2.1000001430511475
+        2.35,
+        2.65
       ]
     ],
     "objects": [
@@ -5382,16 +5313,16 @@
     "level": 1,
     "bounds": [
       [
-        7.690000057220459,
-        8.09000015258789
+        8.326202,
+        8.430202
       ],
       [
-        0.20000000298023224,
-        0.31300002336502075
+        0.36,
+        0.76
       ],
       [
-        1.184999942779541,
-        1.6150000095367432
+        1.335,
+        1.765
       ]
     ],
     "objects": [
@@ -5891,35 +5822,6 @@
     "note": "Illustrative clearance model. Brand and capacity do not specify an electrical interface."
   },
   {
-    "label": "EV_Future",
-    "role": "charger_reserve",
-    "level": 1,
-    "group": "Exterior",
-    "bounds": [
-      [
-        10.468,
-        10.712
-      ],
-      [
-        -0.3425,
-        -0.18
-      ],
-      [
-        0.525,
-        0.915
-      ]
-    ],
-    "objects": [
-      "E1_117_EV",
-      "E1_117_EV_Fascia",
-      "E1_117_EV_Display",
-      "E1_117_EV_Indicator",
-      "E1_117_EV_Inlet",
-      "E1_117_EV_Cap"
-    ],
-    "note": "Future position only, 1.20 m above grade. No cable or live supply."
-  },
-  {
     "label": "AirConditioner_Living",
     "role": "indoor_unit",
     "level": 1,
@@ -6021,31 +5923,6 @@
       "E1_122_WIFI_Face",
       "E1_122_WIFI_Halo",
       "E1_122_WIFI_Cap"
-    ]
-  },
-  {
-    "label": "Night_L1_133",
-    "role": "night_light",
-    "level": 1,
-    "group": "Entry",
-    "bounds": [
-      [
-        6.69,
-        7.29
-      ],
-      [
-        0.6625,
-        0.686
-      ],
-      [
-        0.2695,
-        0.284
-      ]
-    ],
-    "objects": [
-      "L1_133",
-      "L1_133_Lens",
-      "L1_133_Sensor"
     ]
   },
   {

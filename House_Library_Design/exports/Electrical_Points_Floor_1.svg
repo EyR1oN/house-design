@@ -29,9 +29,8 @@
 <polygon points="407.7,1680.7 496.3,1680.7 496.3,1558.5 496.3,1554.2 483.1,1554.2 452.6,1554.2 452.6,1558.5 452.6,1637.0 407.7,1637.0" fill="#cdc5b5" stroke="#948a78" stroke-width="1"/>
 <polygon points="689.5,1680.7 733.2,1680.7 733.2,1637.0 689.5,1637.0" fill="#cdc5b5" stroke="#948a78" stroke-width="1"/>
 <rect x="689.50" y="1637.00" width="43.70" height="43.70" fill="none" stroke="#737986" stroke-dasharray="5 4"/>
-<circle cx="212.25" cy="1636.367" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_001_SOCKET / Vacuum and general use / 0.30m</title></circle>
-<circle cx="335.3" cy="1636.35" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_002_SOCKET / Bench charging / 0.66m</title></circle>
-<circle cx="451.991" cy="1420.8" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_003_SWITCH / Entry + hall light / 1.05m</title></circle>
+<circle cx="451.99" cy="1401.25" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_001_SOCKET / Double outlet under the entry switches / 0.30m</title></circle>
+<circle cx="451.99" cy="1420.8" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_003_SWITCH / Entry and hall together / independent porch light / 1.05m</title></circle>
 <circle cx="393.317" cy="1177" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_004_SWITCH / Kitchen ceiling, second key spare / 1.05m</title></circle>
 <circle cx="686.107" cy="855" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_005_SOCKET / Blender and mixer at the worktop beside the hob / 1.12m</title></circle>
 <circle cx="686.107" cy="855" r="5" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_006_SOCKET / Second small appliance outlet at the worktop beside the hob / 1.28m</title></circle>
@@ -51,7 +50,7 @@
 <circle cx="125.481" cy="669.85" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_021_SOCKET / Robot charging in stair storage / 0.30m</title></circle>
 <circle cx="688.879" cy="1263.25" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_022_SOCKET / Washer outlet directly behind the washer / 0.55m</title></circle>
 <circle cx="688.879" cy="1263.25" r="5" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_023_SOCKET / Dryer outlet directly behind the dryer / 1.45m</title></circle>
-<circle cx="467.045" cy="1258.65" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_024_SWITCH / Laundry light / 1.05m</title></circle>
+<circle cx="451.99" cy="1378.25" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_024_SWITCH / Laundry light from foyer, latch side / 1.05m</title></circle>
 <circle cx="242.776" cy="990.7" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_025_SWITCH / Shower ceiling light and independent extractor control / 1.05m</title></circle>
 <circle cx="125.481" cy="965.4" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_026_SOCKET / Grooming point outside shower footprint; wet-zone review required / 1.12m</title></circle>
 <circle cx="310" cy="1464.5" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_051 / Ceiling / 2.88m</title></circle>
@@ -68,30 +67,24 @@
 <circle cx="618.2" cy="1361" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_093_SOCKET / Gas-boiler power provision beside the appliance / 1.85m</title></circle>
 <circle cx="246.75" cy="300.19" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_094_SWITCH / Lower two-way stair light control beside terrace door, before first step / 1.05m</title></circle>
 <circle cx="124.848" cy="429.5" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_097 / Lower stair wall light controlled together with the upper sconce / 2.08m</title></circle>
-<circle cx="515.102" cy="1431.15" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_099_SOCKET / Front outdoor outlet beside the entrance / 0.42m</title></circle>
+<circle cx="752.003" cy="1110.3" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_099_SOCKET / Side facade outlet below the kitchen window near the porch / 0.42m</title></circle>
 <circle cx="699.85" cy="237.047" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_100_SOCKET / Rear outdoor outlet near the right corner / 0.10m</title></circle>
-<circle cx="451.968" cy="1401.25" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_101_SWITCH / Porch light switch beside the entry controls / 1.05m</title></circle>
 <circle cx="246.75" cy="300.191" r="5" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_102_SWITCH / Terrace light switch above the stair switch / 1.22m</title></circle>
-<circle cx="514.47" cy="1431.15" r="5" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_103 / Porch wall light / 1.95m</title></circle>
+<circle cx="514.47" cy="1496.7" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_103 / Porch light centered above entry / 2.50m</title></circle>
 <circle cx="261.7" cy="237.68" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_104 / Terrace wall light / 1.87m</title></circle>
-<circle cx="400.85" cy="1631.825" r="8" fill="#68547b" stroke="#fff" stroke-width="2"><title>E1_106_PANEL / Main distribution panel, proposed position / 1.40m</title></circle>
+<circle cx="457.798" cy="1595.6" r="8" fill="#68547b" stroke="#fff" stroke-width="2"><title>E1_106_PANEL / Recessed panel behind entry door / 1.55m</title></circle>
 <circle cx="125.482" cy="1020.6" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_109_SOCKET / Concealed recessed outlet behind illuminated mirror / 1.33m</title></circle>
-<circle cx="403.15" cy="1635.39" r="8" fill="#68547b" stroke="#fff" stroke-width="2"><title>E1_115_RESERVE / Backup power interface location only, no live connector specified / 0.71m</title></circle>
-<circle cx="274.925" cy="1636.356" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_116_SOCKET / General use under bench / 0.14m</title></circle>
-<circle cx="711.35" cy="1687.83" r="8" fill="#326887" stroke="#fff" stroke-width="2"><title>E1_117_EV / Future EV charger on driveway side of entry column / 0.72m</title></circle>
 <circle cx="677.77" cy="713.55" r="8" fill="#268488" stroke="#fff" stroke-width="2"><title>E1_118_AC / Proposed indoor unit, final services pending / 2.53m</title></circle>
 <circle cx="139.8" cy="1348.35" r="8" fill="#476397" stroke="#fff" stroke-width="2"><title>E1_120_LAN / Communications cabinet in upper wardrobe compartment / 2.42m</title></circle>
 <circle cx="125.494" cy="1308.675" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_121_SOCKET / Network equipment power provision / 2.40m</title></circle>
 <circle cx="324.95" cy="887.2" r="8" fill="#476397" stroke="#fff" stroke-width="2"><title>E1_122_WIFI / Ceiling Wi-Fi access point / 2.88m</title></circle>
-<circle cx="297.35" cy="1582.72" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_133 / Low night light with local motion and dusk sensing / 0.28m</title></circle>
 <circle cx="125.655" cy="362.8" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_134 / Low night light with local motion and dusk sensing / 0.78m</title></circle>
 <circle cx="125.655" cy="450.2" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_135 / Low night light with local motion and dusk sensing / 1.12m</title></circle>
 <circle cx="125.655" cy="542.2" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_136 / Low night light with local motion and dusk sensing / 1.82m</title></circle>
 <circle cx="125.655" cy="634.2" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_137 / Low night light with local motion and dusk sensing / 2.54m</title></circle>
 <circle cx="125.655" cy="706.65" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_138 / Low night light with local motion and dusk sensing / 3.07m</title></circle>
-<text x="222.25" y="1629.367" font-size="13" font-weight="bold" fill="#ae6928">001</text>
-<text x="345.3" y="1629.35" font-size="13" font-weight="bold" fill="#ae6928">002</text>
-<text x="461.991" y="1413.8" font-size="13" font-weight="bold" fill="#4a8263">003</text>
+<text x="461.99" y="1394.25" font-size="13" font-weight="bold" fill="#ae6928">001</text>
+<text x="461.99" y="1413.8" font-size="13" font-weight="bold" fill="#4a8263">003</text>
 <text x="403.317" y="1170" font-size="13" font-weight="bold" fill="#4a8263">004</text>
 <text x="696.107" y="848" font-size="13" font-weight="bold" fill="#ae6928">005</text>
 <text x="646.107" y="890" font-size="13" font-weight="bold" fill="#ae6928">006</text>
@@ -111,7 +104,7 @@
 <text x="135.481" y="662.85" font-size="13" font-weight="bold" fill="#ae6928">021</text>
 <text x="698.879" y="1256.25" font-size="13" font-weight="bold" fill="#ae6928">022</text>
 <text x="698.879" y="1285.25" font-size="13" font-weight="bold" fill="#ae6928">023</text>
-<text x="477.045" y="1251.65" font-size="13" font-weight="bold" fill="#4a8263">024</text>
+<text x="461.99" y="1371.25" font-size="13" font-weight="bold" fill="#4a8263">024</text>
 <text x="252.776" y="983.7" font-size="13" font-weight="bold" fill="#4a8263">025</text>
 <text x="135.481" y="958.4" font-size="13" font-weight="bold" fill="#ae6928">026</text>
 <text x="320" y="1457.5" font-size="13" font-weight="bold" fill="#9b873d">051</text>
@@ -128,22 +121,17 @@
 <text x="628.2" y="1354" font-size="13" font-weight="bold" fill="#ae6928">093</text>
 <text x="256.75" y="293.19" font-size="13" font-weight="bold" fill="#4a8263">094</text>
 <text x="134.848" y="422.5" font-size="13" font-weight="bold" fill="#9b873d">097</text>
-<text x="525.102" y="1424.15" font-size="13" font-weight="bold" fill="#ae6928">099</text>
+<text x="762.003" y="1103.3" font-size="13" font-weight="bold" fill="#ae6928">099</text>
 <text x="709.85" y="230.047" font-size="13" font-weight="bold" fill="#ae6928">100</text>
-<text x="461.968" y="1394.25" font-size="13" font-weight="bold" fill="#4a8263">101</text>
 <text x="234.75" y="335.191" font-size="13" font-weight="bold" fill="#4a8263">102</text>
-<text x="502.47" y="1466.15" font-size="13" font-weight="bold" fill="#9b873d">103</text>
+<text x="524.47" y="1489.7" font-size="13" font-weight="bold" fill="#9b873d">103</text>
 <text x="271.7" y="230.68" font-size="13" font-weight="bold" fill="#9b873d">104</text>
-<text x="410.85" y="1624.825" font-size="13" font-weight="bold" fill="#68547b">106</text>
+<text x="467.798" y="1588.6" font-size="13" font-weight="bold" fill="#68547b">106</text>
 <text x="135.482" y="1013.6" font-size="13" font-weight="bold" fill="#ae6928">109</text>
-<text x="413.15" y="1657.39" font-size="13" font-weight="bold" fill="#68547b">115</text>
-<text x="284.925" y="1629.356" font-size="13" font-weight="bold" fill="#ae6928">116</text>
-<text x="699.35" y="1667.83" font-size="13" font-weight="bold" fill="#326887">117</text>
 <text x="687.77" y="706.55" font-size="13" font-weight="bold" fill="#268488">118</text>
 <text x="149.8" y="1341.35" font-size="13" font-weight="bold" fill="#476397">120</text>
 <text x="135.494" y="1301.675" font-size="13" font-weight="bold" fill="#ae6928">121</text>
 <text x="334.95" y="880.2" font-size="13" font-weight="bold" fill="#476397">122</text>
-<text x="307.35" y="1575.72" font-size="13" font-weight="bold" fill="#9b873d">133</text>
 <text x="135.655" y="355.8" font-size="13" font-weight="bold" fill="#9b873d">134</text>
 <text x="135.655" y="443.2" font-size="13" font-weight="bold" fill="#9b873d">135</text>
 <text x="135.655" y="535.2" font-size="13" font-weight="bold" fill="#9b873d">136</text>
@@ -151,125 +139,113 @@
 <text x="135.655" y="699.65" font-size="13" font-weight="bold" fill="#9b873d">138</text>
 <text x="950" y="166" font-size="22" fill="#312e28">Номер · приміщення · пристрій · висота</text>
 <circle cx="953" cy="230" r="5" fill="#ae6928"/>
-<text x="970" y="236" font-size="17" fill="#39342d">001 · Передпокій · Розетка ×2 · 0.30 м</text>
-<circle cx="953" cy="265" r="5" fill="#ae6928"/>
-<text x="970" y="271" font-size="17" fill="#39342d">002 · Передпокій · Розетка ×2 · 0.66 м</text>
+<text x="970" y="236" font-size="17" fill="#39342d">001 · Передпокій · Розетка ×2 · Під вимикачами · 0.30 м</text>
+<circle cx="953" cy="265" r="5" fill="#4a8263"/>
+<text x="970" y="271" font-size="17" fill="#39342d">003 · Передпокій · Вимикач ×2 · Вхід і хол / ґанок · 1.05 м</text>
 <circle cx="953" cy="300" r="5" fill="#4a8263"/>
-<text x="970" y="306" font-size="17" fill="#39342d">003 · Передпокій · Вимикач ×2 · 1.05 м</text>
-<circle cx="953" cy="335" r="5" fill="#4a8263"/>
-<text x="970" y="341" font-size="17" fill="#39342d">004 · Кухня · Вимикач ×2 · Стеля та резерв · 1.05 м</text>
+<text x="970" y="306" font-size="17" fill="#39342d">004 · Кухня · Вимикач ×2 · Стеля та резерв · 1.05 м</text>
+<circle cx="953" cy="335" r="5" fill="#ae6928"/>
+<text x="970" y="341" font-size="17" fill="#39342d">005 · Кухня · Розетка ×2 · Фартух · блендер і міксер · 1.12 м</text>
 <circle cx="953" cy="370" r="5" fill="#ae6928"/>
-<text x="970" y="376" font-size="17" fill="#39342d">005 · Кухня · Розетка ×2 · Фартух · блендер і міксер · 1.12 м</text>
+<text x="970" y="376" font-size="17" fill="#39342d">006 · Кухня · Розетка ×2 · Фартух · дрібна техніка · 1.28 м</text>
 <circle cx="953" cy="405" r="5" fill="#ae6928"/>
-<text x="970" y="411" font-size="17" fill="#39342d">006 · Кухня · Розетка ×2 · Фартух · дрібна техніка · 1.28 м</text>
+<text x="970" y="411" font-size="17" fill="#39342d">007 · Кухня · Розетка · 2.22 м</text>
 <circle cx="953" cy="440" r="5" fill="#ae6928"/>
-<text x="970" y="446" font-size="17" fill="#39342d">007 · Кухня · Розетка · 2.22 м</text>
+<text x="970" y="446" font-size="17" fill="#39342d">008 · Кухня · Розетка · 2.22 м</text>
 <circle cx="953" cy="475" r="5" fill="#ae6928"/>
-<text x="970" y="481" font-size="17" fill="#39342d">008 · Кухня · Розетка · 2.22 м</text>
+<text x="970" y="481" font-size="17" fill="#39342d">009 · Кухня · Розетка · 2.22 м</text>
 <circle cx="953" cy="510" r="5" fill="#ae6928"/>
-<text x="970" y="516" font-size="17" fill="#39342d">009 · Кухня · Розетка · 2.22 м</text>
-<circle cx="953" cy="545" r="5" fill="#ae6928"/>
-<text x="970" y="551" font-size="17" fill="#39342d">010 · Кухня · Розетка · 0.50 м</text>
-<circle cx="953" cy="580" r="5" fill="#b94e42"/>
-<text x="970" y="586" font-size="17" fill="#39342d">011 · Кухня · Підключення плити · 0.35 м</text>
+<text x="970" y="516" font-size="17" fill="#39342d">010 · Кухня · Розетка · 0.50 м</text>
+<circle cx="953" cy="545" r="5" fill="#b94e42"/>
+<text x="970" y="551" font-size="17" fill="#39342d">011 · Кухня · Підключення плити · 0.35 м</text>
+<circle cx="953" cy="580" r="5" fill="#ae6928"/>
+<text x="970" y="586" font-size="17" fill="#39342d">012 · Кухня · Розетка · 2.30 м</text>
 <circle cx="953" cy="615" r="5" fill="#ae6928"/>
-<text x="970" y="621" font-size="17" fill="#39342d">012 · Кухня · Розетка · 2.30 м</text>
-<circle cx="953" cy="650" r="5" fill="#ae6928"/>
-<text x="970" y="656" font-size="17" fill="#39342d">013 · Вітальня · Розетка ×2 · 1.35 м</text>
-<circle cx="953" cy="685" r="5" fill="#516dac"/>
-<text x="970" y="691" font-size="17" fill="#39342d">014 · Вітальня · Ethernet · 1.35 м</text>
+<text x="970" y="621" font-size="17" fill="#39342d">013 · Вітальня · Розетка ×2 · 1.35 м</text>
+<circle cx="953" cy="650" r="5" fill="#516dac"/>
+<text x="970" y="656" font-size="17" fill="#39342d">014 · Вітальня · Ethernet · 1.35 м</text>
+<circle cx="953" cy="685" r="5" fill="#ae6928"/>
+<text x="970" y="691" font-size="17" fill="#39342d">015 · Вітальня · Розетка ×2 · 0.32 м</text>
 <circle cx="953" cy="720" r="5" fill="#ae6928"/>
-<text x="970" y="726" font-size="17" fill="#39342d">015 · Вітальня · Розетка ×2 · 0.32 м</text>
+<text x="970" y="726" font-size="17" fill="#39342d">016 · Вітальня · Розетка ×2 · Біля дивана · 0.30 м</text>
 <circle cx="953" cy="755" r="5" fill="#ae6928"/>
-<text x="970" y="761" font-size="17" fill="#39342d">016 · Вітальня · Розетка ×2 · Біля дивана · 0.30 м</text>
-<circle cx="953" cy="790" r="5" fill="#ae6928"/>
-<text x="970" y="796" font-size="17" fill="#39342d">018 · Вітальня · Розетка ×2 · 0.30 м</text>
+<text x="970" y="761" font-size="17" fill="#39342d">018 · Вітальня · Розетка ×2 · 0.30 м</text>
+<circle cx="953" cy="790" r="5" fill="#4a8263"/>
+<text x="970" y="796" font-size="17" fill="#39342d">019 · Вітальня · Вимикач ×2 · 1.05 м</text>
 <circle cx="953" cy="825" r="5" fill="#4a8263"/>
-<text x="970" y="831" font-size="17" fill="#39342d">019 · Вітальня · Вимикач ×2 · 1.05 м</text>
-<circle cx="953" cy="860" r="5" fill="#4a8263"/>
-<text x="970" y="866" font-size="17" fill="#39342d">020 · Комора · Вимикач · 1.05 м</text>
+<text x="970" y="831" font-size="17" fill="#39342d">020 · Комора · Вимикач · 1.05 м</text>
+<circle cx="953" cy="860" r="5" fill="#ae6928"/>
+<text x="970" y="866" font-size="17" fill="#39342d">021 · Комора · Розетка · Робот-пилосос · 0.30 м</text>
 <circle cx="953" cy="895" r="5" fill="#ae6928"/>
-<text x="970" y="901" font-size="17" fill="#39342d">021 · Комора · Розетка · Робот-пилосос · 0.30 м</text>
+<text x="970" y="901" font-size="17" fill="#39342d">022 · Пральня · Розетка · Пральна машина · за колоною · 0.55 м</text>
 <circle cx="953" cy="930" r="5" fill="#ae6928"/>
-<text x="970" y="936" font-size="17" fill="#39342d">022 · Пральня · Розетка · Пральна машина · за колоною · 0.55 м</text>
-<circle cx="953" cy="965" r="5" fill="#ae6928"/>
-<text x="970" y="971" font-size="17" fill="#39342d">023 · Пральня · Розетка · Сушарка · за колоною · 1.45 м</text>
+<text x="970" y="936" font-size="17" fill="#39342d">023 · Пральня · Розетка · Сушарка · за колоною · 1.45 м</text>
+<circle cx="953" cy="965" r="5" fill="#4a8263"/>
+<text x="970" y="971" font-size="17" fill="#39342d">024 · Передпокій · Вимикач · Пральня · 1.05 м</text>
 <circle cx="953" cy="1000" r="5" fill="#4a8263"/>
-<text x="970" y="1006" font-size="17" fill="#39342d">024 · Пральня · Вимикач · 1.05 м</text>
-<circle cx="953" cy="1035" r="5" fill="#4a8263"/>
-<text x="970" y="1041" font-size="17" fill="#39342d">025 · Душова · Вимикач ×2 · Стеля / витяжка · 1.05 м</text>
-<circle cx="953" cy="1070" r="5" fill="#ae6928"/>
-<text x="970" y="1076" font-size="17" fill="#39342d">026 · Душова · Розетка · Біля умивальника · 1.12 м</text>
+<text x="970" y="1006" font-size="17" fill="#39342d">025 · Душова · Вимикач ×2 · Стеля / витяжка · 1.05 м</text>
+<circle cx="953" cy="1035" r="5" fill="#ae6928"/>
+<text x="970" y="1041" font-size="17" fill="#39342d">026 · Душова · Розетка · Біля умивальника · 1.12 м</text>
+<circle cx="953" cy="1070" r="5" fill="#9b873d"/>
+<text x="970" y="1076" font-size="17" fill="#39342d">051 · Передпокій · Світло · 2.88 м</text>
 <circle cx="953" cy="1105" r="5" fill="#9b873d"/>
-<text x="970" y="1111" font-size="17" fill="#39342d">051 · Передпокій · Світло · 2.88 м</text>
+<text x="970" y="1111" font-size="17" fill="#39342d">052 · Кухня · Світло · 2.88 м</text>
 <circle cx="953" cy="1140" r="5" fill="#9b873d"/>
-<text x="970" y="1146" font-size="17" fill="#39342d">052 · Кухня · Світло · 2.88 м</text>
+<text x="970" y="1146" font-size="17" fill="#39342d">054 · Вітальня · Світло · 2.88 м</text>
 <circle cx="953" cy="1175" r="5" fill="#9b873d"/>
-<text x="970" y="1181" font-size="17" fill="#39342d">054 · Вітальня · Світло · 2.88 м</text>
+<text x="970" y="1181" font-size="17" fill="#39342d">055 · Вітальня · Світло · По центру стола · 2.89 м</text>
 <circle cx="953" cy="1210" r="5" fill="#9b873d"/>
-<text x="970" y="1216" font-size="17" fill="#39342d">055 · Вітальня · Світло · По центру стола · 2.89 м</text>
+<text x="970" y="1216" font-size="17" fill="#39342d">057 · Душова · Світло · 2.88 м</text>
 <circle cx="953" cy="1245" r="5" fill="#9b873d"/>
-<text x="970" y="1251" font-size="17" fill="#39342d">057 · Душова · Світло · 2.88 м</text>
+<text x="970" y="1251" font-size="17" fill="#39342d">058 · Пральня · Світло · 2.88 м</text>
 <circle cx="953" cy="1280" r="5" fill="#9b873d"/>
-<text x="970" y="1286" font-size="17" fill="#39342d">058 · Пральня · Світло · 2.88 м</text>
-<circle cx="953" cy="1315" r="5" fill="#9b873d"/>
-<text x="970" y="1321" font-size="17" fill="#39342d">059 · Комора · Світло · 1.90 м</text>
-<circle cx="953" cy="1350" r="5" fill="#777b85"/>
-<text x="970" y="1356" font-size="17" fill="#39342d">070 · Душова · Вентилятор · 2.40 м</text>
+<text x="970" y="1286" font-size="17" fill="#39342d">059 · Комора · Світло · 1.90 м</text>
+<circle cx="953" cy="1315" r="5" fill="#777b85"/>
+<text x="970" y="1321" font-size="17" fill="#39342d">070 · Душова · Вентилятор · 2.40 м</text>
+<circle cx="953" cy="1350" r="5" fill="#4a8263"/>
+<text x="970" y="1356" font-size="17" fill="#39342d">090 · Вітальня · Вимикач ×2 · 1.05 м</text>
 <circle cx="953" cy="1385" r="5" fill="#4a8263"/>
-<text x="970" y="1391" font-size="17" fill="#39342d">090 · Вітальня · Вимикач ×2 · 1.05 м</text>
+<text x="970" y="1391" font-size="17" fill="#39342d">091 · Вітальня · Вимикач ×2 · 1.05 м</text>
 <circle cx="953" cy="1420" r="5" fill="#4a8263"/>
-<text x="970" y="1426" font-size="17" fill="#39342d">091 · Вітальня · Вимикач ×2 · 1.05 м</text>
-<circle cx="953" cy="1455" r="5" fill="#4a8263"/>
-<text x="970" y="1461" font-size="17" fill="#39342d">092 · Вітальня · Вимикач ×2 · 1.05 м</text>
-<circle cx="953" cy="1490" r="5" fill="#ae6928"/>
-<text x="970" y="1496" font-size="17" fill="#39342d">093 · Пральня · Розетка · 1.85 м</text>
-<circle cx="953" cy="1525" r="5" fill="#4a8263"/>
-<text x="970" y="1531" font-size="17" fill="#39342d">094 · Сходи · Вимикач · 1.05 м</text>
-<circle cx="953" cy="1560" r="5" fill="#9b873d"/>
-<text x="970" y="1566" font-size="17" fill="#39342d">097 · Сходи · Світло · 2.08 м</text>
+<text x="970" y="1426" font-size="17" fill="#39342d">092 · Вітальня · Вимикач ×2 · 1.05 м</text>
+<circle cx="953" cy="1455" r="5" fill="#ae6928"/>
+<text x="970" y="1461" font-size="17" fill="#39342d">093 · Пральня · Розетка · 1.85 м</text>
+<circle cx="953" cy="1490" r="5" fill="#4a8263"/>
+<text x="970" y="1496" font-size="17" fill="#39342d">094 · Сходи · Вимикач · 1.05 м</text>
+<circle cx="953" cy="1525" r="5" fill="#9b873d"/>
+<text x="970" y="1531" font-size="17" fill="#39342d">097 · Сходи · Світло · 2.08 м</text>
+<circle cx="953" cy="1560" r="5" fill="#ae6928"/>
+<text x="970" y="1566" font-size="17" fill="#39342d">099 · Фасад · Розетка · Збоку під вікном кухні · 0.42 м</text>
 <circle cx="953" cy="1595" r="5" fill="#ae6928"/>
-<text x="970" y="1601" font-size="17" fill="#39342d">099 · Фасад · Розетка · Біля входу · 0.42 м</text>
-<circle cx="953" cy="1630" r="5" fill="#ae6928"/>
-<text x="970" y="1636" font-size="17" fill="#39342d">100 · Фасад · Розетка · Біля заднього кута · 0.10 м</text>
-<circle cx="953" cy="1665" r="5" fill="#4a8263"/>
-<text x="970" y="1671" font-size="17" fill="#39342d">101 · Передпокій · Вимикач · Світло ґанку · 1.05 м</text>
-<circle cx="953" cy="1700" r="5" fill="#4a8263"/>
-<text x="970" y="1706" font-size="17" fill="#39342d">102 · Вітальня · Вимикач · Світло тераси · 1.22 м</text>
-<circle cx="953" cy="1735" r="5" fill="#9b873d"/>
-<text x="970" y="1741" font-size="17" fill="#39342d">103 · Фасад · Світло · Ґанок · 1.95 м</text>
-<circle cx="953" cy="1770" r="5" fill="#9b873d"/>
-<text x="970" y="1776" font-size="17" fill="#39342d">104 · Фасад · Світло · Тераса · 1.87 м</text>
-<circle cx="953" cy="1805" r="5" fill="#68547b"/>
-<text x="970" y="1811" font-size="17" fill="#39342d">106 · Передпокій · Щиток · Головний · 1.40 м</text>
-<circle cx="953" cy="1840" r="5" fill="#ae6928"/>
-<text x="970" y="1846" font-size="17" fill="#39342d">109 · Душова · Розетка · За дзеркалом · 1.33 м</text>
-<circle cx="953" cy="1875" r="5" fill="#68547b"/>
-<text x="970" y="1881" font-size="17" fill="#39342d">115 · Передпокій · Резерв живлення · Місце біля щитка · 0.71 м</text>
-<circle cx="953" cy="1910" r="5" fill="#ae6928"/>
-<text x="970" y="1916" font-size="17" fill="#39342d">116 · Передпокій · Розетка · Під лавкою · 0.14 м</text>
-<circle cx="953" cy="1945" r="5" fill="#326887"/>
-<text x="970" y="1951" font-size="17" fill="#39342d">117 · Фасад · Резерв зарядки авто · Колона · 1,20 м від двору · 0.72 м</text>
-<circle cx="953" cy="1980" r="5" fill="#268488"/>
-<text x="970" y="1986" font-size="17" fill="#39342d">118 · Вітальня · Кондиціонер · 2.53 м</text>
-<circle cx="953" cy="2015" r="5" fill="#476397"/>
-<text x="970" y="2021" font-size="17" fill="#39342d">120 · Передпокій · Мережева шафа · 2.42 м</text>
-<circle cx="953" cy="2050" r="5" fill="#ae6928"/>
-<text x="970" y="2056" font-size="17" fill="#39342d">121 · Передпокій · Розетка · Живлення мережі · 2.40 м</text>
-<circle cx="953" cy="2085" r="5" fill="#476397"/>
-<text x="970" y="2091" font-size="17" fill="#39342d">122 · Кухня · Wi-Fi · Стеля · 2.88 м</text>
-<circle cx="953" cy="2120" r="5" fill="#9b873d"/>
-<text x="970" y="2126" font-size="17" fill="#39342d">133 · Передпокій · Світло · Нічне світло · 0.28 м</text>
-<circle cx="953" cy="2155" r="5" fill="#9b873d"/>
-<text x="970" y="2161" font-size="17" fill="#39342d">134 · Сходи · Світло · Нічне світло · 0.78 м</text>
-<circle cx="953" cy="2190" r="5" fill="#9b873d"/>
-<text x="970" y="2196" font-size="17" fill="#39342d">135 · Сходи · Світло · Нічне світло · 1.12 м</text>
-<circle cx="953" cy="2225" r="5" fill="#9b873d"/>
-<text x="970" y="2231" font-size="17" fill="#39342d">136 · Сходи · Світло · Нічне світло · 1.82 м</text>
-<circle cx="953" cy="2260" r="5" fill="#9b873d"/>
-<text x="970" y="2266" font-size="17" fill="#39342d">137 · Сходи · Світло · Нічне світло · 2.54 м</text>
-<circle cx="953" cy="2295" r="5" fill="#9b873d"/>
-<text x="970" y="2301" font-size="17" fill="#39342d">138 · Сходи · Світло · Нічне світло · 3.07 м</text>
+<text x="970" y="1601" font-size="17" fill="#39342d">100 · Фасад · Розетка · Біля заднього кута · 0.10 м</text>
+<circle cx="953" cy="1630" r="5" fill="#4a8263"/>
+<text x="970" y="1636" font-size="17" fill="#39342d">102 · Вітальня · Вимикач · Світло тераси · 1.22 м</text>
+<circle cx="953" cy="1665" r="5" fill="#9b873d"/>
+<text x="970" y="1671" font-size="17" fill="#39342d">103 · Фасад · Світло · Над входом · 2.50 м</text>
+<circle cx="953" cy="1700" r="5" fill="#9b873d"/>
+<text x="970" y="1706" font-size="17" fill="#39342d">104 · Фасад · Світло · Тераса · 1.87 м</text>
+<circle cx="953" cy="1735" r="5" fill="#68547b"/>
+<text x="970" y="1741" font-size="17" fill="#39342d">106 · Передпокій · Щиток · Вбудований · 1.55 м</text>
+<circle cx="953" cy="1770" r="5" fill="#ae6928"/>
+<text x="970" y="1776" font-size="17" fill="#39342d">109 · Душова · Розетка · За дзеркалом · 1.33 м</text>
+<circle cx="953" cy="1805" r="5" fill="#268488"/>
+<text x="970" y="1811" font-size="17" fill="#39342d">118 · Вітальня · Кондиціонер · 2.53 м</text>
+<circle cx="953" cy="1840" r="5" fill="#476397"/>
+<text x="970" y="1846" font-size="17" fill="#39342d">120 · Передпокій · Мережева шафа · 2.42 м</text>
+<circle cx="953" cy="1875" r="5" fill="#ae6928"/>
+<text x="970" y="1881" font-size="17" fill="#39342d">121 · Передпокій · Розетка · Живлення мережі · 2.40 м</text>
+<circle cx="953" cy="1910" r="5" fill="#476397"/>
+<text x="970" y="1916" font-size="17" fill="#39342d">122 · Кухня · Wi-Fi · Стеля · 2.88 м</text>
+<circle cx="953" cy="1945" r="5" fill="#9b873d"/>
+<text x="970" y="1951" font-size="17" fill="#39342d">134 · Сходи · Світло · Нічне світло · 0.78 м</text>
+<circle cx="953" cy="1980" r="5" fill="#9b873d"/>
+<text x="970" y="1986" font-size="17" fill="#39342d">135 · Сходи · Світло · Нічне світло · 1.12 м</text>
+<circle cx="953" cy="2015" r="5" fill="#9b873d"/>
+<text x="970" y="2021" font-size="17" fill="#39342d">136 · Сходи · Світло · Нічне світло · 1.82 м</text>
+<circle cx="953" cy="2050" r="5" fill="#9b873d"/>
+<text x="970" y="2056" font-size="17" fill="#39342d">137 · Сходи · Світло · Нічне світло · 2.54 м</text>
+<circle cx="953" cy="2085" r="5" fill="#9b873d"/>
+<text x="970" y="2091" font-size="17" fill="#39342d">138 · Сходи · Світло · Нічне світло · 3.07 м</text>
 <text x="80" y="1754" font-size="18" fill="#39342d">Координати X/Y та призначення кожної точки: data/electrical_points.json</text>
 <text x="80" y="1786" font-size="17" fill="#665f52">Точки у ванних запропоновані; зонування та ПЗВ не більше 30 мА має підтвердити електрик.</text>
 <text x="80" y="1818" font-size="17" fill="#665f52">Номери можуть накладатися біля блоків техніки: наведіть курсор на точку або відкрийте таблицю.</text>
@@ -277,5 +253,4 @@
 <text x="80" y="1850" font-size="17" fill="#68547b">Пунктир у прихожій · резерв місця для станції або батареї.</text>
 <text x="80" y="1884" font-size="17" fill="#476397">Нічне світло · локальні датчики руху та освітленості.</text>
 <text x="80" y="1916" font-size="17" fill="#476397">Кондиціонер · центр внутрішнього блока. Підведення уточнити за моделлю.</text>
-<text x="80" y="1948" font-size="17" fill="#476397">115 та 117 · резерв місця. Схему підключення визначає проєктувальник.</text>
 </g></svg>
