@@ -57,7 +57,7 @@
     vec3 lamp = field.b * vec3(1.32, .95, .59);
     vec3 day = mix(vec3(1.05), sky + lamp, furnished);
     // Blue stores ceiling lights, living-room strips and the hood. Alpha
-    // stores the extra lamps used at night, including the low path lights.
+    // stores the extra lamps used at night, including wall sconces and task lights.
     float ceilingLight = field.b * inside;
     float localLight = field.a * smoothstep(0.0, .015, min(edge.x, min(edge.y, edge.z)));
     vec3 moon = vec3(.104, .15, .25);
@@ -181,7 +181,7 @@
       let strength = 0;
       if (shadeGlass) strength = 4.5;
       if (bulb.test(material.name)) strength = 12;
-      if (material.name === 'R45 Warm diffuser' || material.userData.hoodLight) strength = 5;
+      if (material.userData.hoodLight) strength = 5;
       if (!volume.value && ceiling.test(material.name)) strength = 4;
       if (strength) {
         emitters.push({material, strength, shadeGlass, color: material.emissive.clone(),

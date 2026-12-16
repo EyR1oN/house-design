@@ -35,7 +35,7 @@
 <circle cx="803.883" cy="650.3" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_029_SOCKET / Right bedside charging / 0.68m</title></circle>
 <circle cx="803.883" cy="358.2" r="5" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E2_030_SWITCH / Left wall light and shared bedroom ceiling control / 0.82m</title></circle>
 <circle cx="803.883" cy="650.3" r="5" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E2_031_SWITCH / Right wall light and shared bedroom ceiling control / 0.82m</title></circle>
-<circle cx="254.274" cy="538.75" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_032_SOCKET / TV behind screen / 1.43m</title></circle>
+<circle cx="254.274" cy="538.75" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_032_SOCKET / Visible double outlet below the bedroom TV / 0.96m</title></circle>
 <circle cx="254.274" cy="506.55" r="8" fill="#516dac" stroke="#fff" stroke-width="2"><title>E2_033_DATA / Bedroom TV Ethernet / 1.43m</title></circle>
 <circle cx="254.274" cy="478.95" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_034_SOCKET / Robot dock and media equipment / 0.32m</title></circle>
 <circle cx="254.274" cy="313.35" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_035_SOCKET / Vanity table appliances / 0.92m</title></circle>
@@ -49,7 +49,7 @@
 <circle cx="664.2" cy="1636.373" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_044_SOCKET / Balcony-side general use / 0.30m</title></circle>
 <circle cx="451.956" cy="895.25" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E2_045_SWITCH / Upper bathroom ceiling light and independent extractor control / 1.05m</title></circle>
 <circle cx="577.95" cy="1027.822" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_046_SOCKET / Recessed service outlet concealed behind the left edge of the bathroom mirror / 1.23m</title></circle>
-<circle cx="287.529" cy="970" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E2_047_SWITCH / Ceiling and shelf lighting / 1.05m</title></circle>
+<circle cx="302.582" cy="965.4" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E2_047_SWITCH / Wardrobe light from hall / 1.05m</title></circle>
 <circle cx="287.529" cy="1081.55" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_048_SOCKET / Low wardrobe outlet for steamer or cleaning / 0.35m</title></circle>
 <circle cx="451.956" cy="843.5" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_049_SOCKET / Hall vacuum point / 0.30m</title></circle>
 <circle cx="265.15" cy="837.06" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E2_050_SWITCH / Stair two-way control and two-way hall control / 1.05m</title></circle>
@@ -67,7 +67,7 @@
 <circle cx="324.95" cy="1179.948" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E2_083_SWITCH / Child room ceiling light / 1.05m</title></circle>
 <circle cx="451.956" cy="1320.75" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_084_SOCKET / Child cleaning / general use / 0.30m</title></circle>
 <circle cx="124.856" cy="1367.9" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L2_095 / Bedside reading sconce with integral switch / 1.24m</title></circle>
-<circle cx="124.856" cy="726.2" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L2_096 / Stair wall light controlled from both levels / 1.45m</title></circle>
+<circle cx="124.856" cy="726.2" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L2_096 / Stair wall light controlled from both levels / 2.00m</title></circle>
 <circle cx="557.25" cy="1027.5" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_098_SOCKET / Accessible outlet for a hair dryer and grooming, left of the upper bathroom mirror / 1.12m</title></circle>
 <circle cx="764.825" cy="1360.372" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_107_SOCKET / Desk 1 double outlet on the side wall centered above the desktop / 1.09m</title></circle>
 <circle cx="764.825" cy="1044.225" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_108_SOCKET / Desk 2 double outlet on the opposite side wall centered above the desktop / 1.09m</title></circle>
@@ -85,11 +85,8 @@
 <circle cx="801.05" cy="1428.62" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L2_130 / Balcony light / 1.97m</title></circle>
 <circle cx="801.05" cy="1429.253" r="5" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_131_SOCKET / Covered balcony outlet / 0.54m</title></circle>
 <circle cx="694.617" cy="1497.85" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E2_132_SWITCH / Balcony light / 0.79m</title></circle>
-<circle cx="125.655" cy="767.6" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L2_139 / Low night light with local motion and dusk sensing / 0.17m</title></circle>
-<circle cx="302.755" cy="925.15" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L2_140 / Low night light with local motion and dusk sensing / 0.21m</title></circle>
-<circle cx="302.755" cy="1112.6" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L2_141 / Low night light with local motion and dusk sensing / 0.21m</title></circle>
-<circle cx="415.8" cy="679.395" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L2_142 / Low night light with local motion and dusk sensing / 0.17m</title></circle>
-<circle cx="614.75" cy="975.405" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L2_143 / Low night light with local motion and dusk sensing / 0.34m</title></circle>
+<circle cx="650.975" cy="1044.221" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_145_SOCKET / Office AC power provision / 2.27m</title></circle>
+<circle cx="457.764" cy="749.2" r="8" fill="#68547b" stroke="#fff" stroke-width="2"><title>E2_146_PANEL / Recessed upper hall panel / 1.55m</title></circle>
 <text x="362.25" y="672.583" font-size="13" font-weight="bold" fill="#4a8263">027</text>
 <text x="791.883" y="338.2" font-size="13" font-weight="bold" fill="#ae6928">028</text>
 <text x="791.883" y="630.3" font-size="13" font-weight="bold" fill="#ae6928">029</text>
@@ -109,7 +106,7 @@
 <text x="674.2" y="1629.373" font-size="13" font-weight="bold" fill="#ae6928">044</text>
 <text x="461.956" y="888.25" font-size="13" font-weight="bold" fill="#4a8263">045</text>
 <text x="587.95" y="1020.822" font-size="13" font-weight="bold" fill="#ae6928">046</text>
-<text x="297.529" y="963" font-size="13" font-weight="bold" fill="#4a8263">047</text>
+<text x="312.582" y="958.4" font-size="13" font-weight="bold" fill="#4a8263">047</text>
 <text x="297.529" y="1074.55" font-size="13" font-weight="bold" fill="#ae6928">048</text>
 <text x="461.956" y="865.5" font-size="13" font-weight="bold" fill="#ae6928">049</text>
 <text x="275.15" y="830.06" font-size="13" font-weight="bold" fill="#4a8263">050</text>
@@ -145,11 +142,8 @@
 <text x="811.05" y="1421.62" font-size="13" font-weight="bold" fill="#9b873d">130</text>
 <text x="811.05" y="1451.253" font-size="13" font-weight="bold" fill="#ae6928">131</text>
 <text x="704.617" y="1490.85" font-size="13" font-weight="bold" fill="#4a8263">132</text>
-<text x="135.655" y="760.6" font-size="13" font-weight="bold" fill="#9b873d">139</text>
-<text x="312.755" y="918.15" font-size="13" font-weight="bold" fill="#9b873d">140</text>
-<text x="312.755" y="1105.6" font-size="13" font-weight="bold" fill="#9b873d">141</text>
-<text x="403.8" y="659.395" font-size="13" font-weight="bold" fill="#9b873d">142</text>
-<text x="624.75" y="968.405" font-size="13" font-weight="bold" fill="#9b873d">143</text>
+<text x="660.975" y="1037.221" font-size="13" font-weight="bold" fill="#ae6928">145</text>
+<text x="467.764" y="742.2" font-size="13" font-weight="bold" fill="#68547b">146</text>
 <text x="950" y="166" font-size="22" fill="#312e28">Номер · приміщення · пристрій · висота</text>
 <circle cx="953" cy="230" r="5" fill="#4a8263"/>
 <text x="970" y="236" font-size="17" fill="#39342d">027 · Спальня · Вимикач ×2 · Стеля та LED · 1.05 м</text>
@@ -162,7 +156,7 @@
 <circle cx="953" cy="370" r="5" fill="#4a8263"/>
 <text x="970" y="376" font-size="17" fill="#39342d">031 · Спальня · Вимикач ×2 · Праве бра та стеля · 0.82 м</text>
 <circle cx="953" cy="405" r="5" fill="#ae6928"/>
-<text x="970" y="411" font-size="17" fill="#39342d">032 · Спальня · Розетка ×2 · 1.43 м</text>
+<text x="970" y="411" font-size="17" fill="#39342d">032 · Спальня · Розетка ×2 · Під телевізором · 0.96 м</text>
 <circle cx="953" cy="440" r="5" fill="#516dac"/>
 <text x="970" y="446" font-size="17" fill="#39342d">033 · Спальня · Ethernet · 1.43 м</text>
 <circle cx="953" cy="475" r="5" fill="#ae6928"/>
@@ -190,7 +184,7 @@
 <circle cx="953" cy="860" r="5" fill="#ae6928"/>
 <text x="970" y="866" font-size="17" fill="#39342d">046 · Ванна · Розетка · За дзеркалом · 1.23 м</text>
 <circle cx="953" cy="895" r="5" fill="#4a8263"/>
-<text x="970" y="901" font-size="17" fill="#39342d">047 · Гардероб · Вимикач · 1.05 м</text>
+<text x="970" y="901" font-size="17" fill="#39342d">047 · Хол · Вимикач · Гардеробна · 1.05 м</text>
 <circle cx="953" cy="930" r="5" fill="#ae6928"/>
 <text x="970" y="936" font-size="17" fill="#39342d">048 · Гардероб · Розетка · 0.35 м</text>
 <circle cx="953" cy="965" r="5" fill="#ae6928"/>
@@ -226,7 +220,7 @@
 <circle cx="953" cy="1490" r="5" fill="#9b873d"/>
 <text x="970" y="1496" font-size="17" fill="#39342d">095 · Дитяча · Світло · 1.24 м</text>
 <circle cx="953" cy="1525" r="5" fill="#9b873d"/>
-<text x="970" y="1531" font-size="17" fill="#39342d">096 · Сходи · Світло · 1.45 м</text>
+<text x="970" y="1531" font-size="17" fill="#39342d">096 · Сходи · Світло · 2.00 м</text>
 <circle cx="953" cy="1560" r="5" fill="#ae6928"/>
 <text x="970" y="1566" font-size="17" fill="#39342d">098 · Ванна · Розетка · Фен · 1.12 м</text>
 <circle cx="953" cy="1595" r="5" fill="#ae6928"/>
@@ -261,20 +255,13 @@
 <text x="970" y="2091" font-size="17" fill="#39342d">131 · Балкон офісу · Розетка · З кришкою · 0.54 м</text>
 <circle cx="953" cy="2120" r="5" fill="#4a8263"/>
 <text x="970" y="2126" font-size="17" fill="#39342d">132 · Кабінет · Вимикач · Балкон · 0.79 м</text>
-<circle cx="953" cy="2155" r="5" fill="#9b873d"/>
-<text x="970" y="2161" font-size="17" fill="#39342d">139 · Сходи · Світло · Нічне світло · 0.17 м</text>
-<circle cx="953" cy="2190" r="5" fill="#9b873d"/>
-<text x="970" y="2196" font-size="17" fill="#39342d">140 · Хол · Світло · Нічне світло · 0.21 м</text>
-<circle cx="953" cy="2225" r="5" fill="#9b873d"/>
-<text x="970" y="2231" font-size="17" fill="#39342d">141 · Хол · Світло · Нічне світло · 0.21 м</text>
-<circle cx="953" cy="2260" r="5" fill="#9b873d"/>
-<text x="970" y="2266" font-size="17" fill="#39342d">142 · Спальня · Світло · Нічне світло · 0.17 м</text>
-<circle cx="953" cy="2295" r="5" fill="#9b873d"/>
-<text x="970" y="2301" font-size="17" fill="#39342d">143 · Ванна · Світло · Нічне світло · 0.34 м</text>
+<circle cx="953" cy="2155" r="5" fill="#ae6928"/>
+<text x="970" y="2161" font-size="17" fill="#39342d">145 · Кабінет · Розетка · Живлення кондиціонера · 2.27 м</text>
+<circle cx="953" cy="2190" r="5" fill="#68547b"/>
+<text x="970" y="2196" font-size="17" fill="#39342d">146 · Хол · Щиток · Вбудований · 1.55 м</text>
 <text x="80" y="1754" font-size="18" fill="#39342d">Координати X/Y та призначення кожної точки: data/electrical_points.json</text>
 <text x="80" y="1786" font-size="17" fill="#665f52">Точки у ванних запропоновані; зонування та ПЗВ не більше 30 мА має підтвердити електрик.</text>
 <text x="80" y="1818" font-size="17" fill="#665f52">Номери можуть накладатися біля блоків техніки: наведіть курсор на точку або відкрийте таблицю.</text>
-<text x="80" y="1884" font-size="17" fill="#476397">Нічне світло · локальні датчики руху та освітленості.</text>
 <text x="80" y="1916" font-size="17" fill="#476397">Кондиціонер · центр внутрішнього блока. Підведення уточнити за моделлю.</text>
 <text x="80" y="1948" font-size="17" fill="#476397">Пунктир · контури балконів. Камери на фасаді позначено від рівня другого поверху.</text>
 </g></svg>
