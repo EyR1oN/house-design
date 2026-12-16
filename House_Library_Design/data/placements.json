@@ -5158,16 +5158,16 @@
     ],
     "bounds": [
       [
-        5.490049839019775,
-        5.610049724578857
+        5.49005,
+        5.61005
       ],
       [
-        8.059999465942383,
-        8.180000305175781
+        8.059999,
+        8.18
       ],
       [
-        4.500000476837158,
-        4.800000190734863
+        5.05,
+        5.35
       ]
     ],
     "objects": [
@@ -5193,16 +5193,16 @@
     ],
     "bounds": [
       [
-        5.489980220794678,
-        5.60998010635376
+        5.48998,
+        5.60998
       ],
       [
-        10.639999389648438,
-        10.760000228881836
+        10.639999,
+        10.76
       ],
       [
-        1.9300003051757812,
-        2.2300000190734863
+        2.52,
+        2.82
       ]
     ],
     "objects": [
@@ -5330,39 +5330,6 @@
       "E1_106_PANEL_cover",
       "E1_106_PANEL_latch"
     ]
-  },
-  {
-    "label": "Flush_L1_055",
-    "group": "Living",
-    "level": 1,
-    "role": "ceiling_light",
-    "bounds": [
-      [
-        9.4350004196167,
-        9.765000343322754
-      ],
-      [
-        7.744999885559082,
-        8.074999809265137
-      ],
-      [
-        2.819714307785034,
-        2.8919999599456787
-      ]
-    ],
-    "objects": [
-      "LIB_Flush_L1_055_0",
-      "LIB_Flush_L1_055_1",
-      "LIB_Flush_L1_055_2",
-      "LIB_Flush_L1_055_3",
-      "LIB_Flush_L1_055_4",
-      "LIB_Flush_L1_055_5",
-      "LIB_Flush_L1_055_6",
-      "LIB_Flush_L1_055_7",
-      "LIB_Flush_L1_055_8"
-    ],
-    "license": "royalty_free",
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/c8c6bf76-0991-4a38-b340-c155bc2e925c/"
   },
   {
     "label": "Stair_Oak_Rail",
@@ -5926,136 +5893,6 @@
     ]
   },
   {
-    "label": "Night_L1_134",
-    "role": "night_light",
-    "level": 1,
-    "group": "Stairs",
-    "bounds": [
-      [
-        5.49,
-        5.511
-      ],
-      [
-        11.228,
-        11.332
-      ],
-      [
-        0.749,
-        0.811
-      ]
-    ],
-    "objects": [
-      "L1_134",
-      "L1_134_Shade",
-      "L1_134_Lens",
-      "L1_134_Sensor"
-    ]
-  },
-  {
-    "label": "Night_L1_135",
-    "role": "night_light",
-    "level": 1,
-    "group": "Stairs",
-    "bounds": [
-      [
-        5.49,
-        5.511
-      ],
-      [
-        10.468,
-        10.572
-      ],
-      [
-        1.089,
-        1.151
-      ]
-    ],
-    "objects": [
-      "L1_135",
-      "L1_135_Shade",
-      "L1_135_Lens",
-      "L1_135_Sensor"
-    ]
-  },
-  {
-    "label": "Night_L1_136",
-    "role": "night_light",
-    "level": 1,
-    "group": "Stairs",
-    "bounds": [
-      [
-        5.49,
-        5.511
-      ],
-      [
-        9.668,
-        9.772
-      ],
-      [
-        1.789,
-        1.851
-      ]
-    ],
-    "objects": [
-      "L1_136",
-      "L1_136_Shade",
-      "L1_136_Lens",
-      "L1_136_Sensor"
-    ]
-  },
-  {
-    "label": "Night_L1_137",
-    "role": "night_light",
-    "level": 1,
-    "group": "Stairs",
-    "bounds": [
-      [
-        5.49,
-        5.511
-      ],
-      [
-        8.868,
-        8.972
-      ],
-      [
-        2.509,
-        2.571
-      ]
-    ],
-    "objects": [
-      "L1_137",
-      "L1_137_Shade",
-      "L1_137_Lens",
-      "L1_137_Sensor"
-    ]
-  },
-  {
-    "label": "Night_L1_138",
-    "role": "night_light",
-    "level": 1,
-    "group": "Stairs",
-    "bounds": [
-      [
-        5.49,
-        5.511
-      ],
-      [
-        8.238,
-        8.342
-      ],
-      [
-        3.039,
-        3.101
-      ]
-    ],
-    "objects": [
-      "L1_138",
-      "L1_138_Shade",
-      "L1_138_Lens",
-      "L1_138_Sensor"
-    ]
-  },
-  {
     "label": "Robot_Dock_2",
     "role": "robot_vacuum",
     "level": 2,
@@ -6301,132 +6138,28 @@
     "license": "royalty_free"
   },
   {
-    "label": "Night_L2_139",
-    "role": "night_light",
-    "level": 2,
-    "group": "Stairs",
-    "bounds": [
-      [
-        5.49,
-        5.511
-      ],
-      [
-        7.708,
-        7.812
-      ],
-      [
-        3.334,
-        3.396
-      ]
-    ],
-    "objects": [
-      "L2_139",
-      "L2_139_Shade",
-      "L2_139_Lens",
-      "L2_139_Sensor"
-    ]
-  },
-  {
-    "label": "Night_L2_140",
-    "role": "night_light",
-    "level": 2,
+    "label": "Upper_Hall_Distribution_Panel",
+    "role": "electrical_enclosure",
     "group": "Upper_Hall",
-    "bounds": [
-      [
-        7.03,
-        7.051
-      ],
-      [
-        6.338,
-        6.442
-      ],
-      [
-        3.379,
-        3.441
-      ]
-    ],
-    "objects": [
-      "L2_140",
-      "L2_140_Shade",
-      "L2_140_Lens",
-      "L2_140_Sensor"
-    ]
-  },
-  {
-    "label": "Night_L2_141",
-    "role": "night_light",
     "level": 2,
-    "group": "Upper_Hall",
     "bounds": [
       [
-        7.03,
-        7.051
+        8.325901,
+        8.4299
       ],
       [
-        4.708,
-        4.812
+        7.72,
+        8.12
       ],
       [
-        3.379,
-        3.441
+        4.535,
+        4.965
       ]
     ],
     "objects": [
-      "L2_141",
-      "L2_141_Shade",
-      "L2_141_Lens",
-      "L2_141_Sensor"
-    ]
-  },
-  {
-    "label": "Night_L2_142",
-    "role": "night_light",
-    "level": 2,
-    "group": "Bedroom",
-    "bounds": [
-      [
-        7.968,
-        8.072
-      ],
-      [
-        8.52,
-        8.541
-      ],
-      [
-        3.339,
-        3.401
-      ]
-    ],
-    "objects": [
-      "L2_142",
-      "L2_142_Shade",
-      "L2_142_Lens",
-      "L2_142_Sensor"
-    ]
-  },
-  {
-    "label": "Night_L2_143",
-    "role": "night_light",
-    "level": 2,
-    "group": "Upper_Bath",
-    "bounds": [
-      [
-        9.4115,
-        10.0885
-      ],
-      [
-        5.9435,
-        5.967
-      ],
-      [
-        3.5285,
-        3.543
-      ]
-    ],
-    "objects": [
-      "L2_143",
-      "L2_143_Lens",
-      "L2_143_Sensor"
+      "E2_146_PANEL",
+      "E2_146_PANEL_cover",
+      "E2_146_PANEL_latch"
     ]
   }
 ]

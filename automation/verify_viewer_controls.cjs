@@ -50,6 +50,27 @@ const root = path.resolve(process.argv[3] || '.site-dist');
     stale:[], block:[8335,300,-2250], laundry:[8335,1050,-2450],
     panel:[8385,1550,-560], porch:[8878,2500,-1420], side:[1094,42,-478], switches:3, leaf:-3315
   });
+  // Verify the assembled viewer, including the hidden storey. Heights are floor-relative.
+  const layout = await page.evaluate(() => {
+    const {models} = window.VIEWER_TEST;
+    const get = id => models[Number(id[1])].getObjectByName(id);
+    const mm = id => get(id).position.toArray().map(v => Math.round(v * 1000));
+    const removed = ['E1_015_SOCKET', 'E1_090_SWITCH', 'E1_091_SWITCH', 'L1_055'];
+    const first = mm('E1_094_SWITCH'), next = mm('E1_102_SWITCH');
+    return {
+      stale: removed.filter(get),
+      lights: ['L1_097', 'L2_096'].map(id => mm(id)[1]),
+      terrace: next.map((v, i) => v - first[i]),
+      tv: ['E1_013_SOCKET', 'E2_032_SOCKET'].map(id => mm(id)[1]),
+      power: ['E1_144_SOCKET', 'E2_145_SOCKET'].map(id => mm(id)[1]),
+      dock: mm('E1_021_SOCKET').slice(1),
+      panel: mm('E2_146_PANEL'), wardrobe: mm('E2_047_SWITCH').slice(1)
+    };
+  });
+  assert.deepEqual(layout, {
+    stale: [], lights: [2670, 2000], terrace: [76, 0, 0], tv: [800, 960],
+    power: [2350, 2270], dock: [240, -8330], panel: [8385, 1550, -7920], wardrobe: [1050, -6040]
+  });
   // Check the rendered solids, including window groups on the hidden floor.
   // The wall reveals and the original sill tops share a height in revision 46.
   const sills = await page.evaluate(()=>{
@@ -117,10 +138,10 @@ const root = path.resolve(process.argv[3] || '.site-dist');
     let dynamicLights = 0, refractive = 0, sconces = 0, guides = 0, hood = 0;
     scene.traverse(node=>{
       if (node.isPointLight) dynamicLights++;
+      if (node.userData.night_diffuser || /^L[12]_(13[3-9]|14[0-3])(_|$)/.test(node.name)) guides++;
       if (node.material?.transmission > 0) refractive++;
       if (node.material?.emissiveIntensity > 2) {
         if (/^(Stair sconces - unlit bulb|Emmision\.001)$/.test(node.material.name)) sconces++;
-        if (node.userData.night_diffuser) guides++;
         if (node.name.startsWith('R15_Hood_Underside_Light')) hood++;
       }
     });
@@ -130,7 +151,7 @@ const root = path.resolve(process.argv[3] || '.site-dist');
       sconces, guides, hood, shadows: renderer.shadowMap.enabled};
   });
   assert.deepEqual(modeCheck, {changed:true, restored:true, dynamicLights:0, refractive:0,
-    sconces:9, guides:10, hood:2, shadows:false});
+    sconces:9, guides:0, hood:2, shadows:false});
   const state=()=>page.evaluate(()=>{
     const c=window.VIEWER_TEST.camera;
     return {x:c.position.x,z:c.position.z,yaw:c.rotation.y,pitch:c.rotation.x};
@@ -173,7 +194,10 @@ const root = path.resolve(process.argv[3] || '.site-dist');
     await click('#dismiss');
   } else {
     await page.keyboard.down('w');
-    await page.waitForTimeout(450);
+    await page.waitForFunction(({x, z}) => {
+      const p = window.VIEWER_TEST.camera.position;
+      return Math.hypot(p.x - x, p.z - z) > .02;
+    }, start, {timeout:15000});
     await page.keyboard.up('w');
     assert.notDeepEqual(await state(),start);
   }
