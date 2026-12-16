@@ -33,6 +33,23 @@ const root = path.resolve(process.argv[3] || '.site-dist');
   await page.waitForFunction(()=>window.VIEWER_READY || window.VIEWER_ERROR);
   assert.equal(await page.evaluate(()=>window.VIEWER_ERROR), undefined);
   assert(await page.evaluate(()=>window.HOUSE_LIGHTING?.ready), 'Lighting volume failed to load');
+  const foyer = await page.evaluate(()=>{
+    const floor = window.VIEWER_TEST.models[1];
+    const parts = [];
+    floor.traverse(o=>parts.push(o.name));
+    const position = name=>floor.getObjectByName(name).position.toArray().map(x=>Math.round(x*1000));
+    return {
+      stale:parts.filter(n=>/^(E1_(002_SOCKET|101_SWITCH|115_RESERVE|116_SOCKET|117_EV)|L1_133|LIB_Entry_Ready_)/.test(n)),
+      block:position('E1_001_SOCKET'), laundry:position('E1_024_SWITCH'),
+      panel:position('E1_106_PANEL'), porch:position('L1_103'), side:position('E1_099_SOCKET').map(mm=>Math.round(mm/10)),
+      switches:parts.filter(n=>/^E1_(003|024|101)_SWITCH_rocker/.test(n)).length,
+      leaf:position('LIB_Door_L1_LAUNDRY_DOOR_Door001_PREPARED')[2]
+    };
+  });
+  assert.deepEqual(foyer, {
+    stale:[], block:[8335,300,-2250], laundry:[8335,1050,-2450],
+    panel:[8385,1550,-560], porch:[8878,2500,-1420], side:[1094,42,-478], switches:3, leaf:-3315
+  });
   // Check the rendered solids, including window groups on the hidden floor.
   // The wall reveals and the original sill tops share a height in revision 46.
   const sills = await page.evaluate(()=>{
@@ -113,7 +130,7 @@ const root = path.resolve(process.argv[3] || '.site-dist');
       sconces, guides, hood, shadows: renderer.shadowMap.enabled};
   });
   assert.deepEqual(modeCheck, {changed:true, restored:true, dynamicLights:0, refractive:0,
-    sconces:9, guides:11, hood:2, shadows:false});
+    sconces:9, guides:10, hood:2, shadows:false});
   const state=()=>page.evaluate(()=>{
     const c=window.VIEWER_TEST.camera;
     return {x:c.position.x,z:c.position.z,yaw:c.rotation.y,pitch:c.rotation.x};
