@@ -42,36 +42,6 @@
     "status": "PROPOSED_NOT_AS_BUILT"
   },
   {
-    "id": "E1_005_SOCKET",
-    "room": "Kitchen",
-    "level": 1,
-    "type": "SOCKET",
-    "x_m": 10.370499610900879,
-    "y_m": 7.0,
-    "height_aff_m": 1.12,
-    "face": "W",
-    "purpose": "Blender and mixer at the worktop beside the hob",
-    "proposed_group": "KITCHEN_WORKTOP",
-    "modules": 2,
-    "status": "PROPOSED_NOT_AS_BUILT",
-    "installation_detail": "On the hood backsplash beside the hob, outside the cooking surface footprint."
-  },
-  {
-    "id": "E1_006_SOCKET",
-    "room": "Kitchen",
-    "level": 1,
-    "type": "SOCKET",
-    "x_m": 10.370499610900879,
-    "y_m": 7.0,
-    "height_aff_m": 1.28,
-    "face": "W",
-    "purpose": "Second small appliance outlet at the worktop beside the hob",
-    "proposed_group": "KITCHEN_WORKTOP",
-    "modules": 2,
-    "status": "PROPOSED_NOT_AS_BUILT",
-    "installation_detail": "On the hood backsplash beside the hob, outside the cooking surface footprint."
-  },
-  {
     "id": "E1_007_SOCKET",
     "room": "Kitchen",
     "level": 1,
@@ -93,13 +63,13 @@
     "type": "SOCKET",
     "x_m": 8.880000114440918,
     "y_m": 3.9253921508789062,
-    "height_aff_m": 2.22,
+    "height_aff_m": 0.4,
     "face": "N",
-    "purpose": "Oven; accessible upper cabinet service position",
+    "purpose": "Oven outlet in lower cabinet below oven",
     "proposed_group": "OVEN",
     "modules": 1,
     "status": "PROPOSED_NOT_AS_BUILT",
-    "installation_detail": "Dedicated accessible opening in cabinet backing; located inside storage, not embedded in furniture"
+    "installation_detail": "Proposed access through lower cabinet below oven. Verify against final cabinetry and appliance."
   },
   {
     "id": "E1_009_SOCKET",
@@ -108,13 +78,13 @@
     "type": "SOCKET",
     "x_m": 9.149999618530273,
     "y_m": 3.9253921508789062,
-    "height_aff_m": 2.22,
+    "height_aff_m": 2.02,
     "face": "N",
-    "purpose": "Microwave; upper cabinet service position",
+    "purpose": "Microwave outlet in upper cabinet above microwave",
     "proposed_group": "MICROWAVE",
     "modules": 1,
     "status": "PROPOSED_NOT_AS_BUILT",
-    "installation_detail": "Dedicated accessible opening in cabinet backing; located inside storage, not embedded in furniture"
+    "installation_detail": "Proposed access through upper cabinet above microwave. Verify against final cabinetry and appliance."
   },
   {
     "id": "E1_010_SOCKET",
@@ -123,13 +93,13 @@
     "type": "SOCKET",
     "x_m": 10.394603,
     "y_m": 5.62,
-    "height_aff_m": 0.5,
+    "height_aff_m": 0.05,
     "face": "W",
-    "purpose": "Dishwasher supply in the adjacent sink-base cabinet, not behind the appliance",
+    "purpose": "Dishwasher outlet at plinth level (temporary layout only)",
     "proposed_group": "DISHWASHER",
     "modules": 1,
     "status": "PROPOSED_NOT_AS_BUILT",
-    "installation_detail": "Accessible service point at the dishwasher-facing end of the adjacent sink-base cabinet. Final mounting panel must stay clear of the trap, water valves and leaks; do not put the plug behind the dishwasher."
+    "installation_detail": "Temporary centre 50 mm AFF. Access blocked by current plinth. Revisit with kitchen layout before installation."
   },
   {
     "id": "E1_011_HOB_CONNECTION",
