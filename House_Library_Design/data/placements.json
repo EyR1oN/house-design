@@ -2121,28 +2121,34 @@
     "license": "royalty_free",
     "bounds": [
       [
-        5.509999752044678,
-        5.809999942779541
+        5.492,
+        5.79
       ],
       [
-        5.409999847412109,
-        5.96999979019165
+        5.355,
+        5.805
       ],
       [
-        0.3999999761581421,
-        0.89000004529953
+        0.39,
+        0.9935
       ]
     ],
     "scale": [
-      0.6190586475154922,
-      0.7840727046672494,
-      0.7705733558467226
+      1,
+      1,
+      1
     ],
     "objects": [
-      "LIB_Ground_Compact_Vanity_Cube_PREPARED",
-      "LIB_Ground_Compact_Vanity_Cube.001_PREPARED",
-      "LIB_Ground_Compact_Vanity_Cube.000_PREPARED"
-    ]
+      "LIB_Ground_Round_Vanity_Tap",
+      "LIB_Ground_Round_Vanity_Ceramic",
+      "LIB_Ground_Round_Vanity_Drain",
+      "LIB_Ground_Round_Vanity_Stopper",
+      "LIB_Ground_Round_Vanity_Drawer_1",
+      "LIB_Ground_Round_Vanity_Drawer_2",
+      "LIB_Ground_Round_Vanity_Grip_1",
+      "LIB_Ground_Round_Vanity_Grip_2"
+    ],
+    "variant": "Round 450, custom ceramic bowl and fluted ash cabinet with library mixer"
   },
   {
     "label": "Ground_Vanity_Mirror",
@@ -2153,21 +2159,21 @@
     "license": "cc_zero",
     "bounds": [
       [
-        5.508999824523926,
-        5.520999908447266
+        5.492,
+        5.504
       ],
       [
-        5.434999942779541,
-        5.945000171661377
+        5.355,
+        5.805
       ],
       [
-        1.100000023841858,
-        1.8600000143051147
+        1.1,
+        1.86
       ]
     ],
     "scale": [
       3.8374643801032184,
-      0.5712070599017108,
+      0.5040062293250389,
       0.8512105206378436
     ],
     "objects": [
@@ -3530,16 +3536,16 @@
     "license": "royalty_free",
     "bounds": [
       [
-        5.522500038146973,
-        5.577499866485596
+        5.5035,
+        5.5585
       ],
       [
-        5.862500190734863,
-        5.917500019073486
+        5.6975,
+        5.7525
       ],
       [
-        0.7851377129554749,
-        0.9451377391815186
+        0.860138,
+        1.020138
       ]
     ],
     "scale": [
@@ -6160,6 +6166,136 @@
       "E2_146_PANEL",
       "E2_146_PANEL_cover",
       "E2_146_PANEL_latch"
+    ]
+  },
+  {
+    "label": "Ground_Shower_Towel_Radiator",
+    "role": "radiator",
+    "group": "WC",
+    "level": 1,
+    "source_url": "https://www.blenderkit.com/asset-gallery-detail/91483cd6-908f-4704-b8b3-1d0f2753b9b3/",
+    "license": "royalty_free",
+    "bounds": [
+      [
+        6.319499,
+        6.389999
+      ],
+      [
+        5.75,
+        6.11
+      ],
+      [
+        0.855,
+        1.775
+      ]
+    ],
+    "scale": [
+      0.7209271788597107,
+      0.8104718327522278,
+      0.921164870262146
+    ],
+    "objects": [
+      "LIB_Ground_Shower_Towel_Radiator_Towel Rariator_PREPARED"
+    ]
+  },
+  {
+    "label": "Ground_Shower_Hanging_Towel",
+    "role": "towel",
+    "group": "WC",
+    "level": 1,
+    "source_url": "https://www.blenderkit.com/asset-gallery-detail/c9362ddd-103e-495d-a16a-9bdd389bb43e/",
+    "license": "royalty_free",
+    "bounds": [
+      [
+        6.30305,
+        6.36885
+      ],
+      [
+        5.806842,
+        6.053158
+      ],
+      [
+        1.775,
+        1.819231
+      ]
+    ],
+    "scale": [
+      0.5023951530456543,
+      1.0195735692977905,
+      0.5928905010223389
+    ],
+    "objects": [
+      "LIB_Ground_Shower_Hanging_Towel_towels_PREPARED"
+    ]
+  },
+  {
+    "label": "Ground_Shower_Mirror_Sconce",
+    "role": "sconce",
+    "group": "Ground_WC",
+    "level": 1,
+    "source_url": "https://www.blenderkit.com/asset-gallery-detail/31efb392-2e16-4b9c-8046-8bf1f5f1f56c/",
+    "license": "royalty_free",
+    "scale": [
+      1.0,
+      1.0,
+      0.6122445881442772
+    ],
+    "bounds": [
+      [
+        5.49,
+        5.61
+      ],
+      [
+        5.52,
+        5.64
+      ],
+      [
+        1.94,
+        2.24
+      ]
+    ],
+    "objects": [
+      "L1_148",
+      "L1_148_Library_1",
+      "L1_148_Library_2",
+      "L1_148_Library_3",
+      "L1_148_Library_4",
+      "L1_148_Library_5"
+    ]
+  },
+  {
+    "label": "Upper_Bath_Mirror_Sconce",
+    "role": "sconce",
+    "group": "Upper_Bath",
+    "level": 2,
+    "source_url": "https://www.blenderkit.com/asset-gallery-detail/31efb392-2e16-4b9c-8046-8bf1f5f1f56c/",
+    "license": "royalty_free",
+    "scale": [
+      1.0,
+      1.0,
+      0.6122445881442772
+    ],
+    "bounds": [
+      [
+        9.689999,
+        9.809999
+      ],
+      [
+        5.48,
+        5.6
+      ],
+      [
+        5.25,
+        5.55
+      ]
+    ],
+    "objects": [
+      "L2_150",
+      "L2_150_Library_1",
+      "L2_150_Library_2",
+      "L2_150_Library_3",
+      "L2_150_Library_4",
+      "L2_150_Library_5"
     ]
   }
 ]

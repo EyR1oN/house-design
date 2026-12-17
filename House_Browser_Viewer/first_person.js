@@ -153,7 +153,10 @@
     const width = box.max.x - box.min.x;
     const depth = box.max.z - box.min.z;
     const height = box.max.y - box.min.y;
-    if (height < 0.34 || width < 0.055 || depth < 0.055 || width > 4.5 || depth > 4.5) return;
+    // The floating vanity consists of short, separate meshes. Its rim bounds the whole unit.
+    const basin = mesh.name === 'LIB_Ground_Round_Vanity_Ceramic';
+    if (!basin && height < 0.34) return;
+    if (width < 0.055 || depth < 0.055 || width > 4.5 || depth > 4.5) return;
     if (box.max.y < 0.05 || box.min.y > floorOffset + 2.8) return;
     const item = { minX: box.min.x, maxX: box.max.x, minZ: box.min.z, maxZ: box.max.z, minY: box.min.y, maxY: box.max.y };
     addToGrid(obstacles, item.minX, item.maxX, item.minZ, item.maxZ, item);
