@@ -48,7 +48,6 @@
 <circle cx="467.052" cy="1350.65" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_043_SOCKET / Fitness / cleaning / 0.30m</title></circle>
 <circle cx="664.2" cy="1636.373" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_044_SOCKET / Balcony-side general use / 0.30m</title></circle>
 <circle cx="451.956" cy="895.25" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E2_045_SWITCH / Upper bathroom ceiling light and independent extractor control / 1.05m</title></circle>
-<circle cx="577.95" cy="1027.822" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_046_SOCKET / Recessed service outlet concealed behind the left edge of the bathroom mirror / 1.23m</title></circle>
 <circle cx="302.582" cy="965.4" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E2_047_SWITCH / Wardrobe light from hall / 1.05m</title></circle>
 <circle cx="287.529" cy="1081.55" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_048_SOCKET / Low wardrobe outlet for steamer or cleaning / 0.35m</title></circle>
 <circle cx="451.956" cy="843.5" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_049_SOCKET / Hall vacuum point / 0.30m</title></circle>
@@ -68,7 +67,7 @@
 <circle cx="451.956" cy="1320.75" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_084_SOCKET / Child cleaning / general use / 0.30m</title></circle>
 <circle cx="124.856" cy="1367.9" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L2_095 / Bedside reading sconce with integral switch / 1.24m</title></circle>
 <circle cx="124.856" cy="726.2" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L2_096 / Stair wall light controlled from both levels / 2.00m</title></circle>
-<circle cx="557.25" cy="1027.5" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_098_SOCKET / Accessible outlet for a hair dryer and grooming, left of the upper bathroom mirror / 1.12m</title></circle>
+<circle cx="561.85" cy="1027.5" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_098_SOCKET / Accessible grooming outlet beside the upper bathroom mirror / 1.12m</title></circle>
 <circle cx="764.825" cy="1360.372" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_107_SOCKET / Desk 1 double outlet on the side wall centered above the desktop / 1.09m</title></circle>
 <circle cx="764.825" cy="1044.225" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_108_SOCKET / Desk 2 double outlet on the opposite side wall centered above the desktop / 1.09m</title></circle>
 <circle cx="317.475" cy="1164.867" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E2_112_SWITCH / Two-way hall control by child room and office / 1.05m</title></circle>
@@ -87,6 +86,8 @@
 <circle cx="694.617" cy="1497.85" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E2_132_SWITCH / Balcony light / 0.79m</title></circle>
 <circle cx="650.975" cy="1044.221" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_145_SOCKET / Office AC power provision / 2.27m</title></circle>
 <circle cx="457.764" cy="749.2" r="8" fill="#68547b" stroke="#fff" stroke-width="2"><title>E2_146_PANEL / Recessed upper hall panel / 1.55m</title></circle>
+<circle cx="552.65" cy="1027.5" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E2_149_SWITCH / Independent bathroom mirror sconce / 1.12m</title></circle>
+<circle cx="614.75" cy="1029.8" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L2_150 / Sconce above upper bathroom mirror / 2.20m</title></circle>
 <text x="362.25" y="672.583" font-size="13" font-weight="bold" fill="#4a8263">027</text>
 <text x="791.883" y="338.2" font-size="13" font-weight="bold" fill="#ae6928">028</text>
 <text x="791.883" y="630.3" font-size="13" font-weight="bold" fill="#ae6928">029</text>
@@ -105,7 +106,6 @@
 <text x="477.052" y="1343.65" font-size="13" font-weight="bold" fill="#ae6928">043</text>
 <text x="674.2" y="1629.373" font-size="13" font-weight="bold" fill="#ae6928">044</text>
 <text x="461.956" y="888.25" font-size="13" font-weight="bold" fill="#4a8263">045</text>
-<text x="587.95" y="1020.822" font-size="13" font-weight="bold" fill="#ae6928">046</text>
 <text x="312.582" y="958.4" font-size="13" font-weight="bold" fill="#4a8263">047</text>
 <text x="297.529" y="1074.55" font-size="13" font-weight="bold" fill="#ae6928">048</text>
 <text x="461.956" y="865.5" font-size="13" font-weight="bold" fill="#ae6928">049</text>
@@ -125,13 +125,13 @@
 <text x="461.956" y="1313.75" font-size="13" font-weight="bold" fill="#ae6928">084</text>
 <text x="134.856" y="1389.9" font-size="13" font-weight="bold" fill="#9b873d">095</text>
 <text x="134.856" y="719.2" font-size="13" font-weight="bold" fill="#9b873d">096</text>
-<text x="523.25" y="1020.5" font-size="13" font-weight="bold" fill="#ae6928">098</text>
+<text x="571.85" y="1020.5" font-size="13" font-weight="bold" fill="#ae6928">098</text>
 <text x="774.825" y="1353.372" font-size="13" font-weight="bold" fill="#ae6928">107</text>
 <text x="774.825" y="1037.225" font-size="13" font-weight="bold" fill="#ae6928">108</text>
 <text x="283.475" y="1157.867" font-size="13" font-weight="bold" fill="#4a8263">112</text>
 <text x="301.6" y="1409.2" font-size="13" font-weight="bold" fill="#9b873d">113</text>
 <text x="198.675" y="1001.525" font-size="13" font-weight="bold" fill="#9b873d">114</text>
-<text x="594.85" y="1048.33" font-size="13" font-weight="bold" fill="#268488">119</text>
+<text x="594.85" y="1077.33" font-size="13" font-weight="bold" fill="#268488">119</text>
 <text x="375.2" y="872.15" font-size="13" font-weight="bold" fill="#476397">123</text>
 <text x="675.35" y="1665.94" font-size="13" font-weight="bold" fill="#4b5074">124</text>
 <text x="856.44" y="1223.7" font-size="13" font-weight="bold" fill="#4b5074">125</text>
@@ -144,6 +144,8 @@
 <text x="704.617" y="1490.85" font-size="13" font-weight="bold" fill="#4a8263">132</text>
 <text x="660.975" y="1037.221" font-size="13" font-weight="bold" fill="#ae6928">145</text>
 <text x="467.764" y="742.2" font-size="13" font-weight="bold" fill="#68547b">146</text>
+<text x="518.65" y="1020.5" font-size="13" font-weight="bold" fill="#4a8263">149</text>
+<text x="624.75" y="1022.8" font-size="13" font-weight="bold" fill="#9b873d">150</text>
 <text x="950" y="166" font-size="22" fill="#312e28">Номер · приміщення · пристрій · висота</text>
 <circle cx="953" cy="230" r="5" fill="#4a8263"/>
 <text x="970" y="236" font-size="17" fill="#39342d">027 · Спальня · Вимикач ×2 · Стеля та LED · 1.05 м</text>
@@ -181,84 +183,86 @@
 <text x="970" y="796" font-size="17" fill="#39342d">044 · Кабінет · Розетка ×2 · 0.30 м</text>
 <circle cx="953" cy="825" r="5" fill="#4a8263"/>
 <text x="970" y="831" font-size="17" fill="#39342d">045 · Ванна · Вимикач ×2 · Стеля / витяжка · 1.05 м</text>
-<circle cx="953" cy="860" r="5" fill="#ae6928"/>
-<text x="970" y="866" font-size="17" fill="#39342d">046 · Ванна · Розетка · За дзеркалом · 1.23 м</text>
-<circle cx="953" cy="895" r="5" fill="#4a8263"/>
-<text x="970" y="901" font-size="17" fill="#39342d">047 · Хол · Вимикач · Гардеробна · 1.05 м</text>
+<circle cx="953" cy="860" r="5" fill="#4a8263"/>
+<text x="970" y="866" font-size="17" fill="#39342d">047 · Хол · Вимикач · Гардеробна · 1.05 м</text>
+<circle cx="953" cy="895" r="5" fill="#ae6928"/>
+<text x="970" y="901" font-size="17" fill="#39342d">048 · Гардероб · Розетка · 0.35 м</text>
 <circle cx="953" cy="930" r="5" fill="#ae6928"/>
-<text x="970" y="936" font-size="17" fill="#39342d">048 · Гардероб · Розетка · 0.35 м</text>
-<circle cx="953" cy="965" r="5" fill="#ae6928"/>
-<text x="970" y="971" font-size="17" fill="#39342d">049 · Хол · Розетка · 0.30 м</text>
-<circle cx="953" cy="1000" r="5" fill="#4a8263"/>
-<text x="970" y="1006" font-size="17" fill="#39342d">050 · Хол · Вимикач ×2 · Сходи та хол · прохідні · 1.05 м</text>
+<text x="970" y="936" font-size="17" fill="#39342d">049 · Хол · Розетка · 0.30 м</text>
+<circle cx="953" cy="965" r="5" fill="#4a8263"/>
+<text x="970" y="971" font-size="17" fill="#39342d">050 · Хол · Вимикач ×2 · Сходи та хол · прохідні · 1.05 м</text>
+<circle cx="953" cy="1000" r="5" fill="#9b873d"/>
+<text x="970" y="1006" font-size="17" fill="#39342d">060 · Спальня · Світло · 2.69 м</text>
 <circle cx="953" cy="1035" r="5" fill="#9b873d"/>
-<text x="970" y="1041" font-size="17" fill="#39342d">060 · Спальня · Світло · 2.69 м</text>
+<text x="970" y="1041" font-size="17" fill="#39342d">061 · Спальня · Світло · Ліве бра · 1.30 м</text>
 <circle cx="953" cy="1070" r="5" fill="#9b873d"/>
-<text x="970" y="1076" font-size="17" fill="#39342d">061 · Спальня · Світло · Ліве бра · 1.30 м</text>
+<text x="970" y="1076" font-size="17" fill="#39342d">062 · Спальня · Світло · Праве бра · 1.30 м</text>
 <circle cx="953" cy="1105" r="5" fill="#9b873d"/>
-<text x="970" y="1111" font-size="17" fill="#39342d">062 · Спальня · Світло · Праве бра · 1.30 м</text>
+<text x="970" y="1111" font-size="17" fill="#39342d">063 · Кабінет · Світло · 2.69 м</text>
 <circle cx="953" cy="1140" r="5" fill="#9b873d"/>
-<text x="970" y="1146" font-size="17" fill="#39342d">063 · Кабінет · Світло · 2.69 м</text>
+<text x="970" y="1146" font-size="17" fill="#39342d">066 · Ванна · Світло · 2.68 м</text>
 <circle cx="953" cy="1175" r="5" fill="#9b873d"/>
-<text x="970" y="1181" font-size="17" fill="#39342d">066 · Ванна · Світло · 2.68 м</text>
+<text x="970" y="1181" font-size="17" fill="#39342d">068 · Гардероб · Світло · 2.68 м</text>
 <circle cx="953" cy="1210" r="5" fill="#9b873d"/>
-<text x="970" y="1216" font-size="17" fill="#39342d">068 · Гардероб · Світло · 2.68 м</text>
-<circle cx="953" cy="1245" r="5" fill="#9b873d"/>
-<text x="970" y="1251" font-size="17" fill="#39342d">069 · Хол · Світло · 2.68 м</text>
-<circle cx="953" cy="1280" r="5" fill="#777b85"/>
-<text x="970" y="1286" font-size="17" fill="#39342d">071 · Ванна · Вентилятор · 2.36 м</text>
-<circle cx="953" cy="1315" r="5" fill="#ae6928"/>
-<text x="970" y="1321" font-size="17" fill="#39342d">080 · Дитяча · Розетка ×2 · 0.35 м</text>
-<circle cx="953" cy="1350" r="5" fill="#516dac"/>
-<text x="970" y="1356" font-size="17" fill="#39342d">081 · Дитяча · Ethernet · 1.10 м</text>
-<circle cx="953" cy="1385" r="5" fill="#ae6928"/>
-<text x="970" y="1391" font-size="17" fill="#39342d">082 · Дитяча · Розетка ×2 · 0.32 м</text>
-<circle cx="953" cy="1420" r="5" fill="#4a8263"/>
-<text x="970" y="1426" font-size="17" fill="#39342d">083 · Дитяча · Вимикач · 1.05 м</text>
-<circle cx="953" cy="1455" r="5" fill="#ae6928"/>
-<text x="970" y="1461" font-size="17" fill="#39342d">084 · Дитяча · Розетка ×2 · 0.30 м</text>
+<text x="970" y="1216" font-size="17" fill="#39342d">069 · Хол · Світло · 2.68 м</text>
+<circle cx="953" cy="1245" r="5" fill="#777b85"/>
+<text x="970" y="1251" font-size="17" fill="#39342d">071 · Ванна · Вентилятор · 2.36 м</text>
+<circle cx="953" cy="1280" r="5" fill="#ae6928"/>
+<text x="970" y="1286" font-size="17" fill="#39342d">080 · Дитяча · Розетка ×2 · 0.35 м</text>
+<circle cx="953" cy="1315" r="5" fill="#516dac"/>
+<text x="970" y="1321" font-size="17" fill="#39342d">081 · Дитяча · Ethernet · 1.10 м</text>
+<circle cx="953" cy="1350" r="5" fill="#ae6928"/>
+<text x="970" y="1356" font-size="17" fill="#39342d">082 · Дитяча · Розетка ×2 · 0.32 м</text>
+<circle cx="953" cy="1385" r="5" fill="#4a8263"/>
+<text x="970" y="1391" font-size="17" fill="#39342d">083 · Дитяча · Вимикач · 1.05 м</text>
+<circle cx="953" cy="1420" r="5" fill="#ae6928"/>
+<text x="970" y="1426" font-size="17" fill="#39342d">084 · Дитяча · Розетка ×2 · 0.30 м</text>
+<circle cx="953" cy="1455" r="5" fill="#9b873d"/>
+<text x="970" y="1461" font-size="17" fill="#39342d">095 · Дитяча · Світло · 1.24 м</text>
 <circle cx="953" cy="1490" r="5" fill="#9b873d"/>
-<text x="970" y="1496" font-size="17" fill="#39342d">095 · Дитяча · Світло · 1.24 м</text>
-<circle cx="953" cy="1525" r="5" fill="#9b873d"/>
-<text x="970" y="1531" font-size="17" fill="#39342d">096 · Сходи · Світло · 2.00 м</text>
+<text x="970" y="1496" font-size="17" fill="#39342d">096 · Сходи · Світло · 2.00 м</text>
+<circle cx="953" cy="1525" r="5" fill="#ae6928"/>
+<text x="970" y="1531" font-size="17" fill="#39342d">098 · Ванна · Розетка · Біля дзеркала · 1.12 м</text>
 <circle cx="953" cy="1560" r="5" fill="#ae6928"/>
-<text x="970" y="1566" font-size="17" fill="#39342d">098 · Ванна · Розетка · Фен · 1.12 м</text>
+<text x="970" y="1566" font-size="17" fill="#39342d">107 · Кабінет · Розетка ×2 · Бічна стіна над столом 1 · 1.09 м</text>
 <circle cx="953" cy="1595" r="5" fill="#ae6928"/>
-<text x="970" y="1601" font-size="17" fill="#39342d">107 · Кабінет · Розетка ×2 · Бічна стіна над столом 1 · 1.09 м</text>
-<circle cx="953" cy="1630" r="5" fill="#ae6928"/>
-<text x="970" y="1636" font-size="17" fill="#39342d">108 · Кабінет · Розетка ×2 · Протилежна стіна над столом 2 · 1.09 м</text>
-<circle cx="953" cy="1665" r="5" fill="#4a8263"/>
-<text x="970" y="1671" font-size="17" fill="#39342d">112 · Хол · Вимикач · Хол · прохідний · 1.05 м</text>
+<text x="970" y="1601" font-size="17" fill="#39342d">108 · Кабінет · Розетка ×2 · Протилежна стіна над столом 2 · 1.09 м</text>
+<circle cx="953" cy="1630" r="5" fill="#4a8263"/>
+<text x="970" y="1636" font-size="17" fill="#39342d">112 · Хол · Вимикач · Хол · прохідний · 1.05 м</text>
+<circle cx="953" cy="1665" r="5" fill="#9b873d"/>
+<text x="970" y="1671" font-size="17" fill="#39342d">113 · Дитяча · Світло · Стеля · 2.69 м</text>
 <circle cx="953" cy="1700" r="5" fill="#9b873d"/>
-<text x="970" y="1706" font-size="17" fill="#39342d">113 · Дитяча · Світло · Стеля · 2.69 м</text>
-<circle cx="953" cy="1735" r="5" fill="#9b873d"/>
-<text x="970" y="1741" font-size="17" fill="#39342d">114 · Гардероб · Світло · Підсвічування полиць · 2.59 м</text>
-<circle cx="953" cy="1770" r="5" fill="#268488"/>
-<text x="970" y="1776" font-size="17" fill="#39342d">119 · Кабінет · Кондиціонер · 2.39 м</text>
-<circle cx="953" cy="1805" r="5" fill="#476397"/>
-<text x="970" y="1811" font-size="17" fill="#39342d">123 · Хол · Wi-Fi · Стеля · 2.68 м</text>
+<text x="970" y="1706" font-size="17" fill="#39342d">114 · Гардероб · Світло · Підсвічування полиць · 2.59 м</text>
+<circle cx="953" cy="1735" r="5" fill="#268488"/>
+<text x="970" y="1741" font-size="17" fill="#39342d">119 · Кабінет · Кондиціонер · 2.39 м</text>
+<circle cx="953" cy="1770" r="5" fill="#476397"/>
+<text x="970" y="1776" font-size="17" fill="#39342d">123 · Хол · Wi-Fi · Стеля · 2.68 м</text>
+<circle cx="953" cy="1805" r="5" fill="#4b5074"/>
+<text x="970" y="1811" font-size="17" fill="#39342d">124 · Фасад · Камера · В’їзд · 0.52 м</text>
 <circle cx="953" cy="1840" r="5" fill="#4b5074"/>
-<text x="970" y="1846" font-size="17" fill="#39342d">124 · Фасад · Камера · В’їзд · 0.52 м</text>
+<text x="970" y="1846" font-size="17" fill="#39342d">125 · Фасад · Камера · Бічний прохід · 0.47 м</text>
 <circle cx="953" cy="1875" r="5" fill="#4b5074"/>
-<text x="970" y="1881" font-size="17" fill="#39342d">125 · Фасад · Камера · Бічний прохід · 0.47 м</text>
-<circle cx="953" cy="1910" r="5" fill="#4b5074"/>
-<text x="970" y="1916" font-size="17" fill="#39342d">126 · Фасад · Камера · Задній двір · 0.45 м</text>
-<circle cx="953" cy="1945" r="5" fill="#9b873d"/>
-<text x="970" y="1951" font-size="17" fill="#39342d">127 · Балкон спальні · Світло · Фасад · 1.97 м</text>
-<circle cx="953" cy="1980" r="5" fill="#ae6928"/>
-<text x="970" y="1986" font-size="17" fill="#39342d">128 · Балкон спальні · Розетка · З кришкою · 0.54 м</text>
-<circle cx="953" cy="2015" r="5" fill="#4a8263"/>
-<text x="970" y="2021" font-size="17" fill="#39342d">129 · Спальня · Вимикач · Балкон · 1.05 м</text>
-<circle cx="953" cy="2050" r="5" fill="#9b873d"/>
-<text x="970" y="2056" font-size="17" fill="#39342d">130 · Балкон офісу · Світло · Фасад · 1.97 м</text>
-<circle cx="953" cy="2085" r="5" fill="#ae6928"/>
-<text x="970" y="2091" font-size="17" fill="#39342d">131 · Балкон офісу · Розетка · З кришкою · 0.54 м</text>
-<circle cx="953" cy="2120" r="5" fill="#4a8263"/>
-<text x="970" y="2126" font-size="17" fill="#39342d">132 · Кабінет · Вимикач · Балкон · 0.79 м</text>
-<circle cx="953" cy="2155" r="5" fill="#ae6928"/>
-<text x="970" y="2161" font-size="17" fill="#39342d">145 · Кабінет · Розетка · Живлення кондиціонера · 2.27 м</text>
-<circle cx="953" cy="2190" r="5" fill="#68547b"/>
-<text x="970" y="2196" font-size="17" fill="#39342d">146 · Хол · Щиток · Вбудований · 1.55 м</text>
+<text x="970" y="1881" font-size="17" fill="#39342d">126 · Фасад · Камера · Задній двір · 0.45 м</text>
+<circle cx="953" cy="1910" r="5" fill="#9b873d"/>
+<text x="970" y="1916" font-size="17" fill="#39342d">127 · Балкон спальні · Світло · Фасад · 1.97 м</text>
+<circle cx="953" cy="1945" r="5" fill="#ae6928"/>
+<text x="970" y="1951" font-size="17" fill="#39342d">128 · Балкон спальні · Розетка · З кришкою · 0.54 м</text>
+<circle cx="953" cy="1980" r="5" fill="#4a8263"/>
+<text x="970" y="1986" font-size="17" fill="#39342d">129 · Спальня · Вимикач · Балкон · 1.05 м</text>
+<circle cx="953" cy="2015" r="5" fill="#9b873d"/>
+<text x="970" y="2021" font-size="17" fill="#39342d">130 · Балкон офісу · Світло · Фасад · 1.97 м</text>
+<circle cx="953" cy="2050" r="5" fill="#ae6928"/>
+<text x="970" y="2056" font-size="17" fill="#39342d">131 · Балкон офісу · Розетка · З кришкою · 0.54 м</text>
+<circle cx="953" cy="2085" r="5" fill="#4a8263"/>
+<text x="970" y="2091" font-size="17" fill="#39342d">132 · Кабінет · Вимикач · Балкон · 0.79 м</text>
+<circle cx="953" cy="2120" r="5" fill="#ae6928"/>
+<text x="970" y="2126" font-size="17" fill="#39342d">145 · Кабінет · Розетка · Живлення кондиціонера · 2.27 м</text>
+<circle cx="953" cy="2155" r="5" fill="#68547b"/>
+<text x="970" y="2161" font-size="17" fill="#39342d">146 · Хол · Щиток · Вбудований · 1.55 м</text>
+<circle cx="953" cy="2190" r="5" fill="#4a8263"/>
+<text x="970" y="2196" font-size="17" fill="#39342d">149 · Ванна · Вимикач · Бра · 1.12 м</text>
+<circle cx="953" cy="2225" r="5" fill="#9b873d"/>
+<text x="970" y="2231" font-size="17" fill="#39342d">150 · Ванна · Світло · Бра над дзеркалом · 2.20 м</text>
 <text x="80" y="1754" font-size="18" fill="#39342d">Координати X/Y та призначення кожної точки: data/electrical_points.json</text>
 <text x="80" y="1786" font-size="17" fill="#665f52">Точки у ванних запропоновані; зонування та ПЗВ не більше 30 мА має підтвердити електрик.</text>
 <text x="80" y="1818" font-size="17" fill="#665f52">Номери можуть накладатися біля блоків техніки: наведіть курсор на точку або відкрийте таблицю.</text>

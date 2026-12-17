@@ -55,10 +55,14 @@ const root = path.resolve(process.argv[3] || '.site-dist');
     const {models} = window.VIEWER_TEST;
     const get = id => models[Number(id[1])].getObjectByName(id);
     const mm = id => get(id).position.toArray().map(v => Math.round(v * 1000));
-    const removed = ['E1_015_SOCKET', 'E1_090_SWITCH', 'E1_091_SWITCH', 'L1_055'];
+    const removed = ['E1_015_SOCKET', 'E1_090_SWITCH', 'E1_091_SWITCH', 'L1_055',
+      'E1_109_SOCKET', 'E2_046_SOCKET'];
     const first = mm('E1_094_SWITCH'), next = mm('E1_102_SWITCH');
     return {
       stale: removed.filter(get),
+      basin: !!models[1].getObjectByName('LIB_Ground_Round_Vanity_Ceramic'),
+      legacyVanity: !!models[1].getObjectByName('LIB_Ground_Compact_Vanity'),
+      bathroom: ['L1_148', 'L2_150', 'E1_147_SWITCH', 'E2_149_SWITCH'].map(id => mm(id)[1]),
       lights: ['L1_097', 'L2_096'].map(id => mm(id)[1]),
       terrace: next.map((v, i) => v - first[i]),
       tv: ['E1_013_SOCKET', 'E2_032_SOCKET'].map(id => mm(id)[1]),
@@ -68,6 +72,7 @@ const root = path.resolve(process.argv[3] || '.site-dist');
     };
   });
   assert.deepEqual(layout, {
+    basin: true, legacyVanity: false, bathroom: [2090, 2200, 1120, 1120],
     stale: [], lights: [2670, 2000], terrace: [76, 0, 0], tv: [800, 960],
     power: [2350, 2270], dock: [240, -8330], panel: [8385, 1550, -7920], wardrobe: [1050, -6040]
   });
@@ -151,7 +156,7 @@ const root = path.resolve(process.argv[3] || '.site-dist');
       sconces, guides, hood, shadows: renderer.shadowMap.enabled};
   });
   assert.deepEqual(modeCheck, {changed:true, restored:true, dynamicLights:0, refractive:0,
-    sconces:9, guides:0, hood:2, shadows:false});
+    sconces:11, guides:0, hood:2, shadows:false});
   const state=()=>page.evaluate(()=>{
     const c=window.VIEWER_TEST.camera;
     return {x:c.position.x,z:c.position.z,yaw:c.rotation.y,pitch:c.rotation.x};
