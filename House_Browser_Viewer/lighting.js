@@ -115,11 +115,12 @@
         if (mesh.name.startsWith('LIB_Office_Task_Lamp_')) {
           mesh.material = mesh.material.clone();
           mesh.geometry.computeBoundingBox();
-          const bounds = mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld);
+          // Identify the shade in lamp space before turning it with the desk.
+          const bounds = mesh.geometry.boundingBox;
           const head = bounds.getCenter(new api.Vector3());
           head.x = bounds.min.x + .064;
           head.y = bounds.max.y - .074;
-          mesh.material.userData.deskHead = head;
+          mesh.material.userData.deskHead = head.applyMatrix4(mesh.matrixWorld);
         }
         for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
           if (!material.isMeshStandardMaterial) continue;
