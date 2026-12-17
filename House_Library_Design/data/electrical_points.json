@@ -61,30 +61,30 @@
     "room": "Kitchen",
     "level": 1,
     "type": "SOCKET",
-    "x_m": 8.880000114440918,
-    "y_m": 3.9253921508789062,
-    "height_aff_m": 0.4,
+    "x_m": 8.88,
+    "y_m": 3.925392,
+    "height_aff_m": 0.22,
     "face": "N",
-    "purpose": "Oven outlet in lower cabinet below oven",
+    "purpose": "Oven outlet below oven",
     "proposed_group": "OVEN",
     "modules": 1,
     "status": "PROPOSED_NOT_AS_BUILT",
-    "installation_detail": "Proposed access through lower cabinet below oven. Verify against final cabinetry and appliance."
+    "installation_detail": "Proposed lower compartment. Check access and clearance with drawer removed."
   },
   {
     "id": "E1_009_SOCKET",
     "room": "Kitchen",
     "level": 1,
     "type": "SOCKET",
-    "x_m": 9.149999618530273,
-    "y_m": 3.9253921508789062,
-    "height_aff_m": 2.02,
+    "x_m": 9.15,
+    "y_m": 3.925392,
+    "height_aff_m": 1.65,
     "face": "N",
-    "purpose": "Microwave outlet in upper cabinet above microwave",
+    "purpose": "Microwave outlet above microwave",
     "proposed_group": "MICROWAVE",
     "modules": 1,
     "status": "PROPOSED_NOT_AS_BUILT",
-    "installation_detail": "Proposed access through upper cabinet above microwave. Verify against final cabinetry and appliance."
+    "installation_detail": "Proposed upper compartment above microwave. Check cable reach and clearance."
   },
   {
     "id": "E1_010_SOCKET",
@@ -1479,5 +1479,35 @@
     "purpose": "Sconce above upper bathroom mirror",
     "proposed_group": "UPPER_MIRROR",
     "status": "PROPOSED_NOT_AS_BUILT"
+  },
+  {
+    "id": "E1_151_SOCKET",
+    "room": "Kitchen",
+    "level": 1,
+    "type": "SOCKET",
+    "x_m": 9.54,
+    "y_m": 3.9454,
+    "height_aff_m": 1.14,
+    "face": "N",
+    "purpose": "Coffee counter double outlet",
+    "proposed_group": "KITCHEN_WORKTOP",
+    "modules": 2,
+    "status": "PROPOSED_NOT_AS_BUILT",
+    "installation_detail": "On backsplash. Verify with appliances and electrician."
+  },
+  {
+    "id": "E1_152_SOCKET",
+    "room": "Kitchen",
+    "level": 1,
+    "type": "SOCKET",
+    "x_m": 9.4846,
+    "y_m": 7.3,
+    "height_aff_m": 1.14,
+    "face": "W",
+    "purpose": "Peninsula double outlet on fixed divider",
+    "proposed_group": "KITCHEN_WORKTOP",
+    "modules": 2,
+    "status": "PROPOSED_NOT_AS_BUILT",
+    "installation_detail": "On the end of the fixed partition above worktop. Verify final position with electrician."
   }
 ]

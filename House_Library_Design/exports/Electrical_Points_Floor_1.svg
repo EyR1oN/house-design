@@ -33,8 +33,8 @@
 <circle cx="451.99" cy="1420.8" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_003_SWITCH / Entry and hall together / independent porch light / 1.05m</title></circle>
 <circle cx="393.317" cy="1177" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_004_SWITCH / Kitchen ceiling, second key spare / 1.05m</title></circle>
 <circle cx="452.6" cy="1208.58" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_007_SOCKET / Fridge; accessible upper cabinet service position / 2.22m</title></circle>
-<circle cx="514.7" cy="1208.58" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_008_SOCKET / Oven outlet in lower cabinet below oven / 0.40m</title></circle>
-<circle cx="545.75" cy="1208.58" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_009_SOCKET / Microwave outlet in upper cabinet above microwave / 2.02m</title></circle>
+<circle cx="514.7" cy="1208.58" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_008_SOCKET / Oven outlet below oven / 0.22m</title></circle>
+<circle cx="545.75" cy="1208.58" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_009_SOCKET / Microwave outlet above microwave / 1.65m</title></circle>
 <circle cx="688.879" cy="1013.7" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_010_SOCKET / Dishwasher outlet at plinth level (temporary layout only) / 0.05m</title></circle>
 <circle cx="688.879" cy="918.25" r="8" fill="#b94e42" stroke="#fff" stroke-width="2"><title>E1_011_HOB_CONNECTION / Induction connection; final supply by appliance specification / 0.35m</title></circle>
 <circle cx="688.879" cy="875.7" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_012_SOCKET / Extractor hood; service access required / 2.30m</title></circle>
@@ -74,12 +74,14 @@
 <circle cx="688.879" cy="780.25" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_144_SOCKET / Living AC power provision / 2.35m</title></circle>
 <circle cx="125.48" cy="972.3" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_147_SWITCH / Independent shower mirror sconce / 1.12m</title></circle>
 <circle cx="124.85" cy="1018.3" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_148 / Sconce above shower mirror / 2.09m</title></circle>
+<circle cx="590.6" cy="1206.279" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_151_SOCKET / Coffee counter double outlet / 1.14m</title></circle>
+<circle cx="584.229" cy="820.5" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_152_SOCKET / Peninsula double outlet on fixed divider / 1.14m</title></circle>
 <text x="461.99" y="1394.25" font-size="13" font-weight="bold" fill="#ae6928">001</text>
 <text x="461.99" y="1413.8" font-size="13" font-weight="bold" fill="#4a8263">003</text>
 <text x="403.317" y="1170" font-size="13" font-weight="bold" fill="#4a8263">004</text>
 <text x="462.6" y="1201.58" font-size="13" font-weight="bold" fill="#ae6928">007</text>
 <text x="480.7" y="1230.58" font-size="13" font-weight="bold" fill="#ae6928">008</text>
-<text x="555.75" y="1201.58" font-size="13" font-weight="bold" fill="#ae6928">009</text>
+<text x="533.75" y="1188.58" font-size="13" font-weight="bold" fill="#ae6928">009</text>
 <text x="698.879" y="1006.7" font-size="13" font-weight="bold" fill="#ae6928">010</text>
 <text x="698.879" y="911.25" font-size="13" font-weight="bold" fill="#b94e42">011</text>
 <text x="698.879" y="868.7" font-size="13" font-weight="bold" fill="#ae6928">012</text>
@@ -119,6 +121,8 @@
 <text x="698.879" y="773.25" font-size="13" font-weight="bold" fill="#ae6928">144</text>
 <text x="135.48" y="994.3" font-size="13" font-weight="bold" fill="#4a8263">147</text>
 <text x="134.85" y="1040.3" font-size="13" font-weight="bold" fill="#9b873d">148</text>
+<text x="600.6" y="1199.279" font-size="13" font-weight="bold" fill="#ae6928">151</text>
+<text x="594.229" y="813.5" font-size="13" font-weight="bold" fill="#ae6928">152</text>
 <text x="950" y="166" font-size="22" fill="#312e28">Номер · приміщення · пристрій · висота</text>
 <circle cx="953" cy="230" r="5" fill="#ae6928"/>
 <text x="970" y="236" font-size="17" fill="#39342d">001 · Передпокій · Розетка ×2 · Під вимикачами · 0.30 м</text>
@@ -129,9 +133,9 @@
 <circle cx="953" cy="335" r="5" fill="#ae6928"/>
 <text x="970" y="341" font-size="17" fill="#39342d">007 · Кухня · Розетка · Холодильник · 2.22 м</text>
 <circle cx="953" cy="370" r="5" fill="#ae6928"/>
-<text x="970" y="376" font-size="17" fill="#39342d">008 · Кухня · Розетка · Духовка · 0.40 м</text>
+<text x="970" y="376" font-size="17" fill="#39342d">008 · Кухня · Розетка · Духовка · 0.22 м</text>
 <circle cx="953" cy="405" r="5" fill="#ae6928"/>
-<text x="970" y="411" font-size="17" fill="#39342d">009 · Кухня · Розетка · Мікрохвильовка · 2.02 м</text>
+<text x="970" y="411" font-size="17" fill="#39342d">009 · Кухня · Розетка · Мікрохвильовка · 1.65 м</text>
 <circle cx="953" cy="440" r="5" fill="#ae6928"/>
 <text x="970" y="446" font-size="17" fill="#39342d">010 · Кухня · Розетка · Посудомийка (тимчасово) · 0.05 м</text>
 <circle cx="953" cy="475" r="5" fill="#b94e42"/>
@@ -210,6 +214,10 @@
 <text x="970" y="1741" font-size="17" fill="#39342d">147 · Душова · Вимикач · Бра · 1.12 м</text>
 <circle cx="953" cy="1770" r="5" fill="#9b873d"/>
 <text x="970" y="1776" font-size="17" fill="#39342d">148 · Душова · Світло · Бра над дзеркалом · 2.09 м</text>
+<circle cx="953" cy="1805" r="5" fill="#ae6928"/>
+<text x="970" y="1811" font-size="17" fill="#39342d">151 · Кухня · Розетка ×2 · Кавова зона · 1.14 м</text>
+<circle cx="953" cy="1840" r="5" fill="#ae6928"/>
+<text x="970" y="1846" font-size="17" fill="#39342d">152 · Кухня · Розетка ×2 · Півострів · 1.14 м</text>
 <text x="80" y="1754" font-size="18" fill="#39342d">Координати X/Y та призначення кожної точки: data/electrical_points.json</text>
 <text x="80" y="1786" font-size="17" fill="#665f52">Точки у ванних запропоновані; зонування та ПЗВ не більше 30 мА має підтвердити електрик.</text>
 <text x="80" y="1818" font-size="17" fill="#665f52">Номери можуть накладатися біля блоків техніки: наведіть курсор на точку або відкрийте таблицю.</text>

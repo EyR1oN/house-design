@@ -105,7 +105,7 @@ def build(output):
             raise ValueError(f'Electrical mode must keep the inter-floor structure: {structural_node}')
     data = {'models': {}, 'photos': [], 'floorOffset': 3.2}
     asset_tags = []
-    pivot_nodes = 0
+    dining_nodes = 0
     required_exterior = {
         1: {'R30_Porch_Concrete'},
         2: {'R30_Front_Balcony_Slab', 'R30_Rear_Balcony_Slab'},
@@ -120,9 +120,14 @@ def build(output):
             raise ValueError(f'Model {floor} is missing exterior components: {sorted(missing)}')
         if floor == 1:
             active = reachable_node_indices(document)
-            pivot_nodes = sum(document['nodes'][i].get('extras', {}).get('pantry_role') == 'pivot' for i in active)
-            if pivot_nodes != 20:
-                raise ValueError(f'Expected 20 moving pantry nodes, found {pivot_nodes}. Review exported pantry roles.')
+            extras = [document['nodes'][i].get('extras', {}) for i in active]
+            dining_nodes = sum('dining_guest' in data for data in extras)
+            if (dining_nodes != 58 or sum('dining_pivot' in data for data in extras) != 7
+                    or sum('dining_extra' in data for data in extras) != 3
+                    or sum('gateleg_pivot' in data for data in extras) != 18
+                    or sum(bool(data.get('dining_stow')) for data in extras) != 2
+                    or any(data.get('pantry_role') == 'pivot' for data in extras)):
+                raise ValueError('Check dining layout metadata and retired pantry nodes on floor 1.')
         elif floor == 2:
             active = reachable_node_indices(document)
             names = {document['nodes'][i].get('name') for i in active}
@@ -169,7 +174,7 @@ def build(output):
         temporary.replace(output)
     finally:
         temporary.unlink(missing_ok=True)
-    print(json.dumps({'output': str(output), 'floors': 2, 'roof': True, 'photos': len(views), 'moving_pantry_nodes': pivot_nodes,
+    print(json.dumps({'output': str(output), 'floors': 2, 'roof': True, 'photos': len(views), 'dining_nodes': dining_nodes,
                       'first_person_mode': True, 'electrical_mode': True,
                       'size_mb': round(output.stat().st_size / 1_000_000, 1), 'blender_modified': False}))
 

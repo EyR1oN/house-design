@@ -353,8 +353,7 @@ def main():
     for floor in (1, 2, 3):
         path = VIEWER / f'House_Floor_{floor}.glb'
         document, binary = read_glb(path)
-        expected_pivots = 20 if floor == 1 else 0
-        compact_document, compact_binary, counts = compact(document, binary, expected_pivots)
+        compact_document, compact_binary, counts = compact(document, binary)
         encoded = write_glb(compact_document, compact_binary)
         result = {'path': str(path.relative_to(ROOT)), **counts,
                   'source_glb_bytes': path.stat().st_size, 'compact_glb_bytes': len(encoded),

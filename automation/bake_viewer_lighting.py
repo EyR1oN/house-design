@@ -38,8 +38,9 @@ def geometry(level, accents, night_accents):
     def visit(index, parent):
         node = doc['nodes'][index]
         name = node.get('name', '')
-        # The movable corner rack must not leave a permanent shadow when open.
-        if node.get('extras', {}).get('pantry_role') == 'pivot' or (level == 2 and name == 'PART_R_STAIRS'):
+        # Both dining layouts share the same baked light.
+        data = node.get('extras', {})
+        if 'dining_guest' in data or data.get('dining_stow') or (level == 2 and name == 'PART_R_STAIRS'):
             return
         if 'matrix' in node:
             local = np.reshape(node['matrix'], (4, 4)).T

@@ -155,8 +155,10 @@
     const height = box.max.y - box.min.y;
     // The floating vanity consists of short, separate meshes. Its rim bounds the whole unit.
     const basin = mesh.name === 'LIB_Ground_Round_Vanity_Ceramic';
-    if (!basin && height < 0.34) return;
-    if (width < 0.055 || depth < 0.055 || width > 4.5 || depth > 4.5) return;
+    // Thin tops and narrow leaves form one continuous obstruction in each layout.
+    const diningTop = /^LIB_Dining_(Leaf_Top|Console_(Top|Wing))/.test(mesh.name);
+    if (!diningTop && !basin && height < 0.34) return;
+    if (!diningTop && (width < 0.055 || depth < 0.055 || width > 4.5 || depth > 4.5)) return;
     if (box.max.y < 0.05 || box.min.y > floorOffset + 2.8) return;
     const item = { minX: box.min.x, maxX: box.max.x, minZ: box.min.z, maxZ: box.max.z, minY: box.min.y, maxY: box.max.y };
     addToGrid(obstacles, item.minX, item.maxX, item.minZ, item.maxZ, item);
@@ -241,8 +243,19 @@
         // already supplies collision edges, so this overlay must not seal the
         // doorway as one giant furniture obstacle.
         if (mesh.userData.viewer_clip_with_walls) return;
+        for (let node = mesh; node; node = node.parent) {
+          if (node.userData?.diningHidden) return;
+        }
+        if (isPartOf(mesh, 'LIB_Living_Corner_Sofa')) return;
         addObstacleBox(mesh);
       });
+      // A single bounding box blocks the open space inside the L-shaped sofa.
+      if (floor === 1 && root.getObjectByName('LIB_Living_Corner_Sofa')) {
+        for (const box of [
+          {minX: 9.395, maxX: 10.34, minZ: -11.68, maxZ: -8.99, minY: 0, maxY: 0.91},
+          {minX: 8.15, maxX: 9.395, minZ: -11.68, maxZ: -10.75, minY: 0, maxY: 0.91},
+        ]) addToGrid(obstacles, box.minX, box.maxX, box.minZ, box.maxZ, box);
+      }
     }
 
     for (const segment of wallMap.values()) {

@@ -19,7 +19,7 @@
     look: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
     moon: 'M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z',
     bolt: 'M14 2 4 14h7l-1 8 10-12h-7Z',
-    cabinet: 'M4 3h16v17H4zM12 3v17M9 10v3m6-3v3M6 20v2m12-2v2'
+    table: 'M3 6h18v4H3zM5 10v10m14-10v10M12 6v4'
   };
   function icon(name) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+paths[name]+'"/></svg>';
@@ -36,11 +36,12 @@
     decorate('walk-toggle',body.classList.contains('walk-mode') ? 'back' : 'walk');
     decorate('night-toggle','moon');
     decorate('electrical-toggle','bolt');
-    decorate('pantry-toggle','cabinet');
+    decorate('leaf-toggle','table');
+    decorate('dining-toggle','table');
     body.classList.toggle('night', $('night-toggle').getAttribute('aria-pressed') === 'true');
   }
   const labels = new MutationObserver(decorateButtons);
-  for (const id of ['walk-toggle','night-toggle','electrical-toggle','pantry-toggle']) {
+  for (const id of ['walk-toggle','night-toggle','electrical-toggle','leaf-toggle','dining-toggle']) {
     labels.observe($(id), {childList:true});
   }
   decorateButtons();
@@ -89,7 +90,8 @@
     if (el.querySelector('span')) el.querySelector('span').textContent = el.title;
   });
   $('capture').addEventListener('click', () => sheet(false));
-  $('pantry-toggle').addEventListener('click', () => sheet(false));
+  $('leaf-toggle').addEventListener('click', () => sheet(false));
+  $('dining-toggle').addEventListener('click', () => sheet(false));
   function gallery(open) {
     document.querySelector('main').inert = open;
     if (open) $('photos').scrollTop = 0;
