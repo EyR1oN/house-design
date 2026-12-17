@@ -70,69 +70,6 @@
     ]
   },
   {
-    "label": "Dining_Table",
-    "role": "dining_table",
-    "group": "Living_Dining",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/f30d21dc-529f-4fb9-b39a-0a5106eee9d0/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        8.819999694824219,
-        10.380000114440918
-      ],
-      [
-        7.509999752044678,
-        8.309999465942383
-      ],
-      [
-        2.1222120949460077e-08,
-        0.7749999761581421
-      ]
-    ],
-    "scale": [
-      0.7058823407568895,
-      0.8,
-      1.00780206699065
-    ],
-    "objects": [
-      "LIB_Dining_Table_Table top_PREPARED",
-      "LIB_Dining_Table_Support frame_PREPARED",
-      "LIB_Dining_Table_Leg_PREPARED"
-    ],
-    "asset_name": "Arlos Dining Table"
-  },
-  {
-    "label": "Dining_Chair_7.99",
-    "role": "dining_chair",
-    "group": "Living_Dining",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/6089f275-3f1e-4304-822c-b9ca8403b011/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        8.249999046325684,
-        8.809999465942383
-      ],
-      [
-        7.650000095367432,
-        8.170000076293945
-      ],
-      [
-        0.0,
-        0.8100000619888306
-      ]
-    ],
-    "scale": [
-      0.8865026004994061,
-      0.853081129248873,
-      1.0072728218993365
-    ],
-    "objects": [
-      "LIB_Dining_Chair_7.99_Chair_PREPARED"
-    ]
-  },
-  {
     "label": "Dining_Ceramics",
     "role": "tableware",
     "group": "Living_Dining",
@@ -141,22 +78,22 @@
     "license": "royalty_free",
     "bounds": [
       [
-        9.360000610351562,
-        9.660000801086426
+        8.375001907348633,
+        8.82500171661377
       ],
       [
-        7.684999465942383,
-        8.13499927520752
+        7.71999979019165,
+        8.020000457763672
       ],
       [
-        0.7749999761581421,
-        0.8949999809265137
+        0.75,
+        0.8700000047683716
       ]
     ],
     "scale": [
-      0.8117153149722826,
-      0.8110266797502362,
-      0.8147289682122331
+      0.811715304851532,
+      0.8110266923904419,
+      0.8147289752960205
     ],
     "objects": [
       "LIB_Dining_Ceramics_Plate_PREPARED",
@@ -1357,8 +1294,8 @@
         10.389999389648438
       ],
       [
-        6.144999980926514,
-        7.109999656677246
+        6.143557071685791,
+        6.829999923706055
       ],
       [
         0.0,
@@ -1366,9 +1303,9 @@
       ]
     ],
     "scale": [
-      0.9523801204846528,
-      1.6083327962896656,
-      1.075000064074997
+      1.1440716981887817,
+      0.9523801207542419,
+      1.0750000476837158
     ],
     "objects": [
       "LIB_Kitchen_Base_Hob_Low Poly Kitchen Cabinet V5_PREPARED",
@@ -1376,74 +1313,6 @@
       "LIB_Kitchen_Base_Hob_KCC_Handle_V6_Medium_D1C5_PREPARED",
       "LIB_Kitchen_Base_Hob_KC-F600_Drawer_SizeL_V1_D1C5_PREPARED",
       "LIB_Kitchen_Base_Hob_KC-F600_Drawer_Front_SizeL_V3_D1C5_PREPARE"
-    ]
-  },
-  {
-    "label": "Kitchen_Crockery_6.185",
-    "role": "kitchen_cabinet",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/1de7c416-bc0c-425e-8b70-e480d528acfe/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        7.980000019073486,
-        8.680000305175781
-      ],
-      [
-        5.710000514984131,
-        6.3600006103515625
-      ],
-      [
-        0.0,
-        0.8600000143051147
-      ]
-    ],
-    "scale": [
-      0.8184516660414985,
-      0.9166663300336402,
-      1.075000064074997
-    ],
-    "objects": [
-      "LIB_Kitchen_Crockery_6.185_Low Poly Kitchen Cabinet V5_PREPARED",
-      "LIB_Kitchen_Crockery_6.185_KCC_OpeningCover_V1_Front600_Cabinet",
-      "LIB_Kitchen_Crockery_6.185_KCC_Handle_V6_Medium_D1C5_PREPARED",
-      "LIB_Kitchen_Crockery_6.185_KC-F600_Drawer_SizeL_V1_D1C5_PREPARE",
-      "LIB_Kitchen_Crockery_6.185_KC-F600_Drawer_Front_SizeL_V3_D1C5_P"
-    ]
-  },
-  {
-    "label": "Kitchen_Crockery_6.735",
-    "role": "kitchen_cabinet",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/1de7c416-bc0c-425e-8b70-e480d528acfe/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        7.980000019073486,
-        8.680000305175781
-      ],
-      [
-        6.3600006103515625,
-        7.010000705718994
-      ],
-      [
-        0.0,
-        0.8600000143051147
-      ]
-    ],
-    "scale": [
-      0.8184516660414985,
-      0.9166663300336402,
-      1.075000064074997
-    ],
-    "objects": [
-      "LIB_Kitchen_Crockery_6.735_Low Poly Kitchen Cabinet V5_PREPARED",
-      "LIB_Kitchen_Crockery_6.735_KCC_OpeningCover_V1_Front600_Cabinet",
-      "LIB_Kitchen_Crockery_6.735_KCC_Handle_V6_Medium_D1C5_PREPARED",
-      "LIB_Kitchen_Crockery_6.735_KC-F600_Drawer_SizeL_V1_D1C5_PREPARE",
-      "LIB_Kitchen_Crockery_6.735_KC-F600_Drawer_Front_SizeL_V3_D1C5_P"
     ]
   },
   {
@@ -1604,14 +1473,14 @@
         4.650000095367432
       ],
       [
-        0.6800000071525574,
-        1.2400000095367432
+        0.3500000536441803,
+        0.9500000476837158
       ]
     ],
     "scale": [
-      0.9747897714437694,
-      1.0124483937496709,
-      1.2307691146837798
+      0.9747897982597351,
+      1.0124484300613403,
+      1.318681240081787
     ],
     "objects": [
       "LIB_Kitchen_Oven_Midea Electric Oven_PREPARED"
@@ -1634,14 +1503,14 @@
         4.650000095367432
       ],
       [
-        1.3600000143051147,
-        1.7400000095367432
+        1.0499999523162842,
+        1.4499999284744263
       ]
     ],
     "scale": [
-      1.057513788825192,
-      1.1621421265520948,
-      1.196887724778561
+      1.0575138330459595,
+      1.1621421575546265,
+      1.259881854057312
     ],
     "objects": [
       "LIB_Kitchen_Microwave_Microwave Brastemp BMS45CB_PREPARED",
@@ -1753,36 +1622,6 @@
     ]
   },
   {
-    "label": "Kitchen_Oven_Housing",
-    "role": "tall_cabinet",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/ab8e6566-152f-4325-9c5f-957cacc68bf8/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        8.690000534057617,
-        9.34000015258789
-      ],
-      [
-        3.9200003147125244,
-        4.600000381469727
-      ],
-      [
-        0.0,
-        2.875
-      ]
-    ],
-    "scale": [
-      0.65,
-      1.7894724435762042,
-      1.5972222645341625
-    ],
-    "objects": [
-      "LIB_Kitchen_Oven_Housing_Aybike Tall Kitchen Pantry Cabinet.001"
-    ]
-  },
-  {
     "label": "Kitchen_Fridge_Upper_Storage",
     "role": "kitchen_cabinet",
     "group": "Kitchen",
@@ -1815,41 +1654,6 @@
       "LIB_Kitchen_Fridge_Upper_Storage_KCC-F600_Top_V3_Cabinet5_PREPA",
       "LIB_Kitchen_Fridge_Upper_Storage_KC-F600_Drawer_SizeL_V1_D1C5_P",
       "LIB_Kitchen_Fridge_Upper_Storage_KC-F600_Drawer_Front_SizeL_V3_"
-    ]
-  },
-  {
-    "label": "Kitchen_Oven_Upper_Storage",
-    "role": "kitchen_cabinet",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/1de7c416-bc0c-425e-8b70-e480d528acfe/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        8.715001106262207,
-        9.315000534057617
-      ],
-      [
-        3.950000047683716,
-        4.590000152587891
-      ],
-      [
-        1.777500033378601,
-        2.875
-      ]
-    ],
-    "scale": [
-      0.9999994681915026,
-      0.9523800360111049,
-      1.29117661545435
-    ],
-    "objects": [
-      "LIB_Kitchen_Oven_Upper_Storage_Low Poly Kitchen Cabinet V5_PREP",
-      "LIB_Kitchen_Oven_Upper_Storage_KCC_OpeningCover_V1_Front600_Cab",
-      "LIB_Kitchen_Oven_Upper_Storage_KCC_Handle_V6_Medium_D1C5_PREPAR",
-      "LIB_Kitchen_Oven_Upper_Storage_KCC-F600_Top_V3_Cabinet5_PREPARE",
-      "LIB_Kitchen_Oven_Upper_Storage_KC-F600_Drawer_SizeL_V1_D1C5_PRE",
-      "LIB_Kitchen_Oven_Upper_Storage_KC-F600_Drawer_Front_SizeL_V3_D1"
     ]
   },
   {
@@ -1891,8 +1695,8 @@
     "license": "royalty_free",
     "bounds": [
       [
-        6.65500020980835,
-        7.025000095367432
+        6.644999980926514,
+        6.820000171661377
       ],
       [
         8.824999809265137,
@@ -1904,9 +1708,9 @@
       ]
     ],
     "scale": [
-      0.7283463052607835,
-      1.7094901431882306,
-      0.984251706123836
+      1.709490180015564,
+      0.34448811411857605,
+      0.9842516779899597
     ],
     "objects": [
       "LIB_Living_Media_Console_legs_PREPARED",
@@ -2493,22 +2297,22 @@
     "license": "royalty_free",
     "bounds": [
       [
-        8.154999732971191,
-        8.355000495910645
+        7.980000019073486,
+        8.180000305175781
       ],
       [
-        6.699999809265137,
-        6.900000095367432
+        7.179999828338623,
+        7.380000114440918
       ],
       [
-        0.8899999856948853,
-        1.0699999332427979
+        0.9049999713897705,
+        1.0850000381469727
       ]
     ],
     "scale": [
-      0.49262951086442275,
-      0.4326451959872075,
-      0.496308238032738
+      0.4926294982433319,
+      0.43264520168304443,
+      0.49630823731422424
     ],
     "objects": [
       "LIB_Plant_Kitchen_pot_PREPARED",
@@ -3504,22 +3308,22 @@
     "license": "cc_zero",
     "bounds": [
       [
-        8.204999923706055,
-        8.454999923706055
+        8.720000267028809,
+        9.039999961853027
       ],
       [
-        5.940000057220459,
-        6.259999752044678
+        7.034999847412109,
+        7.284999847412109
       ],
       [
-        0.8920000195503235,
-        0.9170000553131104
+        0.9049999713897705,
+        0.9300000071525574
       ]
     ],
     "scale": [
-      0.8787962913880644,
-      0.7874274247641743,
-      1.764850098449389
+      0.8787962794303894,
+      0.7874274253845215,
+      1.76485013961792
     ],
     "objects": [
       "LIB_Kitchen_Cutting_Boards_Cutting Board Small.Mesh_PREPARED",
@@ -4616,12 +4420,12 @@
     "license": "royalty_free",
     "bounds": [
       [
-        8.84000015258789,
-        9.360000610351562
+        8.085000038146973,
+        8.515000343322754
       ],
       [
-        8.320000648498535,
-        8.880001068115234
+        8.160000801086426,
+        8.620000839233398
       ],
       [
         0.0,
@@ -4629,42 +4433,12 @@
       ]
     ],
     "scale": [
-      0.8865026004994061,
-      0.853081129248873,
-      1.0072728218993365
+      0.7330694794654846,
+      0.7007452249526978,
+      1.0072728395462036
     ],
     "objects": [
       "LIB_Dining_Chair_3_Chair"
-    ]
-  },
-  {
-    "label": "Dining_Chair_4",
-    "role": "dining_chair",
-    "group": "Living_Dining",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/6089f275-3f1e-4304-822c-b9ca8403b011/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        9.839998245239258,
-        10.35999870300293
-      ],
-      [
-        8.320000648498535,
-        8.880001068115234
-      ],
-      [
-        0.0,
-        0.8100000619888306
-      ]
-    ],
-    "scale": [
-      0.8865026004994061,
-      0.853081129248873,
-      1.0072728218993365
-    ],
-    "objects": [
-      "LIB_Dining_Chair_4_Chair"
     ]
   },
   {
@@ -5018,67 +4792,6 @@
       [
         0.03000009059906006,
         2.619999885559082
-      ]
-    ]
-  },
-  {
-    "label": "Kitchen_Tall_Corner_Pantry",
-    "role": "oak_pivot_bookcase_and_rounded_white_corner_shelves",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": "",
-    "license": "PROJECT_CUSTOM",
-    "objects": [
-      "R13_Pantry_Side_9.359",
-      "R13_Pantry_Side_10.381",
-      "R13_Pantry_Back",
-      "R13_Pantry_Fixed_Shelf_0.109",
-      "R13_Pantry_Fixed_Shelf_2.866",
-      "R13_Pantry_Toe_Kick",
-      "R13_Pantry_Blind_Front",
-      "R13_Counter_Return_Filler",
-      "R14_Pivot_Outer_Face",
-      "R14_Pivot_Oak_Back",
-      "R14_Pivot_Oak_Side_9.379",
-      "R14_Pivot_Oak_Side_9.711",
-      "R14_Pivot_Oak_Shelf_0",
-      "R14_Pivot_Oak_Front_Lip_0",
-      "R14_Pivot_Oak_Shelf_1",
-      "R14_Pivot_Oak_Front_Lip_1",
-      "R14_Pivot_Oak_Shelf_2",
-      "R14_Pivot_Oak_Front_Lip_2",
-      "R14_Pivot_Oak_Shelf_3",
-      "R14_Pivot_Oak_Front_Lip_3",
-      "R14_Pivot_Oak_Shelf_4",
-      "R14_Pivot_Oak_Front_Lip_4",
-      "R14_Pivot_Oak_Shelf_5",
-      "R14_Pivot_Oak_Front_Lip_5",
-      "R14_Pivot_Oak_Shelf_6",
-      "R14_Pivot_Pull_Handle",
-      "R14_Rounded_White_Corner_Shelf_0",
-      "R14_Rounded_White_Corner_Shelf_1",
-      "R14_Rounded_White_Corner_Shelf_2",
-      "R14_Rounded_White_Corner_Shelf_3",
-      "R14_Rounded_White_Corner_Shelf_4",
-      "R14_Rounded_White_Corner_Shelf_5",
-      "R14_Rounded_White_Corner_Shelf_6",
-      "R14_Pivot_Fixed_Track_0.12",
-      "R14_Pivot_Moving_Hinge_0.12",
-      "R14_Pivot_Fixed_Track_2.79",
-      "R14_Pivot_Moving_Hinge_2.79"
-    ],
-    "bounds": [
-      [
-        9.350000381469727,
-        10.389999389648438
-      ],
-      [
-        3.93999981880188,
-        4.600000381469727
-      ],
-      [
-        0.0,
-        2.875
       ]
     ]
   },
@@ -6296,6 +6009,360 @@
       "L2_150_Library_3",
       "L2_150_Library_4",
       "L2_150_Library_5"
+    ]
+  },
+  {
+    "label": "Dining_Chair_5",
+    "role": "dining_chair",
+    "group": "Living_Dining",
+    "level": 1,
+    "source_url": "https://www.blenderkit.com/asset-gallery-detail/6089f275-3f1e-4304-822c-b9ca8403b011/",
+    "license": "royalty_free",
+    "bounds": [
+      [
+        8.684999465942383,
+        9.114999771118164
+      ],
+      [
+        8.160000801086426,
+        8.620000839233398
+      ],
+      [
+        0.0,
+        0.8100000619888306
+      ]
+    ],
+    "scale": [
+      0.7330694794654846,
+      0.7007452249526978,
+      1.0072728395462036
+    ],
+    "objects": [
+      "LIB_Dining_Chair_5_Chair"
+    ]
+  },
+  {
+    "label": "Kitchen_Oven_Housing",
+    "role": "built_in_cabinet",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.692000389099121,
+        9.338000297546387
+      ],
+      [
+        3.934999942779541,
+        4.631999969482422
+      ],
+      [
+        0.0010000000474974513,
+        2.875
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Kitchen_Oven_Housing_Side8.692",
+      "LIB_Kitchen_Oven_Housing_Side9.32",
+      "LIB_Kitchen_Oven_Housing_Plinth",
+      "LIB_Kitchen_Oven_Housing_Shelf0",
+      "LIB_Kitchen_Oven_Housing_Shelf1",
+      "LIB_Kitchen_Oven_Housing_Shelf2",
+      "LIB_Kitchen_Oven_Housing_Shelf3",
+      "LIB_Kitchen_Oven_Housing_Shelf4",
+      "LIB_Kitchen_Oven_Housing_Shelf5",
+      "LIB_Kitchen_Oven_Housing_Shelf6",
+      "LIB_Kitchen_Oven_Housing_Shelf7",
+      "LIB_Kitchen_Oven_Housing_Shelf8",
+      "LIB_Kitchen_Oven_Housing_Front0",
+      "LIB_Kitchen_Oven_Housing_Front1",
+      "LIB_Kitchen_Oven_Housing_Front2",
+      "LIB_Kitchen_Oven_Housing_Pull",
+      "LIB_Kitchen_Oven_Housing_UpperPull",
+      "LIB_Kitchen_Oven_Housing_Trim0",
+      "LIB_Kitchen_Oven_Housing_Trim1"
+    ]
+  },
+  {
+    "label": "Kitchen_Coffee",
+    "role": "built_in_cabinet",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.34000015258789,
+        10.385000228881836
+      ],
+      [
+        3.921999931335449,
+        4.599599838256836
+      ],
+      [
+        0.0010000000474974513,
+        2.875
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Kitchen_Coffee_Plinth",
+      "LIB_Kitchen_Coffee_Case",
+      "LIB_Kitchen_Coffee_Top",
+      "LIB_Kitchen_Coffee_Splash",
+      "LIB_Kitchen_Coffee_Upper",
+      "LIB_Kitchen_Coffee_UpperFront0",
+      "LIB_Kitchen_Coffee_Pull0",
+      "LIB_Kitchen_Coffee_UpperFront1",
+      "LIB_Kitchen_Coffee_Pull1",
+      "LIB_Kitchen_Coffee_Front0",
+      "LIB_Kitchen_Coffee_Grip0",
+      "LIB_Kitchen_Coffee_Front1",
+      "LIB_Kitchen_Coffee_Grip1",
+      "LIB_Kitchen_Coffee_Front2",
+      "LIB_Kitchen_Coffee_Grip2",
+      "LIB_Kitchen_Coffee_Blind"
+    ]
+  },
+  {
+    "label": "Kitchen_Peninsula",
+    "role": "built_in_cabinet",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        7.889999866485596,
+        10.38599967956543
+      ],
+      [
+        6.8429999351501465,
+        7.489999771118164
+      ],
+      [
+        0.0010000000474974513,
+        0.9049999713897705
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Kitchen_Peninsula_Top",
+      "LIB_Kitchen_Peninsula_Bridge",
+      "LIB_Kitchen_Peninsula_BlindCorner",
+      "LIB_Kitchen_Peninsula_CornerPlinth",
+      "LIB_Kitchen_Peninsula_Toe",
+      "LIB_Kitchen_Peninsula_Back",
+      "LIB_Kitchen_Peninsula_End",
+      "LIB_Kitchen_Peninsula_EndRight",
+      "LIB_Kitchen_Peninsula_Body0",
+      "LIB_Kitchen_Peninsula_Drawer00",
+      "LIB_Kitchen_Peninsula_Pull00",
+      "LIB_Kitchen_Peninsula_Drawer01",
+      "LIB_Kitchen_Peninsula_Pull01",
+      "LIB_Kitchen_Peninsula_Drawer02",
+      "LIB_Kitchen_Peninsula_Pull02",
+      "LIB_Kitchen_Peninsula_Body1",
+      "LIB_Kitchen_Peninsula_Drawer10",
+      "LIB_Kitchen_Peninsula_Pull10",
+      "LIB_Kitchen_Peninsula_Drawer11",
+      "LIB_Kitchen_Peninsula_Pull11",
+      "LIB_Kitchen_Peninsula_Drawer12",
+      "LIB_Kitchen_Peninsula_Pull12"
+    ]
+  },
+  {
+    "label": "Kitchen_Dry_Storage",
+    "role": "built_in_cabinet",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.52400016784668,
+        6.860000133514404
+      ],
+      [
+        6.059999942779541,
+        6.960000038146973
+      ],
+      [
+        0.0010000000474974513,
+        2.575000047683716
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Kitchen_Dry_Storage_Plinth",
+      "LIB_Kitchen_Dry_Storage_Carcass",
+      "LIB_Kitchen_Dry_Storage_Door00",
+      "LIB_Kitchen_Dry_Storage_Door01",
+      "LIB_Kitchen_Dry_Storage_Handle0",
+      "LIB_Kitchen_Dry_Storage_Door10",
+      "LIB_Kitchen_Dry_Storage_Door11",
+      "LIB_Kitchen_Dry_Storage_Handle1"
+    ]
+  },
+  {
+    "label": "Dining_Chair_End",
+    "role": "dining_chair",
+    "group": "Living_Dining",
+    "level": 1,
+    "source_url": "https://www.blenderkit.com/asset-gallery-detail/6089f275-3f1e-4304-822c-b9ca8403b011/",
+    "license": "royalty_free",
+    "bounds": [
+      [
+        9.270000457763672,
+        9.730000495910645
+      ],
+      [
+        7.699999809265137,
+        8.130000114440918
+      ],
+      [
+        0.0,
+        0.8100000619888306
+      ]
+    ],
+    "scale": [
+      0.7330694794654846,
+      0.7007452249526978,
+      1.0072728395462036
+    ],
+    "objects": [
+      "LIB_Dining_Chair_End_Chair"
+    ]
+  },
+  {
+    "label": "Dining_Leaf",
+    "role": "folding_furniture",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        7.900000095367432,
+        9.300000190734863
+      ],
+      [
+        7.4770002365112305,
+        8.194999694824219
+      ],
+      [
+        0.3479999899864197,
+        0.75
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Dining_Leaf_Top",
+      "LIB_Dining_Leaf_Mount",
+      "LIB_Dining_Leaf_Plate0",
+      "LIB_Dining_Leaf_Hinge0",
+      "LIB_Dining_Leaf_Arm0",
+      "LIB_Dining_Leaf_Post0",
+      "LIB_Dining_Leaf_Brace0",
+      "LIB_Dining_Leaf_Plate1",
+      "LIB_Dining_Leaf_Hinge1",
+      "LIB_Dining_Leaf_Arm1",
+      "LIB_Dining_Leaf_Post1",
+      "LIB_Dining_Leaf_Brace1"
+    ]
+  },
+  {
+    "label": "Dining_Console",
+    "role": "folding_furniture",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        10.060001373291016,
+        10.380000114440918
+      ],
+      [
+        7.599999904632568,
+        8.399999618530273
+      ],
+      [
+        0.0,
+        0.75
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Dining_Console_Top",
+      "LIB_Dining_Console_Spine",
+      "LIB_Dining_Console_Stretcher",
+      "LIB_Dining_Console_Core0",
+      "LIB_Dining_Console_Cross0",
+      "LIB_Dining_Console_Pad0",
+      "LIB_Dining_Console_Catch0",
+      "LIB_Dining_Console_Core1",
+      "LIB_Dining_Console_Cross1",
+      "LIB_Dining_Console_Pad1",
+      "LIB_Dining_Console_Catch1",
+      "LIB_Dining_Console_WingL",
+      "LIB_Dining_Console_HingeL0",
+      "LIB_Dining_Console_HingeL1",
+      "LIB_Dining_Console_HingeL2",
+      "LIB_Dining_Console_PinLF",
+      "LIB_Dining_Console_PivotLF",
+      "LIB_Dining_Console_RailLF",
+      "LIB_Dining_Console_TieLF",
+      "LIB_Dining_Console_LegLF",
+      "LIB_Dining_Console_ShoeLF",
+      "LIB_Dining_Console_PinLB",
+      "LIB_Dining_Console_PivotLB",
+      "LIB_Dining_Console_RailLB",
+      "LIB_Dining_Console_TieLB",
+      "LIB_Dining_Console_LegLB",
+      "LIB_Dining_Console_ShoeLB",
+      "LIB_Dining_Console_WingR",
+      "LIB_Dining_Console_HingeR0",
+      "LIB_Dining_Console_HingeR1",
+      "LIB_Dining_Console_HingeR2",
+      "LIB_Dining_Console_PinRF",
+      "LIB_Dining_Console_PivotRF",
+      "LIB_Dining_Console_RailRF",
+      "LIB_Dining_Console_TieRF",
+      "LIB_Dining_Console_LegRF",
+      "LIB_Dining_Console_ShoeRF",
+      "LIB_Dining_Console_PinRB",
+      "LIB_Dining_Console_PivotRB",
+      "LIB_Dining_Console_RailRB",
+      "LIB_Dining_Console_TieRB",
+      "LIB_Dining_Console_LegRB",
+      "LIB_Dining_Console_ShoeRB"
     ]
   }
 ]

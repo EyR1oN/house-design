@@ -11,7 +11,7 @@ button,select,input,a{font:inherit;color:inherit;cursor:pointer;touch-action:man
 button,select{border:0;background:transparent;border-radius:12px;min-height:44px;padding:0 12px}
 button,.brand{display:flex;gap:9px;align-items:center;justify-content:center;font-weight:600}
 button{transition:background-color .15s,color .15s}
-[hidden],#photos,#walk-fov-control,#settings-toggle,#sheet-head,#unfold,#joystick,#swipe-help,#status,.electrical-mode #pantry-toggle{display:none!important}
+[hidden],#photos,#walk-fov-control,#settings-toggle,#sheet-head,#unfold,#joystick,#swipe-help,#status,.electrical-mode :is(#dining-toggle,#leaf-toggle){display:none!important}
 button:disabled{opacity:.6;cursor:wait}
 :focus-visible{outline:3px solid #dc9744;outline-offset:2px}
 svg{flex:none;width:20px;height:20px;pointer-events:none}
@@ -93,7 +93,7 @@ figcaption{padding:10px 4px;font-weight:600}
   #floor-chooser button{min-height:40px;font-size:14px}
   body:not(.walk-mode) #viewport{margin:calc(var(--top) + 51px) 0 calc(var(--bottom) + 124px)}
   #actions{display:grid;grid-template-columns:1fr 1fr}
-  #actions #pantry-toggle{grid-column:1/-1}
+  #actions :is(#dining-toggle,#leaf-toggle){grid-column:1/-1}
   #actions #capture,#actions #expand:not([hidden]){display:flex!important;font-size:13px}
   #actions #expand[hidden]{display:none!important}
   #links{font-size:14px}

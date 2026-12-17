@@ -4104,15 +4104,173 @@ ju();El(1);window.VIEWER_TEST={PointLight:wi,Data3DTexture:eo,renderer:$t,scene:
  * SPDX-License-Identifier: MIT
  */
 </script><script>(() => {
- const button=document.createElement('button');button.id='pantry-toggle';button.className='wide';button.textContent='Відкрити кутову шафу';document.querySelector('#actions').append(button);
- let amount=0,busy=false,targets=[];const clamp=x=>Math.max(0,Math.min(1,x));
- function collect(){const found=[];window.VIEWER_TEST.scene.traverse(n=>{if(n.userData.pantry_role==='pivot'){n.userData.pantryClosedPosition||=n.position.clone();n.userData.pantryClosedQuaternion||=n.quaternion.clone();found.push(n);}});if(found.length)targets=found;return targets;}
- function pose(u){const slide=.22*clamp(u/.3),angle=-Math.PI/2*clamp((u-.3)/.7),c=Math.cos(angle),s=Math.sin(angle);
-  for(const n of targets){const p=n.userData.pantryClosedPosition,dx=p.x-9.735,dz=p.z+4.56;n.position.set(9.735+c*dx+s*dz,p.y,-4.56-slide-s*dx+c*dz);const q=n.quaternion.clone().setFromAxisAngle(n.position.clone().set(0,1,0),angle);n.quaternion.copy(n.userData.pantryClosedQuaternion).premultiply(q);}
-  amount=u;const v=window.VIEWER_TEST;v.renderer.render(v.scene,v.camera);
- }
- function sync(){button.hidden=!document.querySelector('[data-floor="1"]').classList.contains('active');button.textContent=amount>.5?'Закрити кутову шафу':'Відкрити кутову шафу';}
- button.onclick=()=>{if(busy||!window.VIEWER_READY||!collect().length)return;busy=true;button.disabled=true;const from=amount,to=amount>.5?0:1,start=performance.now();function frame(now){const t=clamp((now-start)/1400);pose(from+(to-from)*t);if(t<1)requestAnimationFrame(frame);else{busy=false;button.disabled=false;sync();}}requestAnimationFrame(frame);};
- new MutationObserver(sync).observe(document.querySelector('[data-floor="1"]'),{attributes:true,attributeFilter:['class']});sync();window.CORNER_PANTRY={setOpen(u){if(!busy&&collect().length){pose(clamp(u));sync();}},getState(){return{amount,busy,movingObjects:targets.length};}};
+  const api = window.VIEWER_TEST;
+  const firstFloor = document.querySelector('[data-floor="1"]');
+  function control(id, layout) {
+    const button = document.createElement('button');
+    button.id = id;
+    button.className = 'wide';
+    button.onclick = () => change(layout === state ? 'folded' : layout);
+    document.querySelector('#actions').append(button);
+    return button;
+  }
+  const leaf = control('leaf-toggle', 'daily');
+  const consoleTable = control('dining-toggle', 'guests');
+  const hinges = [], consoleParts = [], settings = [], stowed = [], seats = [];
+  let state = 'daily', animation = 0;
+
+  function sync() {
+    leaf.hidden = consoleTable.hidden = !firstFloor.classList.contains('active');
+    leaf.setAttribute('aria-pressed', String(state === 'daily'));
+    consoleTable.setAttribute('aria-pressed', String(state === 'guests'));
+    leaf.textContent = state === 'daily' ? 'Скласти столик' : 'Підняти столик · 3 місця';
+    consoleTable.textContent = state === 'guests' ? 'Скласти консоль' : 'Розкласти консоль · 6 місць';
+  }
+
+  function transform(node, pose) {
+    const position = node.position.clone(), rotation = node.quaternion.clone(), scale = node.scale.clone();
+    if (pose) {
+      position.fromArray(pose.translation);
+      rotation.fromArray(pose.rotation);
+      scale.fromArray(pose.scale);
+    }
+    return {position, rotation, scale};
+  }
+
+  function setPose(node, pose) {
+    node.position.copy(pose.position);
+    node.quaternion.copy(pose.rotation);
+    node.scale.copy(pose.scale);
+    node.updateMatrix();
+  }
+
+  function prepare(root) {
+    root.traverse(node => {
+      const data = node.userData;
+      if (data.dining_stow) stowed.push(node);
+      if (!data.dining_guest) return;
+      const daily = transform(node), extended = transform(node, data.dining_guest);
+      const part = {node, daily, extended};
+      if (data.dining_pivot) {
+        const pivot = new api.Vector3().fromArray(data.dining_pivot);
+        const inverse = daily.rotation.clone().invert();
+        hinges.push({...part, pivot, inverse, top: node.name === 'LIB_Dining_Leaf_Top'});
+      } else if (node.name.startsWith('LIB_Dining_Console_')) {
+        if (data.gateleg_pivot) {
+          part.pivot = new api.Vector3().fromArray(data.gateleg_pivot);
+          part.inverse = daily.rotation.clone().invert();
+          part.wing = node.name.startsWith('LIB_Dining_Console_Wing');
+        }
+        consoleParts.push(part);
+      } else {
+        settings.push(part);
+      }
+      if (data.dining_extra) {
+        const seat = node.clone();
+        seat.name += '_Guest';
+        for (const key of ['dining_guest','dining_extra']) delete seat.userData[key];
+        setPose(seat, transform(node, data.dining_extra));
+        seats.push({seat, parent: node.parent});
+      }
+    });
+  }
+
+  function visible(node, show) {
+    node.visible = show;
+    node.userData.diningHidden = !show;
+  }
+
+  function arrange(layout) {
+    const guests = layout === 'guests';
+    for (const {node, daily, extended} of settings) {
+      setPose(node, guests ? extended : daily);
+      visible(node, layout !== 'folded');
+    }
+    for (const {seat, parent} of seats) {
+      if (guests) parent.add(seat);
+      else seat.removeFromParent();
+    }
+    for (const node of stowed) visible(node, !guests);
+  }
+
+  const ease = t => t <= 0 ? 0 : t >= 1 ? 1 : t*t*(3-2*t);
+  function fold(amount) {
+    for (const {node, daily, extended, pivot, inverse, top} of hinges) {
+      // Swing both brackets against the cabinet before lowering the worktop.
+      const t = top ? ease((amount-.4)/.6) : ease(amount/.4);
+      node.quaternion.copy(daily.rotation).slerp(extended.rotation, t);
+      node.position.copy(daily.position).sub(pivot).applyQuaternion(inverse)
+        .applyQuaternion(node.quaternion).add(pivot);
+      node.updateMatrix();
+    }
+  }
+
+  function extend(amount) {
+    // Lift the leaves first, then swing the two pairs of legs under them.
+    for (const {node, daily, extended, pivot, inverse, wing} of consoleParts) {
+      if (!pivot) {
+        setPose(node, extended);
+        continue;
+      }
+      const t = wing ? ease(amount/.58) : ease((amount-.58)/.42);
+      node.quaternion.copy(daily.rotation).slerp(extended.rotation, t);
+      node.position.copy(daily.position).sub(pivot).applyQuaternion(inverse)
+        .applyQuaternion(node.quaternion).add(pivot).add(offset);
+      node.updateMatrix();
+    }
+  }
+  const offset = new api.Vector3(-1.77, 0, -1.10);
+
+  function finish() {
+    cancelAnimationFrame(animation);
+    animation = 0;
+    fold(state === 'daily' ? 0 : 1);
+    for (const {node, daily, extended} of consoleParts) setPose(node, state === 'guests' ? extended : daily);
+    arrange(state);
+    api.models[1].updateMatrixWorld(true);
+    api.markDirty();
+  }
+
+  function change(next) {
+    const root = api.models[1];
+    if (!window.VIEWER_READY || !root || leaf.hidden ||
+        document.body.matches('.walk-mode, .electrical-mode')) return;
+    if (animation) finish();
+    if (!hinges.length) prepare(root);
+    const previous = state;
+    state = next;
+    sync();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
+    arrange('folded');
+    const stages = [];
+    if (previous === 'guests') stages.push(t => extend(1-t));
+    if (previous === 'daily') stages.push(fold);
+    if (next === 'daily') stages.push(t => {
+      for (const {node, daily} of consoleParts) setPose(node, daily);
+      fold(1-t);
+    });
+    if (next === 'guests') stages.push(t => {
+      fold(1);
+      for (const node of stowed) visible(node, false);
+      extend(t);
+    });
+    const start = performance.now();
+    function frame(now) {
+      const progress = Math.max(0, (now-start)/900);
+      const stage = Math.floor(progress);
+      if (stage >= stages.length) return finish();
+      stages[stage](progress-stage);
+      api.markDirty();
+      animation = requestAnimationFrame(frame);
+    }
+    animation = requestAnimationFrame(frame);
+  }
+
+  // Snapshot furniture and collisions only after the current move is complete.
+  document.addEventListener('click', event => {
+    if (animation && event.target.closest('#walk-toggle, #electrical-toggle, [data-floor]')) finish();
+  }, true);
+  new MutationObserver(sync).observe(firstFloor, {attributes: true, attributeFilter: ['class']});
+  sync();
 })();
 </script><script>__FIRST_PERSON_SCRIPT__</script></body></html>

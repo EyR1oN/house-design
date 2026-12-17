@@ -33,7 +33,7 @@ def verify(root):
     pdf = PdfReader(root / 'house-design.pdf')
     assert len(pdf.pages) == info['pdf_pages']
     assert 'Будинок' in pdf.pages[0].extract_text()
-    assert 'window.CORNER_PANTRY=' in page
+    assert 'dining-toggle' in page and 'leaf-toggle' in page and 'dining_pivot' in page and 'gateleg_pivot' in page
     assert 'window.HOUSE_WALK' in page
     assert 'id="joystick"' in page and 'id="settings-toggle"' in page
     assert '__VIEWER_CSS__' not in page

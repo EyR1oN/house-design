@@ -105,6 +105,26 @@ const root = path.resolve(process.argv[3] || '.site-dist');
   const cameraNear = () => page.evaluate(()=>window.VIEWER_TEST.camera.near);
   assert(await cameraNear() > 1, 'Overview needs enough depth precision for paving and window sills');
   const click = selector=>mobile?page.tap(selector):page.click(selector);
+  for (const [id, count] of [['leaf', 0], ['leaf', 3], ['dining', 6], ['dining', 0], ['leaf', 3]]) {
+    if (mobile) await click('#settings-toggle');
+    await click('#'+id+'-toggle');
+    await page.waitForFunction(count => {
+      const floor = window.VIEWER_TEST.models[1];
+      const top = floor.getObjectByName('LIB_Dining_Leaf_Top');
+      const end = floor.getObjectByName('LIB_Dining_Console_Top');
+      const wing = floor.getObjectByName('LIB_Dining_Console_WingL');
+      const leg = floor.getObjectByName('LIB_Dining_Console_LegLF');
+      const chairs = floor.children.filter(o => o.visible && o.name.startsWith('LIB_Dining_Chair_'));
+      return chairs.length === count && Math.abs(top.quaternion.x - (count === 3 ? 0 : -Math.SQRT1_2)) < 1e-5
+        && Math.abs(wing.quaternion.z - (count === 6 ? 0 : Math.SQRT1_2)) < 1e-5
+        && Math.abs(leg.quaternion.y - (count === 6 ? 0 : -Math.SQRT1_2)) < 1e-5
+        && Math.abs(end.position.x - (count === 6 ? -1.77 : 0)) < 1e-5;
+    }, count);
+    assert.equal(await page.locator('#leaf-toggle').getAttribute('aria-pressed'), String(count === 3));
+    assert.equal(await page.locator('#dining-toggle').getAttribute('aria-pressed'), String(count === 6));
+    assert.equal(await page.evaluate(() => window.VIEWER_TEST.models[1]
+      .getObjectByName('LIB_Living_Coffee_Table').visible), count !== 6);
+  }
   const nightButton = page.locator('#night-toggle');
   assert.equal((await nightButton.textContent()).trim(), 'Нічний режим');
   if (mobile) await click('#settings-toggle');
@@ -127,7 +147,7 @@ const root = path.resolve(process.argv[3] || '.site-dist');
     await click('#fold');
     await click('#unfold');
     await click('#photos-button');
-    assert.equal(await page.locator('#photos-grid figure').count(),39);
+    assert.equal(await page.locator('#photos-grid figure').count(),40);
     await click('#close-photos');
   }
   await click('#walk-toggle');

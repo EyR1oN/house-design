@@ -1,6 +1,7 @@
 from pathlib import Path
 import bpy,sys,os
-from mathutils import Vector
+from mathutils import Vector,Matrix
+from contextlib import contextmanager
 ROOT=Path(__file__).resolve().parents[1]
 bpy.ops.wm.open_mainfile(filepath=str(ROOT/'House_Library_Design.blend'))
 s=bpy.context.scene
@@ -47,6 +48,53 @@ cams['Stair_Entry']=camera('R4_CAMERA_STAIR_ENTRY',(7.66,11.12,1.58),(6.20,11.30
 cams['Child_Storage']=camera('R4_CAMERA_CHILD_STORAGE',(7.70,1.21,4.80),(6.30,3.70,4.32),21)
 for key,pos,target,lens in [('Child',(7.94,3.60,4.82),(6.70,1.40,4.05),19),('Child_Desk',(5.97,2.98,4.80),(7.97,1.34,4.02),22)]:
  cams[key].location=pos;cams[key].rotation_euler=(Vector(target)-Vector(pos)).to_track_quat('-Z','Y').to_euler();cams[key].data.lens=lens
+# All arrangements share the same saved furniture meshes.
+cams['Living_Folded']=camera('R53_CAMERA_FOLDED',(7.19,9.54,1.60),(9.04,7.79,.92),18)
+cams['Living_Guests']=camera('R52_CAMERA_GUESTS',(7.44,7.58,2.11),(8.61,9.46,.86),16)
+for key,position,target,lens in [
+ ('Kitchen',(7.39,6.67,1.63),(9.45,4.96,1.32),17),
+ ('Kitchen_Reverse',(9.53,4.82,1.64),(8.16,7.10,1.16),17),
+ ('Living_Dining',(7.19,9.54,1.60),(9.04,7.79,.92),18),
+ ('Living',(7.49,7.67,1.75),(8.96,10.03,1.05),16),
+ ('Living_TV',(9.74,10.78,1.52),(6.79,9.50,1.28),22),
+ ('Living_Guests',(7.44,7.58,2.11),(8.61,9.46,.86),16)]:
+ cams[key].location=position
+ cams[key].rotation_euler=(Vector(target)-Vector(position)).to_track_quat('-Z','Y').to_euler()
+ cams[key].data.lens=lens
+
+@contextmanager
+def dining_layout(guests):
+ def matrix(values):
+  return Matrix([values[i:i+4] for i in range(0,16,4)])
+ originals=[]
+ copies=[]
+ try:
+  for obj in list(bpy.data.objects):
+   if 'guest_matrix' not in obj and not obj.get('guest_stow'):continue
+   originals.append((obj,obj.matrix_world.copy(),obj.hide_render))
+   if not guests:
+    if obj.name.startswith('LIB_Dining_Leaf_'):
+     obj.matrix_world=matrix(obj['guest_matrix'])
+    elif not obj.get('guest_stow') and not obj.name.startswith('LIB_Dining_Console_'):
+     obj.hide_render=True
+    continue
+   if 'guest_matrix' in obj:obj.matrix_world=matrix(obj['guest_matrix'])
+   if obj.get('guest_stow'):obj.hide_render=True
+   for key in ('guest_extra','guest_extra2'):
+    if key not in obj:continue
+    chair=obj.copy()
+    copies.append(chair)
+    obj.users_collection[0].objects.link(chair)
+    chair.matrix_world=matrix(obj[key])
+  bpy.context.view_layer.update()
+  yield
+ finally:
+  for chair in copies:bpy.data.objects.remove(chair,do_unlink=True)
+  for obj,transform,hidden in originals:
+   obj.matrix_world=transform
+   obj.hide_render=hidden
+  bpy.context.view_layer.update()
+
 selection=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else list(cams)
 s.render.resolution_x=1300;s.render.resolution_y=1080;s.render.resolution_percentage=100
 for name in [n for n in selection if n.endswith('Plan')]:
@@ -83,7 +131,11 @@ for name in [n for n in selection if not n.endswith('Plan')]:
  if name.startswith('Child'):
   bg.inputs['Strength'].default_value=.8
   d=bpy.data.lights.new('PHOTO_ONLY_CHILD_DAYLIGHT','AREA');d.energy=220;d.color=(1,.94,.85);d.shape='RECTANGLE';d.size=1.40;d.size_y=1.0;temporary_day=bpy.data.objects.new('PHOTO_ONLY_CHILD_DAYLIGHT',d);s.collection.objects.link(temporary_day);temporary_day.location=(6.95,.45,5.0);temporary_day.rotation_euler=(Vector((6.85,2.45,4.0))-temporary_day.location).to_track_quat('-Z','Y').to_euler()
- s.render.filepath=str(ROOT/'previews'/f'{name}.png');bpy.ops.render.render(write_still=True);bg.inputs['Strength'].default_value=old_strength
+ s.render.filepath=str(ROOT/'previews'/f'{name}.png')
+ if name in ('Living_Guests','Living_Folded'):
+  with dining_layout(name=='Living_Guests'):bpy.ops.render.render(write_still=True)
+ else:bpy.ops.render.render(write_still=True)
+ bg.inputs['Strength'].default_value=old_strength
  if temporary_day:bpy.data.objects.remove(temporary_day,do_unlink=True)
  find(bpy.context.view_layer.layer_collection,ceiling.name).exclude=True
  print('RENDERED_LIBRARY_VIEW',name,flush=True)
