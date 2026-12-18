@@ -2120,8 +2120,8 @@
         10.335000038146973
       ],
       [
-        3.1500000953674316,
-        3.750000238418579
+        2.6700000762939453,
+        3.2700002193450928
       ],
       [
         0.019999999552965164,
@@ -2168,8 +2168,8 @@
         10.335000038146973
       ],
       [
-        3.1500000953674316,
-        3.75
+        2.6700000762939453,
+        3.2699999809265137
       ],
       [
         0.8899999856948853,
@@ -2205,16 +2205,16 @@
     "license": "royalty_free",
     "bounds": [
       [
-        9.864999771118164,
-        10.154999732971191
+        10.040999412536621,
+        10.330999374389648
       ],
       [
-        3.309999942779541,
-        3.5900001525878906
+        3.4024999141693115,
+        3.682500123977661
       ],
       [
-        1.8189998865127563,
-        1.928999900817871
+        1.3919999599456787,
+        1.5019999742507935
       ]
     ],
     "scale": [
@@ -4452,47 +4452,12 @@
         10.335000038146973
       ],
       [
-        3.1500000953674316,
-        3.75
+        2.6700000762939453,
+        3.2699999809265137
       ],
       [
         0.8600000143051147,
         0.8899999856948853
-      ]
-    ]
-  },
-  {
-    "label": "Laundry_Gas_Boiler",
-    "role": "generic_gas_boiler",
-    "group": "Laundry",
-    "level": 1,
-    "source_url": "",
-    "license": "PROJECT_CUSTOM",
-    "objects": [
-      "R7_Gas_Boiler_Body",
-      "R7_Boiler_Control_Panel",
-      "R7_Boiler_Display",
-      "R7_Boiler_Control_Knob_3.43",
-      "R7_Boiler_Control_Knob_3.65",
-      "R7_Boiler_Proposed_Connector_0",
-      "R7_Boiler_Proposed_Connector_1",
-      "R7_Boiler_Proposed_Connector_2",
-      "R7_Boiler_Proposed_Connector_3",
-      "R7_Boiler_Proposed_Connector_4",
-      "R7_Boiler_Flue_Connection_Only"
-    ],
-    "bounds": [
-      [
-        9.995999336242676,
-        10.37399959564209
-      ],
-      [
-        2.6599998474121094,
-        3.0999999046325684
-      ],
-      [
-        1.409999966621399,
-        2.4100000858306885
       ]
     ]
   },
@@ -4517,72 +4482,12 @@
         10.359999656677246
       ],
       [
-        3.122999906539917,
-        3.7770001888275146
+        2.6429998874664307,
+        3.2970001697540283
       ],
       [
         0.03000009059906006,
         2.619999885559082
-      ]
-    ]
-  },
-  {
-    "label": "Laundry_Boiler_Low_Storage",
-    "role": "custom_ventilated_bins",
-    "group": "Laundry",
-    "level": 1,
-    "source_url": "",
-    "license": "PROJECT_CUSTOM",
-    "objects": [
-      "R9_Potato_Base",
-      "R9_Potato_Side_3.337",
-      "R9_Potato_Side_3.767",
-      "R9_Potato_Back",
-      "R9_Potato_Vent_Front_0",
-      "R9_Potato_Vent_Front_1",
-      "R9_Potato_Vent_Front_2",
-      "R9_Potato_Vent_Front_3",
-      "R9_Potato_Vent_Front_4",
-      "R9_Potato_Vent_Front_5",
-      "R9_Potato_Pull",
-      "R9_Vegetable_Base_0",
-      "R9_Vegetable_Side_0_3.3400000000000003",
-      "R9_Vegetable_Side_0_3.544",
-      "R9_Vegetable_Back_0",
-      "R9_Vegetable_Vent_Front_0_0",
-      "R9_Vegetable_Vent_Front_0_1",
-      "R9_Vegetable_Vent_Front_0_2",
-      "R9_Vegetable_Vent_Front_0_3",
-      "R9_Vegetable_Pull_0",
-      "R9_Vegetable_Base_1",
-      "R9_Vegetable_Side_1_3.56",
-      "R9_Vegetable_Side_1_3.764",
-      "R9_Vegetable_Back_1",
-      "R9_Vegetable_Vent_Front_1_0",
-      "R9_Vegetable_Vent_Front_1_1",
-      "R9_Vegetable_Vent_Front_1_2",
-      "R9_Vegetable_Vent_Front_1_3",
-      "R9_Vegetable_Pull_1",
-      "R9_Potato_Sack",
-      "R11_Boiler_Bin_Side_2.659",
-      "R11_Boiler_Bin_Side_3.101",
-      "R11_Boiler_Bin_Back",
-      "R11_Boiler_Bin_Shelf_0.105",
-      "R11_Boiler_Bin_Shelf_0.685",
-      "R11_Boiler_Bin_Shelf_1.13"
-    ],
-    "bounds": [
-      [
-        9.654999732971191,
-        10.34000015258789
-      ],
-      [
-        2.6499998569488525,
-        3.1100001335144043
-      ],
-      [
-        0.029999971389770508,
-        1.1399999856948853
       ]
     ]
   },
@@ -6077,7 +5982,7 @@
       ],
       [
         0.0010000000474974513,
-        2.875
+        1.5529999732971191
       ]
     ],
     "scale": [
@@ -6090,11 +5995,6 @@
       "LIB_Kitchen_Coffee_Case",
       "LIB_Kitchen_Coffee_Top",
       "LIB_Kitchen_Coffee_Splash",
-      "LIB_Kitchen_Coffee_Upper",
-      "LIB_Kitchen_Coffee_UpperFront0",
-      "LIB_Kitchen_Coffee_Pull0",
-      "LIB_Kitchen_Coffee_UpperFront1",
-      "LIB_Kitchen_Coffee_Pull1",
       "LIB_Kitchen_Coffee_Front0",
       "LIB_Kitchen_Coffee_Grip0",
       "LIB_Kitchen_Coffee_Front1",
@@ -6357,6 +6257,90 @@
     "objects": [
       "LIB_Office_Wall_Shelf_1",
       "LIB_Office_Wall_Shelf_2"
+    ]
+  },
+  {
+    "label": "Kitchen_Gas_Boiler",
+    "role": "generic_gas_boiler",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": "",
+    "license": "PROJECT_CUSTOM",
+    "objects": [
+      "R7_Gas_Boiler_Body",
+      "R7_Boiler_Control_Panel",
+      "R7_Boiler_Display",
+      "R7_Boiler_Control_Knob_3.43",
+      "R7_Boiler_Control_Knob_3.65",
+      "R7_Boiler_Proposed_Connector_0",
+      "R7_Boiler_Proposed_Connector_1",
+      "R7_Boiler_Proposed_Connector_2",
+      "R7_Boiler_Proposed_Connector_3",
+      "R7_Boiler_Proposed_Connector_4",
+      "R7_Boiler_Flue_Connection_Only"
+    ],
+    "bounds": [
+      [
+        9.995999336242676,
+        10.37399959564209
+      ],
+      [
+        4.054999351501465,
+        4.494999885559082
+      ],
+      [
+        1.409999966621399,
+        2.4100000858306885
+      ]
+    ]
+  },
+  {
+    "label": "Laundry_Linen_Station",
+    "group": "Laundry",
+    "level": 1,
+    "role": "pullout_hamper_counter_and_linen_storage",
+    "source_url": "",
+    "license": "PROJECT_CUSTOM",
+    "objects": [
+      "LIB_Laundry_Linen_Toe",
+      "LIB_Laundry_Linen_Deck",
+      "LIB_Laundry_Linen_Back",
+      "LIB_Laundry_Linen_Side0",
+      "LIB_Laundry_Linen_Side1",
+      "LIB_Laundry_Linen_Worktop",
+      "LIB_Laundry_Linen_Bin_Base",
+      "LIB_Laundry_Linen_Bin_Back",
+      "LIB_Laundry_Linen_Bin_Wall0",
+      "LIB_Laundry_Linen_Bin_Wall1",
+      "LIB_Laundry_Linen_Slat0",
+      "LIB_Laundry_Linen_Slat1",
+      "LIB_Laundry_Linen_Slat2",
+      "LIB_Laundry_Linen_Slat3",
+      "LIB_Laundry_Linen_Slat4",
+      "LIB_Laundry_Linen_Slat5",
+      "LIB_Laundry_Linen_Slat6",
+      "LIB_Laundry_Linen_Slat7",
+      "LIB_Laundry_Linen_Slat8",
+      "LIB_Laundry_Linen_Handle",
+      "LIB_Laundry_Linen_Niche_Back",
+      "LIB_Laundry_Linen_Shelf",
+      "LIB_Laundry_Linen_Upper",
+      "LIB_Laundry_Linen_Upper_Door",
+      "LIB_Laundry_Linen_Upper_Pull"
+    ],
+    "bounds": [
+      [
+        9.729000091552734,
+        10.380000114440918
+      ],
+      [
+        3.302000045776367,
+        3.7829999923706055
+      ],
+      [
+        0.0020000003278255463,
+        2.61899995803833
+      ]
     ]
   }
 ]
