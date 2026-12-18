@@ -24,7 +24,7 @@
 
   function keepByName(name) {
     if (!name) return null;
-    if (/^LIB_Office_Task_Lamp_[12]$/i.test(name)) return false;
+    if (/^LIB_(?:Office_Task_Lamp_[12]|Child_Task_Lamp)$/i.test(name)) return false;
     if (/^(?:Walls|PART_R_|PART_Electrical_|E[12]_)/i.test(name)) return true;
     if (/^LIB_.*(?:socket|switch|outlet|data|fan_point|connection)/i.test(name)) return true;
     if (/^(?:R_STAIR_|R3_Stair_|R3_LED_|R7_TV_|R18_Ceiling_)/.test(name)) return true;

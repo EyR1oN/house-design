@@ -2120,8 +2120,8 @@
         10.335000038146973
       ],
       [
-        2.6700000762939453,
-        3.2700002193450928
+        3.1500000953674316,
+        3.750000238418579
       ],
       [
         0.019999999552965164,
@@ -2168,8 +2168,8 @@
         10.335000038146973
       ],
       [
-        2.6700000762939453,
-        3.2699999809265137
+        3.1500000953674316,
+        3.75
       ],
       [
         0.8899999856948853,
@@ -2209,8 +2209,8 @@
         10.330999374389648
       ],
       [
-        3.4024999141693115,
-        3.682500123977661
+        2.7235000133514404,
+        3.00350022315979
       ],
       [
         1.3919999599456787,
@@ -2695,8 +2695,8 @@
         10.420001029968262
       ],
       [
-        0.22499999403953552,
-        0.375
+        0.2225000262260437,
+        0.3035000264644623
       ],
       [
         3.234999895095825,
@@ -2704,9 +2704,9 @@
       ]
     ],
     "scale": [
-      0.6228427717668602,
-      0.12744440132009136,
-      0.9631804067557315
+      0.6228427886962891,
+      0.06881997734308243,
+      0.963180422782898
     ],
     "objects": [
       "LIB_Office_Curtain_0.3_Plane02_PREPARED"
@@ -4070,8 +4070,8 @@
         6.5400004386901855
       ],
       [
-        0.5300002098083496,
-        2.5900001525878906
+        0.6450002193450928,
+        2.705000162124634
       ],
       [
         3.200000047683716,
@@ -4140,8 +4140,8 @@
     "license": "royalty_free",
     "bounds": [
       [
-        6.930000305175781,
-        7.449999809265137
+        7.125000476837158,
+        7.644999980926514
       ],
       [
         1.1400001049041748,
@@ -4234,8 +4234,8 @@
         6.259999752044678
       ],
       [
-        1.3799998760223389,
-        1.659999966621399
+        1.494999885559082,
+        1.774999976158142
       ],
       [
         3.8114891052246094,
@@ -4452,8 +4452,8 @@
         10.335000038146973
       ],
       [
-        2.6700000762939453,
-        3.2699999809265137
+        3.1500000953674316,
+        3.75
       ],
       [
         0.8600000143051147,
@@ -4482,8 +4482,8 @@
         10.359999656677246
       ],
       [
-        2.6429998874664307,
-        3.2970001697540283
+        3.122999906539917,
+        3.7770001888275146
       ],
       [
         0.03000009059906006,
@@ -4701,41 +4701,6 @@
       "LIB_Ground_WC_Overtoilet_Cabinet_Library_1",
       "LIB_Ground_WC_Overtoilet_Cabinet_Library_2",
       "LIB_Ground_WC_Overtoilet_Cabinet_Library_3"
-    ]
-  },
-  {
-    "label": "Child_Reading_Sconce",
-    "role": "sconce",
-    "group": "Child_Room",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/31efb392-2e16-4b9c-8046-8bf1f5f1f56c/",
-    "license": "royalty_free",
-    "scale": [
-      1.0,
-      1.0,
-      0.6122445881442772
-    ],
-    "bounds": [
-      [
-        5.490049839019775,
-        5.610049724578857
-      ],
-      [
-        2.4799997806549072,
-        2.5999996662139893
-      ],
-      [
-        4.2900004386901855,
-        4.590000152587891
-      ]
-    ],
-    "objects": [
-      "L2_095",
-      "L2_095_Library_1",
-      "L2_095_Library_2",
-      "L2_095_Library_3",
-      "L2_095_Library_4",
-      "L2_095_Library_5"
     ]
   },
   {
@@ -5033,12 +4998,12 @@
     "role": "ceiling_light",
     "bounds": [
       [
-        9.535000801086426,
-        9.965001106262207
+        9.065000534057617,
+        9.495000839233398
       ],
       [
-        2.885000467300415,
-        3.315000057220459
+        1.1750003099441528,
+        1.6050001382827759
       ],
       [
         5.800000190734863,
@@ -5532,16 +5497,16 @@
     "group": "Office",
     "bounds": [
       [
-        9.056,
-        9.924
+        11.173257827758789,
+        11.40000057220459
       ],
       [
-        5.13326,
-        5.36
+        4.065999984741211,
+        4.934000015258789
       ],
       [
-        5.452,
-        5.729
+        5.452000141143799,
+        5.729000091552734
       ]
     ],
     "objects": [
@@ -6322,11 +6287,11 @@
       "LIB_Laundry_Linen_Slat7",
       "LIB_Laundry_Linen_Slat8",
       "LIB_Laundry_Linen_Handle",
-      "LIB_Laundry_Linen_Niche_Back",
       "LIB_Laundry_Linen_Shelf",
       "LIB_Laundry_Linen_Upper",
       "LIB_Laundry_Linen_Upper_Door",
-      "LIB_Laundry_Linen_Upper_Pull"
+      "LIB_Laundry_Linen_Upper_Pull",
+      "LIB_Laundry_Linen_Lower_Back"
     ],
     "bounds": [
       [
@@ -6334,13 +6299,180 @@
         10.380000114440918
       ],
       [
-        3.302000045776367,
-        3.7829999923706055
+        2.623000144958496,
+        3.1040000915527344
       ],
       [
         0.0020000003278255463,
         2.61899995803833
       ]
     ]
+  },
+  {
+    "label": "Kitchen_Boiler_Cabinet",
+    "group": "Kitchen",
+    "level": 1,
+    "role": "hinged_boiler_fronts_with_door_racks",
+    "source_url": "",
+    "license": "PROJECT_CUSTOM",
+    "objects": [
+      "LIB_Kitchen_Boiler_Side_0",
+      "LIB_Kitchen_Boiler_Front_0",
+      "LIB_Kitchen_Boiler_Pull_0",
+      "LIB_Kitchen_Boiler_Jamb",
+      "LIB_Kitchen_Boiler_Front_1",
+      "LIB_Kitchen_Boiler_Pull_1",
+      "LIB_Kitchen_Boiler_Rack_0",
+      "LIB_Kitchen_Boiler_Rack_End_0_0",
+      "LIB_Kitchen_Boiler_Rack_End_0_1",
+      "LIB_Kitchen_Boiler_Rack_Rail_0",
+      "LIB_Kitchen_Boiler_Rack_1",
+      "LIB_Kitchen_Boiler_Rack_End_1_0",
+      "LIB_Kitchen_Boiler_Rack_End_1_1",
+      "LIB_Kitchen_Boiler_Rack_Rail_1",
+      "LIB_Kitchen_Boiler_Rack_2",
+      "LIB_Kitchen_Boiler_Rack_End_2_0",
+      "LIB_Kitchen_Boiler_Rack_End_2_1",
+      "LIB_Kitchen_Boiler_Rack_Rail_2"
+    ],
+    "bounds": [
+      [
+        9.354000091552734,
+        10.39699935913086
+      ],
+      [
+        3.945000171661377,
+        4.630000114440918
+      ],
+      [
+        1.3560000658035278,
+        2.872000217437744
+      ]
+    ]
+  },
+  {
+    "label": "Child_Nightstand",
+    "role": "bedside_table",
+    "group": "Child_Room",
+    "level": 2,
+    "source_url": "https://www.blenderkit.com/asset-gallery-detail/c124e7cf-442b-4c3e-9fa5-bf2cb54ef9e2/",
+    "license": "royalty_free",
+    "bounds": [
+      [
+        5.519999027252197,
+        5.879999160766602
+      ],
+      [
+        0.2500002086162567,
+        0.6000002026557922
+      ],
+      [
+        3.200000047683716,
+        3.680000066757202
+      ]
+    ],
+    "scale": [
+      0.7399317026138306,
+      1.0080485343933105,
+      0.8638458251953125
+    ],
+    "objects": [
+      "LIB_Child_Nightstand_0",
+      "LIB_Child_Nightstand_1",
+      "LIB_Child_Nightstand_2",
+      "LIB_Child_Nightstand_3",
+      "LIB_Child_Nightstand_4",
+      "LIB_Child_Nightstand_5"
+    ]
+  },
+  {
+    "label": "Child_Task_Lamp",
+    "role": "desk_lamp",
+    "group": "Child_Room",
+    "level": 2,
+    "source_url": "https://www.blenderkit.com/asset-gallery-detail/a65e7882-2580-43a1-bf12-009357404065/",
+    "license": "royalty_free",
+    "bounds": [
+      [
+        5.734749794006348,
+        5.813251495361328
+      ],
+      [
+        0.2809906005859375,
+        0.5690097808837891
+      ],
+      [
+        3.680999994277954,
+        4.023168087005615
+      ]
+    ],
+    "scale": [
+      0.46799999475479126,
+      0.46799999475479126,
+      0.46799999475479126
+    ],
+    "objects": [
+      "LIB_Child_Task_Lamp_0",
+      "LIB_Child_Task_Lamp_1",
+      "LIB_Child_Task_Lamp_2",
+      "LIB_Child_Task_Lamp_3",
+      "LIB_Child_Task_Lamp_4",
+      "LIB_Child_Task_Lamp_5",
+      "LIB_Child_Task_Lamp_6",
+      "LIB_Child_Task_Lamp_7",
+      "LIB_Child_Task_Lamp_8",
+      "LIB_Child_Task_Lamp_9",
+      "LIB_Child_Task_Lamp_10",
+      "LIB_Child_Task_Lamp_11",
+      "LIB_Child_Task_Lamp_12",
+      "LIB_Child_Task_Lamp_13",
+      "LIB_Child_Task_Lamp_14",
+      "LIB_Child_Task_Lamp_15",
+      "LIB_Child_Task_Lamp_16",
+      "LIB_Child_Task_Lamp_17",
+      "LIB_Child_Task_Lamp_18",
+      "LIB_Child_Task_Lamp_19",
+      "LIB_Child_Task_Lamp_20",
+      "LIB_Child_Task_Lamp_21",
+      "LIB_Child_Task_Lamp_22",
+      "LIB_Child_Task_Lamp_23",
+      "LIB_Child_Task_Lamp_24",
+      "LIB_Child_Task_Lamp_25",
+      "LIB_Child_Task_Lamp_26",
+      "LIB_Child_Task_Lamp_27"
+    ]
+  },
+  {
+    "label": "Flush_L2_153",
+    "group": "Office",
+    "level": 2,
+    "role": "ceiling_light",
+    "bounds": [
+      [
+        9.86500072479248,
+        10.295001029968262
+      ],
+      [
+        3.815000295639038,
+        4.244999885559082
+      ],
+      [
+        5.800000190734863,
+        5.892000198364258
+      ]
+    ],
+    "objects": [
+      "LIB_Flush_L2_153_0",
+      "LIB_Flush_L2_153_1",
+      "LIB_Flush_L2_153_2",
+      "LIB_Flush_L2_153_3",
+      "LIB_Flush_L2_153_4",
+      "LIB_Flush_L2_153_5",
+      "LIB_Flush_L2_153_6",
+      "LIB_Flush_L2_153_7",
+      "LIB_Flush_L2_153_8"
+    ],
+    "license": "royalty_free",
+    "source_url": "https://www.blenderkit.com/asset-gallery-detail/c8c6bf76-0991-4a38-b340-c155bc2e925c/"
   }
 ]
