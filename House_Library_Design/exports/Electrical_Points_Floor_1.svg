@@ -45,8 +45,8 @@
 <circle cx="393.317" cy="1156.3" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_019_SWITCH / Living ceiling and LED strips / 1.05m</title></circle>
 <circle cx="257.272" cy="650.875" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_020_SWITCH / Storage light / 1.05m</title></circle>
 <circle cx="125.481" cy="702.05" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_021_SOCKET / Robot charging directly above the dock / 0.24m</title></circle>
-<circle cx="688.879" cy="1263.25" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_022_SOCKET / Washer outlet directly behind the washer / 0.55m</title></circle>
-<circle cx="688.879" cy="1263.25" r="5" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_023_SOCKET / Dryer outlet directly behind the dryer / 1.45m</title></circle>
+<circle cx="584.85" cy="1360.344" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_022_SOCKET / Washer plug on right wall in front of stack / 0.85m</title></circle>
+<circle cx="584.85" cy="1360.344" r="5" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_023_SOCKET / Dryer plug on right wall in front of stack / 1.30m</title></circle>
 <circle cx="451.99" cy="1378.25" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_024_SWITCH / Laundry light from foyer, latch side / 1.05m</title></circle>
 <circle cx="242.776" cy="990.7" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_025_SWITCH / Shower ceiling light and independent extractor control / 1.05m</title></circle>
 <circle cx="125.48" cy="981.5" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_026_SOCKET / Grooming point outside shower footprint; wet-zone review required / 1.12m</title></circle>
@@ -58,7 +58,7 @@
 <circle cx="174.3" cy="644.55" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_059 / Storage light / 1.90m</title></circle>
 <circle cx="176.6" cy="1208.58" r="8" fill="#777b85" stroke="#fff" stroke-width="2"><title>E1_070_FAN_POINT / Humidity extraction provision; duct and supply specification pending / 2.40m</title></circle>
 <circle cx="257.272" cy="431.8" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_092_SWITCH / Living ceiling and LED strips / 1.05m</title></circle>
-<circle cx="618.2" cy="1361" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_093_SOCKET / Gas-boiler power provision beside the appliance / 1.85m</title></circle>
+<circle cx="627.4" cy="1208.58" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_093_SOCKET / Kitchen boiler on window return / 1.68m</title></circle>
 <circle cx="245.83" cy="300.19" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_094_SWITCH / Lower two-way stair light control beside terrace door, before first step / 1.05m</title></circle>
 <circle cx="124.848" cy="429.5" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_097 / Lower stair wall light controlled together with the upper sconce / 2.67m</title></circle>
 <circle cx="752.003" cy="1110.3" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_099_SOCKET / Side facade outlet below the kitchen window near the porch / 0.42m</title></circle>
@@ -92,8 +92,8 @@
 <text x="403.317" y="1149.3" font-size="13" font-weight="bold" fill="#4a8263">019</text>
 <text x="267.272" y="643.875" font-size="13" font-weight="bold" fill="#4a8263">020</text>
 <text x="135.481" y="695.05" font-size="13" font-weight="bold" fill="#ae6928">021</text>
-<text x="698.879" y="1256.25" font-size="13" font-weight="bold" fill="#ae6928">022</text>
-<text x="698.879" y="1285.25" font-size="13" font-weight="bold" fill="#ae6928">023</text>
+<text x="594.85" y="1353.344" font-size="13" font-weight="bold" fill="#ae6928">022</text>
+<text x="594.85" y="1382.344" font-size="13" font-weight="bold" fill="#ae6928">023</text>
 <text x="461.99" y="1371.25" font-size="13" font-weight="bold" fill="#4a8263">024</text>
 <text x="252.776" y="983.7" font-size="13" font-weight="bold" fill="#4a8263">025</text>
 <text x="135.48" y="974.5" font-size="13" font-weight="bold" fill="#ae6928">026</text>
@@ -105,7 +105,7 @@
 <text x="184.3" y="637.55" font-size="13" font-weight="bold" fill="#9b873d">059</text>
 <text x="186.6" y="1201.58" font-size="13" font-weight="bold" fill="#777b85">070</text>
 <text x="267.272" y="424.8" font-size="13" font-weight="bold" fill="#4a8263">092</text>
-<text x="628.2" y="1354" font-size="13" font-weight="bold" fill="#ae6928">093</text>
+<text x="637.4" y="1201.58" font-size="13" font-weight="bold" fill="#ae6928">093</text>
 <text x="211.83" y="293.19" font-size="13" font-weight="bold" fill="#4a8263">094</text>
 <text x="134.848" y="422.5" font-size="13" font-weight="bold" fill="#9b873d">097</text>
 <text x="762.003" y="1103.3" font-size="13" font-weight="bold" fill="#ae6928">099</text>
@@ -121,7 +121,7 @@
 <text x="698.879" y="773.25" font-size="13" font-weight="bold" fill="#ae6928">144</text>
 <text x="135.48" y="994.3" font-size="13" font-weight="bold" fill="#4a8263">147</text>
 <text x="134.85" y="1040.3" font-size="13" font-weight="bold" fill="#9b873d">148</text>
-<text x="600.6" y="1199.279" font-size="13" font-weight="bold" fill="#ae6928">151</text>
+<text x="556.6" y="1228.279" font-size="13" font-weight="bold" fill="#ae6928">151</text>
 <text x="594.229" y="813.5" font-size="13" font-weight="bold" fill="#ae6928">152</text>
 <text x="950" y="166" font-size="22" fill="#312e28">Номер · приміщення · пристрій · висота</text>
 <circle cx="953" cy="230" r="5" fill="#ae6928"/>
@@ -157,9 +157,9 @@
 <circle cx="953" cy="755" r="5" fill="#ae6928"/>
 <text x="970" y="761" font-size="17" fill="#39342d">021 · Комора · Розетка · Над базою робота · 0.24 м</text>
 <circle cx="953" cy="790" r="5" fill="#ae6928"/>
-<text x="970" y="796" font-size="17" fill="#39342d">022 · Пральня · Розетка · Пральна машина · за колоною · 0.55 м</text>
+<text x="970" y="796" font-size="17" fill="#39342d">022 · Пральня · Розетка · Пральна машина · праворуч · 0.85 м</text>
 <circle cx="953" cy="825" r="5" fill="#ae6928"/>
-<text x="970" y="831" font-size="17" fill="#39342d">023 · Пральня · Розетка · Сушарка · за колоною · 1.45 м</text>
+<text x="970" y="831" font-size="17" fill="#39342d">023 · Пральня · Розетка · Сушарка · праворуч · 1.30 м</text>
 <circle cx="953" cy="860" r="5" fill="#4a8263"/>
 <text x="970" y="866" font-size="17" fill="#39342d">024 · Передпокій · Вимикач · Пральня · 1.05 м</text>
 <circle cx="953" cy="895" r="5" fill="#4a8263"/>
@@ -183,7 +183,7 @@
 <circle cx="953" cy="1210" r="5" fill="#4a8263"/>
 <text x="970" y="1216" font-size="17" fill="#39342d">092 · Вітальня · Вимикач ×2 · Стеля та LED · 1.05 м</text>
 <circle cx="953" cy="1245" r="5" fill="#ae6928"/>
-<text x="970" y="1251" font-size="17" fill="#39342d">093 · Пральня · Розетка · 1.85 м</text>
+<text x="970" y="1251" font-size="17" fill="#39342d">093 · Кухня · Розетка · Котел біля вікна · 1.68 м</text>
 <circle cx="953" cy="1280" r="5" fill="#4a8263"/>
 <text x="970" y="1286" font-size="17" fill="#39342d">094 · Сходи · Вимикач · 1.05 м</text>
 <circle cx="953" cy="1315" r="5" fill="#9b873d"/>
