@@ -64,12 +64,15 @@ def geometry(level, accents, night_accents):
             if material.get('alphaMode') == 'BLEND' or p.get('mode', 4) != 4:
                 continue
             points = values(p['attributes']['POSITION'], 3) @ world[:3, :3].T + world[:3, 3]
-            # The two desk lamps and built-in strips have no separate outlet
+            # Portable lamps and built-in strips have no separate outlet
             # coordinates for each emitter. Sample their actual geometry.
-            if name.startswith('LIB_Office_Task_Lamp_'):
+            if name.startswith('LIB_Office_Task_Lamp_') or name == 'LIB_Child_Task_Lamp':
                 head = points[points[:, 1] > points[:, 1].max() - .08]
                 center = (head.min(0) + head.max(0)) * .5
-                night_accents.append((center - [.04, .13, 0], .43, 1.2))
+                if name == 'LIB_Child_Task_Lamp':
+                    night_accents.append((center - [.03, .09, 0], .22, .85))
+                else:
+                    night_accents.append((center - [.04, .13, 0], .43, 1.2))
             if name.startswith('R3_LED_Closet_'):
                 center = (points.min(0) + points.max(0)) * .5
                 for dy in (-.72, -.24, .24, .72):

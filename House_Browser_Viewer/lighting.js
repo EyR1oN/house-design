@@ -112,7 +112,7 @@
           mesh.material = mesh.material.clone();
           mesh.material.userData.hoodLight = true;
         }
-        if (mesh.name.startsWith('LIB_Office_Task_Lamp_')) {
+        if (mesh.name.startsWith('LIB_Office_Task_Lamp_') || mesh.name === 'LIB_Child_Task_Lamp') {
           mesh.material = mesh.material.clone();
           mesh.geometry.computeBoundingBox();
           // Identify the shade in lamp space before turning it with the desk.

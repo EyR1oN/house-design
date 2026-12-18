@@ -92,6 +92,72 @@
   $('capture').addEventListener('click', () => sheet(false));
   $('leaf-toggle').addEventListener('click', () => sheet(false));
   $('dining-toggle').addEventListener('click', () => sheet(false));
+
+  function setupBoilerCabinet() {
+    const button = document.createElement('button');
+    button.id = 'boiler-toggle';
+    button.className = 'wide';
+    button.innerHTML = icon('panel') + 'Відкрити шафу котла';
+    button.setAttribute('aria-pressed', 'false');
+    $('modes').append(button);
+    const ground = document.querySelector('[data-floor="1"]');
+    function showControl() {
+      button.hidden = body.classList.contains('electrical-mode') ||
+        !(ground.classList.contains('active') || body.classList.contains('walk-mode'));
+    }
+    const observer = new MutationObserver(showControl);
+    for (const el of [ground, body]) observer.observe(el, {attributes:true, attributeFilter:['class']});
+    showControl();
+
+    const axis = new api.Vector3(0, 1, 0);
+    // Limit the swing so the pulls stay clear of the window and tall unit.
+    const maxSwing = 86 * Math.PI / 180;
+    const parts = [];
+    let frame = 0, fraction = 0, target = 0;
+    function pose(value) {
+      fraction = value;
+      for (const {node, pivot, angle, position, rotation} of parts) {
+        const turn = Math.sign(angle) * Math.min(Math.abs(angle), maxSwing) * fraction;
+        node.position.copy(position).sub(pivot).applyAxisAngle(axis, turn).add(pivot);
+        node.quaternion.copy(rotation);
+        node.rotateOnWorldAxis(axis, turn);
+      }
+      api.models[1].updateMatrixWorld(true);
+      api.markDirty();
+    }
+    button.onclick = () => {
+      if (!window.VIEWER_READY || !api.models[1]) return;
+      if (!parts.length) api.models[1].traverse(node => {
+        const hinge = node.userData.boiler_hinge;
+        if (hinge) parts.push({node, pivot:new api.Vector3().fromArray(hinge), angle:hinge[3],
+          position:node.position.clone(), rotation:node.quaternion.clone()});
+      });
+      if (!parts.length) return;
+      sheet(false);
+      cancelAnimationFrame(frame);
+      target = 1 - target;
+      button.setAttribute('aria-pressed', String(Boolean(target)));
+      button.lastChild.textContent = target ? 'Закрити шафу котла' : 'Відкрити шафу котла';
+      const from = fraction, start = performance.now();
+      const duration = Math.max(1, 550 * Math.abs(target - from));
+      function step(now) {
+        const t = Math.max(0, Math.min(1, (now - start) / duration));
+        pose(from + (target - from) * t * t * (3 - 2 * t));
+        frame = t < 1 ? requestAnimationFrame(step) : 0;
+      }
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) step(start + duration);
+      else frame = requestAnimationFrame(step);
+    };
+    // Build the walking collision grid from the final door positions.
+    $('walk-toggle').addEventListener('click', () => {
+      if (!frame) return;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      pose(target);
+    }, true);
+  }
+  setupBoilerCabinet();
+
   function gallery(open) {
     document.querySelector('main').inert = open;
     if (open) $('photos').scrollTop = 0;
