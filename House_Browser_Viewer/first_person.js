@@ -84,8 +84,9 @@
       .applyMatrix4(mesh.matrixWorld);
   }
 
-  function addSurfaceTriangle(a, b, c) {
+  function addSurfaceTriangle(a, b, c, underside = false) {
     const triangle = {
+      underside,
       a: { x: a.x, y: a.y, z: a.z },
       b: { x: b.x, y: b.y, z: b.z },
       c: { x: c.x, y: c.y, z: c.z },
@@ -209,12 +210,21 @@
         // These combined second-floor room meshes contain both walls and
         // furnishings. Their bounding boxes cover whole rooms and falsely
         // seal the doors, so use their actual vertical faces as wall lines.
-        if (mesh.userData.viewer_walls || (floor === 2 && isDesignPart(mesh))) {
+        // Individual fixed panes block walking. The adjacent glazed doors stay passable.
+        const fixedGlass = mesh.material?.name === 'WEB_glass' && isPartOf(mesh, `PART_R_L${floor}_WINDOWS`);
+        // A box around the angled terrace leaf would fill the gap next to the new pane.
+        const terraceFrame = floor === 1 && isPartOf(mesh, 'PART_DESIGN_Entry')
+          && mesh.material?.name === 'WEB_R3 Exterior door leaf frame';
+        if (mesh.userData.viewer_walls || fixedGlass || terraceFrame || exterior === 'leaf'
+            || (floor === 2 && isDesignPart(mesh))) {
           wallSegments(mesh, wallMap);
           return;
         }
         const isFloor = isPartOf(mesh, `PART_R_L${floor}_FLOOR`);
         const isStairs = isPartOf(mesh, 'PART_R_STAIRS');
+        // Only the flight carries foot traffic. The grip and its brackets
+        // also live in the shared stair group.
+        if (isStairs && mesh.userData.viewer_clip_with_walls) return;
         const isSharedStairs = floor === 1 && isStairs;
         if (isFloor || isSharedStairs || exterior === 'surface') {
           const position = mesh.geometry.attributes.position;
@@ -230,7 +240,10 @@
             const vz = c.z - a.z;
             const normalY = uz * vx - ux * vz;
             const normalLength = Math.hypot(uy * vz - uz * vy, normalY, ux * vy - uy * vx);
-            if (normalLength && normalY / normalLength > 0.55) addSurfaceTriangle(a, b, c);
+            if (!normalLength) continue;
+            const vertical = normalY / normalLength;
+            if (vertical > 0.55) addSurfaceTriangle(a, b, c);
+            else if (isSharedStairs && vertical < -0.55) addSurfaceTriangle(a, b, c, true);
           }
           return;
         }
@@ -268,7 +281,8 @@
   function surfaceAt(x, z, referenceY, rise = 0.23, drop = 0.34) {
     const candidates = surfaces.get(cellKey(Math.floor(x / cellSize), Math.floor(z / cellSize))) || [];
     let best = null;
-    for (const { a, b, c } of candidates) {
+    let soffit = Infinity;
+    for (const { a, b, c, underside } of candidates) {
       const denominator = (b.z - c.z) * (a.x - c.x) + (c.x - b.x) * (a.z - c.z);
       if (Math.abs(denominator) < 1e-9) continue;
       const u = ((b.z - c.z) * (x - c.x) + (c.x - b.x) * (z - c.z)) / denominator;
@@ -276,9 +290,16 @@
       const w = 1 - u - v;
       if (u < -1e-5 || v < -1e-5 || w < -1e-5) continue;
       const y = u * a.y + v * b.y + w * c.y;
+      if (underside) {
+        soffit = Math.min(soffit, y);
+        continue;
+      }
       if (y > referenceY + rise || y < referenceY - drop) continue;
       if (best === null || y > best) best = y;
     }
+    // The store floor continues underneath the stairs. Allow walking into
+    // the cupboard only where there is headroom under the sloped flight.
+    if (best !== null && best < soffit && best + playerHeight > soffit) return null;
     return best;
   }
 

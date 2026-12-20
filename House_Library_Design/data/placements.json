@@ -2372,14 +2372,14 @@
         11.769999504089355
       ],
       [
-        0.03999999910593033,
+        0.21000000834465027,
         2.6600000858306885
       ]
     ],
     "scale": [
       0.1593055016501142,
       0.6228425446698244,
-      0.9631804067557315
+      0.9006839681494436
     ],
     "objects": [
       "LIB_Curtain_Living_Dining_6.72_Plane02_PREPARED"
@@ -2755,8 +2755,8 @@
         5.850000381469727
       ],
       [
-        8.75,
-        9.209999084472656
+        8.589999198913574,
+        9.050000190734863
       ],
       [
         0.029999999329447746,
@@ -2850,8 +2850,8 @@
         5.769999980926514
       ],
       [
-        8.869999885559082,
-        9.089999198913574
+        8.710000038146973,
+        8.929999351501465
       ],
       [
         0.38600000739097595,
@@ -3520,15 +3520,15 @@
     "license": "royalty_free",
     "bounds": [
       [
-        7.5933732986450195,
-        8.574055671691895
+        8.59000015258789,
+        9.671627044677734
       ],
       [
-        0.8825620412826538,
-        1.9199999570846558
+        0.9200000166893005,
+        1.9574378728866577
       ],
       [
-        0.006000000052154064,
+        -0.012000000104308128,
         2.0999999046325684
       ]
     ],
@@ -3538,15 +3538,36 @@
       1.0156161870268792
     ],
     "objects": [
-      "LIB_Door_L1_ENTRY_DOOR_Latch_PREPARED",
-      "LIB_Door_L1_ENTRY_DOOR_Latch.001_PREPARED",
-      "LIB_Door_L1_ENTRY_DOOR_Hinge Pin.002_PREPARED",
-      "LIB_Door_L1_ENTRY_DOOR_Hinge Door Side.002_PREPARED",
-      "LIB_Door_L1_ENTRY_DOOR_Handle_PREPARED",
       "LIB_Door_L1_ENTRY_DOOR_Handle Base_PREPARED",
-      "LIB_Door_L1_ENTRY_DOOR_Door.001_PREPARED",
-      "LIB_Door_L1_ENTRY_DOOR_Door Frame_PREPARED",
-      "LIB_Door_L1_ENTRY_DOOR_Cube_PREPARED"
+      "LIB_Door_L1_ENTRY_DOOR_Handle_PREPARED",
+      "LIB_Door_L1_ENTRY_DOOR_Hinge Door Side.002_PREPARED",
+      "LIB_Door_L1_ENTRY_DOOR_Hinge Pin.002_PREPARED",
+      "LIB_Door_L1_ENTRY_DOOR_Key0",
+      "LIB_Door_L1_ENTRY_DOOR_Key1",
+      "LIB_Door_L1_ENTRY_DOOR_Kick0",
+      "LIB_Door_L1_ENTRY_DOOR_Kick1",
+      "LIB_Door_L1_ENTRY_DOOR_Latch.001_PREPARED",
+      "LIB_Door_L1_ENTRY_DOOR_Latch_PREPARED",
+      "LIB_Door_L1_ENTRY_DOOR_Lines0",
+      "LIB_Door_L1_ENTRY_DOOR_Lines1",
+      "LIB_Door_L1_ENTRY_DOOR_Lock0",
+      "LIB_Door_L1_ENTRY_DOOR_Lock1",
+      "LIB_Door_L1_ENTRY_DOOR_Saddle",
+      "LIB_Door_L1_ENTRY_DOOR_SteelFrame",
+      "LIB_Door_L1_ENTRY_DOOR_SteelLeaf"
+    ],
+    "finish": "Dark brown coated steel",
+    "swing": "OUTWARD_TO_PORCH",
+    "hinge_xyz_m": [
+      8.734999656677246,
+      1.8650000095367432,
+      0.0
+    ],
+    "library_parts": "Handle, hinges and latch",
+    "source_pages": [
+      2,
+      6,
+      7
     ]
   },
   {
@@ -4898,15 +4919,15 @@
     "bounds": [
       [
         5.489999771118164,
-        6.383372783660889
+        6.388101577758789
       ],
       [
-        7.440000057220459,
+        7.410000324249268,
         11.829999923706055
       ],
       [
-        1.0677999258041382,
-        4.121614933013916
+        1.2378000020980835,
+        4.080398082733154
       ]
     ],
     "objects": [
