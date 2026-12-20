@@ -37,5 +37,6 @@ Thumbs.db
 *.jpeg
 *.exr
 *.hdr
-*.pdf
+*.[pP][dD][fF]
 /House_Browser_Viewer/House_Viewer.html
+/references/

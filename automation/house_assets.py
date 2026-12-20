@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
 import shutil
@@ -22,7 +23,7 @@ HTML = "House_Browser_Viewer/House_Viewer.html"
 MODEL = "House_Browser_Viewer/House_Floor_"
 PREVIEW = "House_Library_Design/previews/"
 GALLERY = {n for n, _ in json.loads((ROOT / "House_Library_Design/data/gallery_views.json").read_bytes())}
-EXT = {".glb", ".blend", ".png", ".jpg", ".jpeg", ".hdr", ".exr", ".pdf"}
+EXT = {".glb", ".blend", ".png", ".jpg", ".jpeg", ".hdr", ".exr"}
 
 
 def check(condition, message):
@@ -57,7 +58,7 @@ def identifier(name):
 def target(name):
     rel = PurePosixPath(name)
     check(rel.as_posix() == name and not rel.is_absolute() and ".." not in rel.parts and
-          rel.parts[0] in {"House_Library_Design", "House_Browser_Viewer", "Design_Research", "references"}
+          rel.parts[0] in {"House_Library_Design", "House_Browser_Viewer", "Design_Research"}
           and not any(c in name for c in "\\:\0") and rel.suffix.lower() in EXT, f"Unsafe asset path: {name}")
     path = ROOT / rel
     check(path.resolve() == path, f"Unexpected link in {name}")
@@ -103,7 +104,9 @@ def prepare(tag, additions):
         path = target(name)
         check(path.is_file() and path.stat().st_size > 0, f"Missing file: {name}")
         with path.open("rb") as f:
-            check(not f.read(60).startswith(b"version https://git-lfs"), f"Pointer: {name}")
+            header = f.read(1024)
+        check(not header.startswith(b"version https://git-lfs"), f"Pointer: {name}")
+        check(b"%PDF-" not in header, f"PDF files must stay local: {name}")
         sha = digest(path)
         if rows.get(name, {}).get("sha256") == sha:
             continue
@@ -133,6 +136,11 @@ def prepare(tag, additions):
 
 
 def download(tag, archive, path):
+    # Optional authenticated mode for a private repository. No credentials in URLs.
+    if os.environ.get("HOUSE_RELEASES_GH") == "1":
+        subprocess.run(["gh", "release", "download", tag, "--repo", REPO,
+                        "--pattern", archive, "--output", str(path)], check=True)
+        return
     url = f"https://github.com/{REPO}/releases/download/{tag}/{archive}"
     for attempt in range(4):
         try:
@@ -167,62 +175,22 @@ def plan(rows, previous):
     return pending
 
 
-# The source-only pack can be transferred locally between editors. It never
-# goes into Pages. A fresh clone can still run the complete offline viewer.
-SOURCE_PACK = "House-Source-r64.zip"
-SOURCE_DIGEST = "8c38a37308b0a429ea07f1a3bd6486ca567ee260b1e9921ebc592433c2ef24ce"
-SOURCE_INDEX = LOCAL / "source-checksums.json"
-
-
-def sources(rows, install=False):
-    if MASTER in rows:
-        return
-    pack = ROOT / SOURCE_PACK
-    if install and pack.exists() and not SOURCE_INDEX.exists():
-        check(digest(pack) == SOURCE_DIGEST, "Wrong or incomplete source pack")
-        with zipfile.ZipFile(pack) as z:
-            private = json.loads(z.read("house-source.json"))
-            check(MASTER in private and not set(private).intersection(rows), "Source conflicts")
-            for name, sha in private.items():
-                path = target(name)
-                check(not path.exists() or digest(path) == sha, f"Local copy differs: {name}")
-            for name, sha in private.items():
-                path = target(name)
-                if path.exists():
-                    continue
-                path.parent.mkdir(parents=True, exist_ok=True)
-                with z.open(name) as src, tempfile.NamedTemporaryFile(dir=LOCAL, delete=False) as out:
-                    shutil.copyfileobj(src, out, 1024 * 1024)
-                tmp = Path(out.name)
-                check(digest(tmp) == sha, f"Bad file: {name}")
-                check(not path.exists(), f"Concurrent edit: {name}")
-                tmp.replace(path)
-            write_json(SOURCE_INDEX, private)
-    if SOURCE_INDEX.exists():
-        private = json.loads(SOURCE_INDEX.read_bytes())
-        changed = [name for name, sha in private.items() if name not in rows and
-                   (not target(name).is_file() or digest(target(name)) != sha)]
-        check(not changed, "Back up local source changes before updating:\n" + "\n".join(changed))
-        print(f"Verified {len(private)} local source files.")
-    else:
-        print("Viewer only. To edit in Blender, put " + SOURCE_PACK + " in the repository root and sync.")
-
-
 def restore(pages=False):
     rows = load()
     if pages:
         rows = {n: r for n, r in rows.items() if is_page(n)}
+    else:
+        check(MASTER in rows, "The Blender model must be present in the full release manifest.")
     prior = load(STATE) if STATE.exists() else {}
     pending = plan(rows, prior)
     LOCAL.mkdir(parents=True, exist_ok=True)
-    if not pages:
-        sources(rows, install=True)
     with tempfile.TemporaryDirectory(dir=LOCAL) as folder:
         stage = Path(folder)
         for (tag, archive), names in pending.items():
             blob = stage / "pack.zip"
             download(tag, archive, blob)
             with zipfile.ZipFile(blob) as pack:
+                # Only extract the allowlisted paths whose size and hash are pinned.
                 for name in names:
                     dest = stage / name
                     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -253,7 +221,6 @@ def restore(pages=False):
 
 def verify():
     rows = load()
-    sources(rows)
     diff = [n for n,r in rows.items() if not target(n).is_file() or digest(target(n)) != r["sha256"]]
     check(not diff, "Missing or modified assets:\n" + "\n".join(diff))
     print(f"Verified {len(rows)} assets.")
@@ -262,7 +229,6 @@ def verify():
 def update():
     check(git("branch", "--show-current") == "main", "Switch to main before updating.")
     check(not git("status", "--porcelain"), "Commit or back up local Git changes first.")
-    sources(load())
     plan(load(), load(STATE) if STATE.exists() else {})
     subprocess.run(["git", "fetch", "origin", "main"], cwd=ROOT, check=True)
     check(subprocess.run(["git", "merge-base", "--is-ancestor", "HEAD", "FETCH_HEAD"],
