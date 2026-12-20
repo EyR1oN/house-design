@@ -951,8 +951,8 @@
   },
   {
     "path": "scripts/implement_revision44_home.py",
-    "bytes": 17393,
-    "sha256": "ead0dc6f9f32946e54f62c3cf37f8551d5a5218dfe4c2d69fd5563404ad4b241"
+    "bytes": 17014,
+    "sha256": "7bf60f48a14d3db461e93a321837beda6cc8c3307b6775e6539ffc4fede4203a"
   },
   {
     "path": "scripts/implement_revision45_services.py",
@@ -1316,8 +1316,8 @@
   },
   {
     "path": "scripts/revision59_glazing.py",
-    "bytes": 12982,
-    "sha256": "b0af83db2ed1ab0a0bbd91ea3bb68717e535f4f69e9980965757d2f4bac58d0e"
+    "bytes": 12981,
+    "sha256": "04814bf96acb1b32064299508737edb964d9fc6ba8aadf98203ccf9b219f6774"
   },
   {
     "path": "scripts/revision60_exterior.py",
@@ -1336,13 +1336,13 @@
   },
   {
     "path": "scripts/revision63_roof_zones.py",
-    "bytes": 12988,
-    "sha256": "848d7143d2270c0212e5515d404a6d86beefa9c175247ed4b26ddaa6f6612477"
+    "bytes": 12987,
+    "sha256": "56f4c1417a3b999579883b984aaac6e10b1aec2256517ea82c2de73ec94b0e93"
   },
   {
     "path": "scripts/revision64_vector_fit.py",
-    "bytes": 13538,
-    "sha256": "1c355f6f4d4298a9ec401a6be940e4394182be1e72bd6fec9f33e1c230dde898"
+    "bytes": 13537,
+    "sha256": "d22fca60ac6c0a23fefc1427319a0bf5e2347de0a556a66401f40572c64ff14e"
   },
   {
     "path": "scripts/turn_child_wardrobe_front.py",
