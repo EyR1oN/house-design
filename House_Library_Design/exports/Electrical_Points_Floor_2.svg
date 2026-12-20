@@ -75,7 +75,7 @@
 <circle cx="794.15" cy="235.61" r="8" fill="#4b5074" stroke="#fff" stroke-width="2"><title>E2_126_CAMERA / Back garden / 0.45m</title></circle>
 <circle cx="686.74" cy="237.68" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L2_127 / Balcony light / 1.97m</title></circle>
 <circle cx="686.74" cy="237.047" r="5" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_128_SOCKET / Covered balcony outlet / 0.54m</title></circle>
-<circle cx="510.1" cy="300.182" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E2_129_SWITCH / Balcony light / 1.05m</title></circle>
+<circle cx="349.1" cy="300.182" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E2_129_SWITCH / Balcony light / 1.05m</title></circle>
 <circle cx="801.05" cy="1428.62" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L2_130 / Balcony light / 1.97m</title></circle>
 <circle cx="801.05" cy="1429.253" r="5" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_131_SOCKET / Covered balcony outlet / 0.54m</title></circle>
 <circle cx="694.617" cy="1616.76" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E2_132_SWITCH / Balcony light on hinge-side pier / 1.05m</title></circle>
@@ -129,7 +129,7 @@
 <text x="804.15" y="228.61" font-size="13" font-weight="bold" fill="#4b5074">126</text>
 <text x="696.74" y="230.68" font-size="13" font-weight="bold" fill="#9b873d">127</text>
 <text x="696.74" y="259.047" font-size="13" font-weight="bold" fill="#ae6928">128</text>
-<text x="520.1" y="293.182" font-size="13" font-weight="bold" fill="#4a8263">129</text>
+<text x="359.1" y="293.182" font-size="13" font-weight="bold" fill="#4a8263">129</text>
 <text x="811.05" y="1421.62" font-size="13" font-weight="bold" fill="#9b873d">130</text>
 <text x="811.05" y="1451.253" font-size="13" font-weight="bold" fill="#ae6928">131</text>
 <text x="704.617" y="1609.76" font-size="13" font-weight="bold" fill="#4a8263">132</text>

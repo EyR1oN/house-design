@@ -121,6 +121,35 @@ def find(lc,n):
   a=find(c,n)
   if a:return a
 ceiling=bpy.data.collections['INTERIOR_RENDER_CEILINGS']
+
+@contextmanager
+def stair_well(name):
+ # The view looking down the stairs needs the ground floor enclosure too.
+ # Link only missing geometry for this shot, leaving layer exclusions intact.
+ if name != 'Stair_Top':
+  yield
+  return
+ extra = bpy.data.collections.new('PHOTO_ONLY_Stair_Well')
+ s.collection.children.link(extra)
+ fill = bpy.data.lights.new('PHOTO_ONLY_Stair_Daylight','AREA')
+ try:
+  for group in ('R_L1_WALLS','R_L1_FLOOR','R_L1_WINDOWS','DESIGN_Stair_Storage'):
+   for obj in bpy.data.collections[group].all_objects:
+    if obj.type=='MESH' and obj.name not in bpy.context.view_layer.objects:
+     extra.objects.link(obj)
+  # Soft daylight just inside the stair window for this interior photograph.
+  fill.energy = 65
+  fill.size = .78
+  lamp = bpy.data.objects.new(fill.name,fill)
+  extra.objects.link(lamp)
+  lamp.location = (6.00,11.77,3.69)
+  lamp.rotation_euler = (Vector((5.99,9.52,1.82))-lamp.location).to_track_quat('-Z','Y').to_euler()
+  bpy.context.view_layer.update()
+  yield
+ finally:
+  bpy.data.lights.remove(fill,do_unlink=True)
+  bpy.data.collections.remove(extra)
+
 s.render.engine='CYCLES';s.cycles.samples=24;s.cycles.use_denoising=True;
 if os.environ.get('HOUSE_RENDER_GPU')=='1':
  pref=bpy.context.preferences.addons['cycles'].preferences;pref.compute_device_type='ONEAPI';pref.get_devices()
@@ -138,7 +167,8 @@ for name in [n for n in selection if not n.endswith('Plan')]:
  s.render.filepath=str(ROOT/'previews'/f'{name}.png')
  if name in ('Living_Guests','Living_Folded'):
   with dining_layout(name=='Living_Guests'):bpy.ops.render.render(write_still=True)
- else:bpy.ops.render.render(write_still=True)
+ else:
+  with stair_well(name):bpy.ops.render.render(write_still=True)
  bg.inputs['Strength'].default_value=old_strength
  if temporary_day:bpy.data.objects.remove(temporary_day,do_unlink=True)
  find(bpy.context.view_layer.layer_collection,ceiling.name).exclude=True

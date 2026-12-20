@@ -158,20 +158,6 @@
     "status": "PROPOSED_NOT_AS_BUILT"
   },
   {
-    "id": "E1_018_SOCKET",
-    "room": "Living",
-    "level": 1,
-    "type": "SOCKET",
-    "x_m": 7.949999809265137,
-    "y_m": 11.82450008392334,
-    "height_aff_m": 0.3,
-    "face": "S",
-    "purpose": "Terrace-side general use",
-    "proposed_group": "GROUND_GENERAL",
-    "modules": 2,
-    "status": "PROPOSED_NOT_AS_BUILT"
-  },
-  {
     "id": "E1_019_SWITCH",
     "room": "Living",
     "level": 1,
@@ -1228,7 +1214,7 @@
     "id": "E2_129_SWITCH",
     "level": 2,
     "room": "Bedroom",
-    "x_m": 8.84,
+    "x_m": 7.44,
     "y_m": 11.8245,
     "height_aff_m": 1.05,
     "type": "SWITCH",

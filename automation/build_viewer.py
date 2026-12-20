@@ -15,7 +15,7 @@ ASSET_MARKER = '__HOUSE_ASSET_TAGS__'
 def read_asset(path):
     data = path.read_bytes()
     if data.startswith(b'version https://git-lfs.github.com/spec/v1'):
-        raise ValueError(f'LFS pointer instead of file: {path}. Run git lfs pull.')
+        raise ValueError(f'LFS pointer instead of file: {path}. Run python automation/house_assets.py sync.')
     return data
 
 

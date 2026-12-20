@@ -29,7 +29,35 @@
     "name": "Кухня",
     "id": "KITCHEN",
     "scheduled_area_m2": 8.12,
-    "modeled_zone_area_m2": 7.8155
+    "modeled_zone_area_m2": 8.1263,
+    "floor_finish_area_m2": 7.8155,
+    "zone_outline_m": [
+      [
+        7.95,
+        3.92
+      ],
+      [
+        10.4,
+        3.92
+      ],
+      [
+        10.4,
+        7.11
+      ],
+      [
+        7.83,
+        7.11
+      ],
+      [
+        7.83,
+        4.52
+      ],
+      [
+        7.95,
+        4.52
+      ]
+    ],
+    "zone_basis": "Open boundary projected from the hall face of the 120 mm return."
   },
   {
     "section": "R",
@@ -59,7 +87,43 @@
     "name": "Спальня",
     "id": "BEDROOM_SIDE",
     "scheduled_area_m2": 12.76,
-    "modeled_zone_area_m2": 12.8904
+    "modeled_zone_area_m2": 12.7571,
+    "floor_finish_area_m2": 12.8904,
+    "zone_outline_m": [
+      [
+        8.46,
+        0.2
+      ],
+      [
+        10.45,
+        0.2
+      ],
+      [
+        10.45,
+        2.17
+      ],
+      [
+        10.14,
+        2.17
+      ],
+      [
+        10.14,
+        2.6
+      ],
+      [
+        11.4,
+        2.6
+      ],
+      [
+        11.4,
+        5.36
+      ],
+      [
+        8.46,
+        5.36
+      ]
+    ],
+    "zone_basis": "Clear of the 310 x 430 mm shaft at the balcony corner."
   },
   {
     "section": "R",

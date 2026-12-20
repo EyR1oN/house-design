@@ -28,3 +28,14 @@ Thumbs.db
 
 # Generated GitHub Pages artifacts
 /.site-dist/
+
+# Downloaded from pinned GitHub Releases. Use house_assets.py prepare.
+*.blend
+*.glb
+*.png
+*.jpg
+*.jpeg
+*.exr
+*.hdr
+*.pdf
+/House_Browser_Viewer/House_Viewer.html

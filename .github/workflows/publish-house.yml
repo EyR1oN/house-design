@@ -24,12 +24,13 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+          lfs: false
+          persist-credentials: false
       - name: Check model and review synchronization
         run: python automation/check_export_freshness.py
       - name: Download current exported models and renders
         run: |
-          git lfs install --local
-          git lfs pull --include="House_Browser_Viewer/House_Floor_*.glb,House_Library_Design/previews/*.png" --exclude=""
+          python automation/house_assets.py pages
       - name: Check exported viewer models are compact
         run: python automation/compact_viewer_models.py --check
       - uses: actions/setup-python@v6

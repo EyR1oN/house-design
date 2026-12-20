@@ -13,8 +13,10 @@ PREFIX = 'House_Library_Design/'
 
 def current_entries():
     paths = subprocess.check_output(
-        ['git', '-C', str(ROOT), 'ls-files', '--', PREFIX], text=True
-    ).splitlines()
+        ['git', '-C', str(ROOT), 'ls-files', '-z', '--', PREFIX]
+    ).decode('utf8').strip('\0').split('\0')
+    assets = json.loads((ROOT / 'house-assets.json').read_bytes())['files']
+    paths = sorted(set(paths).union(n for n in assets if n.startswith(PREFIX)))
     entries = []
     for tracked in paths:
         relative = tracked.removeprefix(PREFIX)
@@ -28,7 +30,7 @@ def current_entries():
         with path.open('rb') as stream:
             while chunk := stream.read(8 * 1024 * 1024):
                 if size == 0 and chunk.startswith(b'version https://git-lfs.github.com/spec/v1'):
-                    raise ValueError(f'LFS pointer instead of file: {path}. Run git lfs pull.')
+                    raise ValueError(f'LFS pointer instead of file: {path}. Run python automation/house_assets.py sync.')
                 size += len(chunk)
                 digest.update(chunk)
         entries.append({'path': relative, 'bytes': size, 'sha256': digest.hexdigest()})
@@ -51,7 +53,7 @@ def main():
         print(f'Portable manifest verified: {len(expected)} tracked files.')
         return
     temporary = MANIFEST.with_suffix('.json.tmp')
-    temporary.write_text(json.dumps(expected, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    temporary.write_bytes((json.dumps(expected, ensure_ascii=False, indent=2) + '\n').encode())
     temporary.replace(MANIFEST)
     print(f'Portable manifest refreshed: {len(expected)} tracked files.')
 

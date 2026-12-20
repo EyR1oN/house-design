@@ -1,18 +1,13 @@
 [
   {
     "path": "ASSET_CREDITS.md",
-    "bytes": 10346,
-    "sha256": "6dc15f5ff0ffe4039d26290476c983f19f39cec28ba80f3b3d6c956511d3f36e"
+    "bytes": 11074,
+    "sha256": "8ff1044647c7c0f032bea51154c3e9d689cefba9b90d814866143abfecc2f215"
   },
   {
     "path": "Design_Gallery.html",
-    "bytes": 14544,
-    "sha256": "3d8a0b7e28882ada9f8f3b61da82ec2815623390a1c726beaa74da4a1769e5e7"
-  },
-  {
-    "path": "House_Library_Design.blend",
-    "bytes": 380564009,
-    "sha256": "f771ee0065b00c050691f806d56a0f5d77c375cfa40852772429d2c39f70fb53"
+    "bytes": 14700,
+    "sha256": "2fbee980b60c59e5153aa58794c3a9e662e3625326d412fd8a9902ec9eca9539"
   },
   {
     "path": "Open_Library_Design.ps1",
@@ -26,703 +21,13 @@
   },
   {
     "path": "README_UK.md",
-    "bytes": 6725,
-    "sha256": "3db9ba481ea260c8188a9603d9a80208882f66c8c1f6825fe6cddbbc70cf31d4"
-  },
-  {
-    "path": "Ready_Furniture_Library.blend",
-    "bytes": 357023526,
-    "sha256": "b8433cdb2296e791b3fbe7a4b5a53301ced3aa8748e283e78e4ebb12dcab0e00"
+    "bytes": 6809,
+    "sha256": "a8e21b16594aa29ab91d5d299a85493abf415cad8fb4dac25c58452dd2542cfa"
   },
   {
     "path": "Rebuild_Library_Design.ps1",
     "bytes": 222,
     "sha256": "3930815994d7de7c85f20d710260554a440a1c8b36db775d8d2abd926c49d713"
-  },
-  {
-    "path": "assets/dining_table_four_legs.blend",
-    "bytes": 5126322,
-    "sha256": "f8e183cf34b90c4e5adc145d096d5a784626b66da65b0136d57e8ac805897764"
-  },
-  {
-    "path": "assets/materials/marble_01_diff.jpg",
-    "bytes": 1269188,
-    "sha256": "d403786171716f86718bdd67eba923d4fb6125c0636bacef0e6a21dd5d623a48"
-  },
-  {
-    "path": "assets/materials/marble_01_nor_gl.jpg",
-    "bytes": 409581,
-    "sha256": "d5e17ccb2913adbf28fcb781fddf0aa711259ddea6c1c918442f9a3589aa4660"
-  },
-  {
-    "path": "assets/materials/marble_01_rough.jpg",
-    "bytes": 281388,
-    "sha256": "1b970e033856c93ee7390d947da5340e101b489fc8c1463354ea9e6655ce039a"
-  },
-  {
-    "path": "assets/materials/white_plaster_02_diff.jpg",
-    "bytes": 2568315,
-    "sha256": "0ca5245ba70777d3e41ff4566c9f8d363855461891802c55cb7dc0f6f85f084e"
-  },
-  {
-    "path": "assets/materials/white_plaster_02_nor_gl.jpg",
-    "bytes": 3379814,
-    "sha256": "083579b03a8f31ec1886512e5972f3b893610bf26a2098f97910e0f46745cdc9"
-  },
-  {
-    "path": "assets/materials/white_plaster_02_rough.jpg",
-    "bytes": 1604444,
-    "sha256": "a3dc1911f6e25d88fdb0031fe0cfb602eec5496084c508774c60691bed087417"
-  },
-  {
-    "path": "assets/materials/wooden_floor_02_diff.jpg",
-    "bytes": 3023675,
-    "sha256": "a7388a0d80bfcb04d478bd6a0b3870065ada33c1f336915c9307a879500fbaf5"
-  },
-  {
-    "path": "assets/materials/wooden_floor_02_nor_gl.jpg",
-    "bytes": 2314571,
-    "sha256": "eefa60134117ada8e5fcd6053f9046e55fd787799e94013112e3caf733c0841b"
-  },
-  {
-    "path": "assets/materials/wooden_floor_02_rough.jpg",
-    "bytes": 2549743,
-    "sha256": "6d5d558398872722e7fd52c05c6b75f88cdd1b3383830346366911f28ff8b085"
-  },
-  {
-    "path": "assets/prepared/3d_printer.blend",
-    "bytes": 20000687,
-    "sha256": "3d82ca54d3f81d7de25cb2d9bf5049bf612b30c79fe0898676fad6162fe3d13c"
-  },
-  {
-    "path": "assets/prepared/bath_accessories.blend",
-    "bytes": 4328372,
-    "sha256": "d1bc4c4e8fe1b7fb4472b64741dcf92372ae7cef1814809535ce1d593f0ade6a"
-  },
-  {
-    "path": "assets/prepared/bathroom_basin.blend",
-    "bytes": 326069,
-    "sha256": "8f7898eae367e6748371591f058f2dd2e2e410cfa8351b952285282e1c4fca13"
-  },
-  {
-    "path": "assets/prepared/bathroom_mirror.blend",
-    "bytes": 147084,
-    "sha256": "99fada8d966339918292b5ca843d51d8c47a12b6aa9a981afdb4b7159753f7f6"
-  },
-  {
-    "path": "assets/prepared/bathtub.blend",
-    "bytes": 6974211,
-    "sha256": "adedf7ebb68a3a0fcce9f4e4dbc0b07fa87973006db83f176d554f49e470956e"
-  },
-  {
-    "path": "assets/prepared/bed.blend",
-    "bytes": 29605502,
-    "sha256": "52c684ac9ddfa036ced33937918326f0470e7726152b5bb3566dc6426252083f"
-  },
-  {
-    "path": "assets/prepared/bedside_table.blend",
-    "bytes": 2783339,
-    "sha256": "cb43bfb35e3f49e91d9ca13236e93c1ef29c1587fd37b5dee40e63db363ab78c"
-  },
-  {
-    "path": "assets/prepared/bookcase.blend",
-    "bytes": 15530692,
-    "sha256": "54648eec9b76d38102cf8d8725e5fa7d1f3bc7e61d30783f6597358275d7dffe"
-  },
-  {
-    "path": "assets/prepared/books.blend",
-    "bytes": 6145658,
-    "sha256": "a166f6f4f8045fc66201eb938c17bd0e35349e8c61227d9c0ecaecaac10a63ef"
-  },
-  {
-    "path": "assets/prepared/ceiling_light.blend",
-    "bytes": 4483683,
-    "sha256": "9106d80aaa7360ed1e1ff075994b6944efd9dbb77a88e5c81f19656aba2f4856"
-  },
-  {
-    "path": "assets/prepared/ceramic_vase.blend",
-    "bytes": 13302142,
-    "sha256": "86066f280f72107262c182dba1db310bb50a02aeac0ab70ab1f04257e9ca974c"
-  },
-  {
-    "path": "assets/prepared/child_bed.blend",
-    "bytes": 29322229,
-    "sha256": "63ca2c8edc285492407cc41cf25ed3427e69b05901fbfb2eccbdc216e9355e5d"
-  },
-  {
-    "path": "assets/prepared/child_toy.blend",
-    "bytes": 1411258,
-    "sha256": "3223bceec05086c51a5f1a1839334bb7347022fed47f67a0cb7b2945f38a3c5f"
-  },
-  {
-    "path": "assets/prepared/closet_clothes.blend",
-    "bytes": 5712066,
-    "sha256": "4622da7af805ed53a9c54306753acc01219ac1cdb5db0ddd0b9f060b76dbfb30"
-  },
-  {
-    "path": "assets/prepared/coffee_table.blend",
-    "bytes": 5056525,
-    "sha256": "5a1e161d4f9331aba0cc21d4863564d5a3a60fa1955f247be2dd03ba20ffc0bf"
-  },
-  {
-    "path": "assets/prepared/corner_sofa.blend",
-    "bytes": 19195502,
-    "sha256": "96660afa1a7924d9ca4d14a62a89cc72a377db84088f4052be84d6f2e67cf34d"
-  },
-  {
-    "path": "assets/prepared/cosmetic_jar.blend",
-    "bytes": 3017520,
-    "sha256": "3c2116856e82ddbe97fbc969fbd481ce62160be1917e49b93b82d201bdd52af2"
-  },
-  {
-    "path": "assets/prepared/curtain.blend",
-    "bytes": 24056594,
-    "sha256": "8258637c059a1e1dfcc17ca59615f8a3d8aa4375c230661be8dd704adb355878"
-  },
-  {
-    "path": "assets/prepared/decorative_wall.blend",
-    "bytes": 7212844,
-    "sha256": "01c04cd7e66834dfc31233a29d6c29a262f27922b8bedd286bdab31241cc228f"
-  },
-  {
-    "path": "assets/prepared/desk_lamp.blend",
-    "bytes": 21362378,
-    "sha256": "8509500593e45f615522ca655cfdff8e103426fe4f4507b261a247405f4de781"
-  },
-  {
-    "path": "assets/prepared/desk_wooden.blend",
-    "bytes": 2382527,
-    "sha256": "646a05d8c5aa6cf3dccaa3a05384c1d16f02c084da110dd89074afae054e865f"
-  },
-  {
-    "path": "assets/prepared/dining_chair.blend",
-    "bytes": 3863827,
-    "sha256": "efb3eaa53356e044303552668e4e9f0e45e0aa5aeed23325cafed108acfaa2cf"
-  },
-  {
-    "path": "assets/prepared/dining_table.blend",
-    "bytes": 18958567,
-    "sha256": "5228245b509586c44ba2d9faf4282e2f0e182e4f4589509e109ca1e3fb3c89be"
-  },
-  {
-    "path": "assets/prepared/dining_table_four_legs.blend",
-    "bytes": 5204197,
-    "sha256": "2d2a427029544221a39693e8b62d3b6a9e8ab2352be783150a5c09e39630d11b"
-  },
-  {
-    "path": "assets/prepared/dishwasher.blend",
-    "bytes": 1073964,
-    "sha256": "f324806d709fa0d432e7a8ade6bd250d8757aff44cbc2281b58c32fcc175c365"
-  },
-  {
-    "path": "assets/prepared/dryer.blend",
-    "bytes": 521850,
-    "sha256": "d5a9c041b788c7b8d5ae3042c8d75ba86c6af8433b97eff07e0e601ca59cbea6"
-  },
-  {
-    "path": "assets/prepared/dumbbell.blend",
-    "bytes": 2126367,
-    "sha256": "8c7ae3e1860ab057762627cb904affd9421b44c4e502940f4a98e9763c66bc0d"
-  },
-  {
-    "path": "assets/prepared/entry_bench.blend",
-    "bytes": 2173934,
-    "sha256": "98dbd1ed7a5fd1d4510c293a26a4f5ef3a6b3a53a1d5d67cbb6aefbf52412a75"
-  },
-  {
-    "path": "assets/prepared/hinged_door.blend",
-    "bytes": 280157,
-    "sha256": "4537dccd608bf6617add171ced2a765428ef48c08196ccd6607e0e24a78bf632"
-  },
-  {
-    "path": "assets/prepared/induction_cooktop.blend",
-    "bytes": 169777,
-    "sha256": "177e9c334a4d773f1cf6c281bc68ca4c8ebbc5eb12272b1230b95150b00443f2"
-  },
-  {
-    "path": "assets/prepared/keyboard_mouse.blend",
-    "bytes": 2303616,
-    "sha256": "4b342d0cdff760378bcca4582cd8f044140413c1a9101ebed8295e03afca3a0b"
-  },
-  {
-    "path": "assets/prepared/kitchen_accessories.blend",
-    "bytes": 142470,
-    "sha256": "56cceecc400ea1bea219cbc727e1ceeb8de6a2116a1a9a15f4a6a1eaa0009860"
-  },
-  {
-    "path": "assets/prepared/kitchen_cabinet.blend",
-    "bytes": 257622,
-    "sha256": "4c8424e3ef54f418869d420cb534e13c243e7b5cf7dcd018ce9ed997044a0591"
-  },
-  {
-    "path": "assets/prepared/kitchen_sink.blend",
-    "bytes": 2307261,
-    "sha256": "144bd9d4edfe9e7098150c0ee3ba0edad326160c6b45d6cb1686e90995575eb8"
-  },
-  {
-    "path": "assets/prepared/laundry_cabinet.blend",
-    "bytes": 551796,
-    "sha256": "3ced77c4f01d7c102f90c4e15a4cdbe07c649d934e45f675d7dc970ae4ea447f"
-  },
-  {
-    "path": "assets/prepared/makeup_vanity.blend",
-    "bytes": 6679825,
-    "sha256": "b8eee2d0be00672e6c30767ec1a8a81e320f5bc47f479c82120351f347eca9d5"
-  },
-  {
-    "path": "assets/prepared/media_console.blend",
-    "bytes": 1791838,
-    "sha256": "10aaac4ef90296d52f5997a25034607af1151766f47a6acde3f1a6ea8be23611"
-  },
-  {
-    "path": "assets/prepared/microwave.blend",
-    "bytes": 606366,
-    "sha256": "37c4061168f871e85a4322f4d32aeaebcb1d75437c5fb75ef19f72111e6231f7"
-  },
-  {
-    "path": "assets/prepared/monitor.blend",
-    "bytes": 4503959,
-    "sha256": "c991623b6bfbd358b0b80d926c6386a5d55b551f3a9d60fc5ad61a203aa35464"
-  },
-  {
-    "path": "assets/prepared/office_chair.blend",
-    "bytes": 4276558,
-    "sha256": "d27df8dfca4c9aef902f284cf22049271d0b6a3e457dd57d8b8c2bf4572dd5d5"
-  },
-  {
-    "path": "assets/prepared/open_wardrobe.blend",
-    "bytes": 4714361,
-    "sha256": "f2ea32f4f72de6b58e754d1cc1399818e065766c339658db141d9ebc93466222"
-  },
-  {
-    "path": "assets/prepared/oven.blend",
-    "bytes": 7043328,
-    "sha256": "ab1a3c91b1ef625dcf5eb911991ea35a6626c92201d100c68ba7e1d60f192753"
-  },
-  {
-    "path": "assets/prepared/pendant_lamp.blend",
-    "bytes": 424229,
-    "sha256": "d1673dd9e27c92174dc97261c9e07e1971d562cbc5406c1e733c8551dd09fe69"
-  },
-  {
-    "path": "assets/prepared/potted_plant.blend",
-    "bytes": 7645211,
-    "sha256": "c74c4f9f961b100c8d05a4f653e15e13223457a6cb26609eb850c3f3626ccce2"
-  },
-  {
-    "path": "assets/prepared/printer_sideboard.blend",
-    "bytes": 5133156,
-    "sha256": "50fa7da047ce354a1e9646c071ffd1b7e553085faa09a30e3a4f0a35c852d787"
-  },
-  {
-    "path": "assets/prepared/radiator.blend",
-    "bytes": 810720,
-    "sha256": "dac2b970a9412dc52b3f349971d0f601fd173df89bfcc9cee085701508df00c4"
-  },
-  {
-    "path": "assets/prepared/range_hood.blend",
-    "bytes": 1282632,
-    "sha256": "2194bd7439f6e5e09c7cd08ec4c1a537628c5e629f78f51dbe89135feda7b559"
-  },
-  {
-    "path": "assets/prepared/refrigerator.blend",
-    "bytes": 2952713,
-    "sha256": "95131291ff591f6ff87df48b0671adaba45e523ffb1cfe6e3c8b517161a4d272"
-  },
-  {
-    "path": "assets/prepared/rug.blend",
-    "bytes": 250440,
-    "sha256": "ead2b428fec1e8d2c5ed774a135494b453889abfcb960656ab55223f35f662c8"
-  },
-  {
-    "path": "assets/prepared/sconce.blend",
-    "bytes": 7722909,
-    "sha256": "b83a19cba05915678fc289db91d513f48b883882bd8fdd5905003ff9e264d90d"
-  },
-  {
-    "path": "assets/prepared/shower.blend",
-    "bytes": 1256777,
-    "sha256": "706bf0a2d196f2b9c984a1df7f4033256e6014379836160775ad3bebb5f59ea8"
-  },
-  {
-    "path": "assets/prepared/storage_basket.blend",
-    "bytes": 25206458,
-    "sha256": "faee1b7f80c14057f407fd18557e39df56d9a5ef8fbb96bf8d89bfcee90cfbe6"
-  },
-  {
-    "path": "assets/prepared/tableware.blend",
-    "bytes": 13078578,
-    "sha256": "39ad650e4f416a7c1cbaa9ecbffb0adae4c02801af0e15691a7805c6f8261538"
-  },
-  {
-    "path": "assets/prepared/tall_cabinet.blend",
-    "bytes": 903186,
-    "sha256": "4c9a69ae58fe9dc157954fcfd299a558018ca560a5ad4abb55c293b242e27dd0"
-  },
-  {
-    "path": "assets/prepared/television.blend",
-    "bytes": 1041475,
-    "sha256": "05c55e7964edfb710bcd533cc7560b64c9302244b2a7f592b98ae5e21378c75c"
-  },
-  {
-    "path": "assets/prepared/toilet.blend",
-    "bytes": 811463,
-    "sha256": "bedc0e41be238c39fa355b662f31841ed87a3b2ff5c563ab4f098dfbe4fab75b"
-  },
-  {
-    "path": "assets/prepared/towel.blend",
-    "bytes": 2229529,
-    "sha256": "ebf1cb50e8aa25c9b963a6dde808b244806da27eabfe13835303d3c29fc04b60"
-  },
-  {
-    "path": "assets/prepared/vanity_desk.blend",
-    "bytes": 3075121,
-    "sha256": "9b26b73022414195d107c22969681393245152f63df927dc1f73cb9b1a7f79f8"
-  },
-  {
-    "path": "assets/prepared/wall_art.blend",
-    "bytes": 661406,
-    "sha256": "258ad6268581b4a0c2e845c19f4a5d4c155db0e119b76c84a541860a5afc4416"
-  },
-  {
-    "path": "assets/prepared/wall_kitchen_cabinet.blend",
-    "bytes": 553156,
-    "sha256": "9b3f5ff5a1669693f4f3915367fb051ffc59705cbe9d68d32b19c624a23f157e"
-  },
-  {
-    "path": "assets/prepared/wardrobe.blend",
-    "bytes": 230236,
-    "sha256": "9dc0ccc5b81f09fb51f3e07ae48dee5ca54d415456107fc21fa64911c0a75466"
-  },
-  {
-    "path": "assets/prepared/washing_machine.blend",
-    "bytes": 4187237,
-    "sha256": "4bdda23ea23f4949a1ac02df510cc1c5a0e11745b8807fce3ef608d5ea4494cf"
-  },
-  {
-    "path": "assets/previews/3d_printer.png",
-    "bytes": 12721,
-    "sha256": "7e9e34dabbf70e52c948bc423ec659c78c7712b0d64ff30edae2cd4bc3887362"
-  },
-  {
-    "path": "assets/previews/bath_accessories.png",
-    "bytes": 33504,
-    "sha256": "fc55f230efec5a6e0b101647ee80b470ce3a4b3cf43c797a0af0a5534e114a28"
-  },
-  {
-    "path": "assets/previews/bathroom_basin.png",
-    "bytes": 71890,
-    "sha256": "39811c7fda5d53fe3a97dfd022f073bff843f591f0bacc2559719b9340022723"
-  },
-  {
-    "path": "assets/previews/bathroom_mirror.png",
-    "bytes": 8701,
-    "sha256": "8e5be9497bb41f0a5a41fb4cadb7d3d71f4c12df1c45c85dce71e4605599f040"
-  },
-  {
-    "path": "assets/previews/bathtub.png",
-    "bytes": 7965,
-    "sha256": "3d6c176c3f16798c3ff028907a19136ecbfb5aecfdcc08b8c4d4e2aaf295a6de"
-  },
-  {
-    "path": "assets/previews/bed.png",
-    "bytes": 7973,
-    "sha256": "dbacb62fa926830cca11e198beff748724947a0502e614757271d69dd7063016"
-  },
-  {
-    "path": "assets/previews/bedside_table.png",
-    "bytes": 6511,
-    "sha256": "cfcdb397ac4d9e3154a70983575b7f9ca8cdd6cbd696e1f005ec1cb59f58d379"
-  },
-  {
-    "path": "assets/previews/bookcase.png",
-    "bytes": 5967,
-    "sha256": "5e51f0f394ab400d80a8805038e2cd68168e24405c0b8deafcc56b6e8aeb1f52"
-  },
-  {
-    "path": "assets/previews/books.png",
-    "bytes": 57032,
-    "sha256": "e8c4d4cd491bdb1b0793e2d0e3f8881cd24f14ff8bdd53f08e7f05ee5e92b8cc"
-  },
-  {
-    "path": "assets/previews/ceiling_light.png",
-    "bytes": 49634,
-    "sha256": "f2d359cbd33edd68a44bb1b49a3cb38dddc7fd38aa96fb30b803b2f5159f34ab"
-  },
-  {
-    "path": "assets/previews/ceramic_vase.png",
-    "bytes": 5018,
-    "sha256": "2a669c0e07ad7c68b41053dcb4f9dcf36591eeb8dc9ed22a1aa8d9d10ec2141e"
-  },
-  {
-    "path": "assets/previews/child_bed.png",
-    "bytes": 268776,
-    "sha256": "b681c259c410efdc00e9e226c2ccce3eb76dce2f1a3e34aa9f48725fd9c55001"
-  },
-  {
-    "path": "assets/previews/child_toy.png",
-    "bytes": 28787,
-    "sha256": "e92a15af4be6b4d9f4c42baf8c08da5ec4cd9a217d827ef820c6cf2234132425"
-  },
-  {
-    "path": "assets/previews/closet_clothes.png",
-    "bytes": 72709,
-    "sha256": "4eeec9aaca0c1274218b151a2cdc90b13cc187bc8b55817c1eb117a3af4b1581"
-  },
-  {
-    "path": "assets/previews/coffee_table.png",
-    "bytes": 3715,
-    "sha256": "63ea4ab4295c44dc0ff094528de198bf59ced97a74d5e473ea4dfee7401354da"
-  },
-  {
-    "path": "assets/previews/corner_sofa.png",
-    "bytes": 5146,
-    "sha256": "03967911f25ccd68c254088a429f4b264416891bb3a0e0826cf88191141e78e2"
-  },
-  {
-    "path": "assets/previews/cosmetic_jar.png",
-    "bytes": 22835,
-    "sha256": "358f954cb2f7eff04183f5bf0a2a61fa578231a676767bce2dd8c4ceebf27190"
-  },
-  {
-    "path": "assets/previews/curtain.png",
-    "bytes": 76964,
-    "sha256": "459ad36ee757a2c933ada4c715a9c211e21861a5d8e376cd65076e4a48ff68fb"
-  },
-  {
-    "path": "assets/previews/decorative_wall.png",
-    "bytes": 236493,
-    "sha256": "50daae72e91d55593827260945566e0f5bf33d9d2c5bf1e2cdbd099bc1cb5fad"
-  },
-  {
-    "path": "assets/previews/desk_lamp.png",
-    "bytes": 43329,
-    "sha256": "444084abb525d95ae85f4e8c933c5742d8f4bbebd005f7180d41aec2b0f1ef24"
-  },
-  {
-    "path": "assets/previews/desk_wooden.png",
-    "bytes": 21305,
-    "sha256": "e92c2db8c85bfc4cd6885948a6018e0027eb37ed51373dd36112dd9be04a9fdf"
-  },
-  {
-    "path": "assets/previews/dining_chair.png",
-    "bytes": 5953,
-    "sha256": "c7a57de61c4ee21b152328a72a2cb34e514d121e4b00aa078d12d9d3fbf7eaae"
-  },
-  {
-    "path": "assets/previews/dining_table.png",
-    "bytes": 5122,
-    "sha256": "fca926fa0cf031b381139dcfd47c5df743780b25a882b2d520c43125d8edace0"
-  },
-  {
-    "path": "assets/previews/dishwasher.png",
-    "bytes": 5810,
-    "sha256": "0264687dcbacfd63fa760cf6d7567a78ed7b7997b2a1cba0e8fb10d2eb810594"
-  },
-  {
-    "path": "assets/previews/dumbbell.png",
-    "bytes": 14655,
-    "sha256": "639bf71d400f027d2908355d7904279bde8fd2600a6e1563203af71430a09133"
-  },
-  {
-    "path": "assets/previews/hinged_door.png",
-    "bytes": 147789,
-    "sha256": "aad18db074db74d1065bce9531194c5b7b1ee5a934d2492f52d3f7e85bccd93c"
-  },
-  {
-    "path": "assets/previews/induction_cooktop.png",
-    "bytes": 42244,
-    "sha256": "c565cc003c6c8b4a100f8917ee5269d4dd758817c47148a276c0bee83522d9cb"
-  },
-  {
-    "path": "assets/previews/keyboard_mouse.png",
-    "bytes": 7926,
-    "sha256": "37ce8376c6e324a840af413611f866f7b51aa0679f0740218cedf67109635c2b"
-  },
-  {
-    "path": "assets/previews/kitchen_accessories.png",
-    "bytes": 7559,
-    "sha256": "aeab13c7f81be06fe2c4651ad48f8545cb9bb9eb925d56a5431b8491cd8f13b0"
-  },
-  {
-    "path": "assets/previews/kitchen_cabinet.png",
-    "bytes": 4582,
-    "sha256": "d66ca1cb335bca28c7d5ebc093eff895ac1e742c6197d9e177a38a55e411a96a"
-  },
-  {
-    "path": "assets/previews/kitchen_sink.png",
-    "bytes": 4613,
-    "sha256": "eb1a5adcd7a5535f01946e777346ba067a6c47037369f35ef9480df9869c9511"
-  },
-  {
-    "path": "assets/previews/laundry_cabinet.png",
-    "bytes": 6667,
-    "sha256": "9aabd2063de23422f480277c150bd34e1eb483ab165bec1c65f310ea7182fbc3"
-  },
-  {
-    "path": "assets/previews/makeup_vanity.png",
-    "bytes": 65201,
-    "sha256": "80447027c7e7639a39d9dcbeb41d0095fe138494477b3f847d693a705aea359f"
-  },
-  {
-    "path": "assets/previews/media_console.png",
-    "bytes": 62632,
-    "sha256": "ffbda6c30e1ff898c31471d3165aee5e94eba2663a1084d2df4954a46a715e8b"
-  },
-  {
-    "path": "assets/previews/microwave.png",
-    "bytes": 5936,
-    "sha256": "2fed07f012ff5fd02707c6c9d17a7abfe2eb7eaa3b9a9427be38569d5098d347"
-  },
-  {
-    "path": "assets/previews/monitor.png",
-    "bytes": 3680,
-    "sha256": "0929ec45dd17dcbbda6a6fec114c9ff66ca2405611fd75d42808d6576c1a638c"
-  },
-  {
-    "path": "assets/previews/office_chair.png",
-    "bytes": 47559,
-    "sha256": "54978cb470b3b74c2ccbe76499948609134f1371929e49cab895923673ac5510"
-  },
-  {
-    "path": "assets/previews/open_wardrobe.png",
-    "bytes": 5077,
-    "sha256": "e54dc6851a1283fde6a67cfdf54392a0676a4c604ad2a31ebe26e419976e4e20"
-  },
-  {
-    "path": "assets/previews/oven.png",
-    "bytes": 5344,
-    "sha256": "4208123c5fcd3be3f0578e61c5b9d421bf49301d0a9389304d04dbf7d1387931"
-  },
-  {
-    "path": "assets/previews/pendant_lamp.png",
-    "bytes": 3531,
-    "sha256": "5cb95396afdcd7a304d81f271a8de304a8731091f1007953252d0ebda9142e9d"
-  },
-  {
-    "path": "assets/previews/potted_plant.png",
-    "bytes": 82906,
-    "sha256": "60b68f48c78f7134324287314c73c41c86bc4e5709553d784569aa436d707bd6"
-  },
-  {
-    "path": "assets/previews/printer_sideboard.png",
-    "bytes": 53188,
-    "sha256": "e3d7d4f557e4f5c43947f1a211961c35a53c9123a42279735fa41ae59712df7b"
-  },
-  {
-    "path": "assets/previews/r5_table_10.jpg",
-    "bytes": 28729,
-    "sha256": "c30db1cde19d711fc7ff7ff697a4d8c3e9654a4983a463ed9931f2155e11a3da"
-  },
-  {
-    "path": "assets/previews/r5_table_13.jpg",
-    "bytes": 5347,
-    "sha256": "b70909e7f19a40f3af1926b798d154604bc7bd04f8d27f3f1ebec5abef6b0a38"
-  },
-  {
-    "path": "assets/previews/r5_table_2.jpg",
-    "bytes": 6505,
-    "sha256": "0bc789de1ff82dcc87e665830508694dee6b3b8fe5f91d89230243e5d3c351f1"
-  },
-  {
-    "path": "assets/previews/r5_table_3.jpg",
-    "bytes": 39385,
-    "sha256": "723a1fe373b7d73c599fb508b4c74a23bee22a8ea554f9df5f40ad370c852227"
-  },
-  {
-    "path": "assets/previews/r5_table_4.jpg",
-    "bytes": 7260,
-    "sha256": "69a46ffc2ffeeb0971a12e3abe499d2d8a73b33bcd489e144fc52611ffc0cbe1"
-  },
-  {
-    "path": "assets/previews/r5_table_7.jpg",
-    "bytes": 4254,
-    "sha256": "101c0c19b52f299dccc3cd200cf726cc859748569bee50ff46b170f4004da795"
-  },
-  {
-    "path": "assets/previews/r5_table_8.jpg",
-    "bytes": 4068,
-    "sha256": "efa11ba38ec4ccf72779a5df7c3b34253e54ef7e7aedff4e4891c42fab9e2426"
-  },
-  {
-    "path": "assets/previews/radiator.png",
-    "bytes": 6382,
-    "sha256": "3c6c6185d6b82a649f76bdbed6da5c42e95b25a8878e014fd79d77b7d7975297"
-  },
-  {
-    "path": "assets/previews/range_hood.png",
-    "bytes": 44447,
-    "sha256": "861a17ccac9ecb91778e8324dea7cded2eeac419beae3da4420937f21828b927"
-  },
-  {
-    "path": "assets/previews/refrigerator.png",
-    "bytes": 43213,
-    "sha256": "f0701de5fcdf4876d3f4ce7be55e6d84b20703b7a0c0e88f1e09e80346346b95"
-  },
-  {
-    "path": "assets/previews/rug.png",
-    "bytes": 8184,
-    "sha256": "6a92ead7a55722a92385ecedba5370e1d598625b101347fb6cbfc8faa27d0c56"
-  },
-  {
-    "path": "assets/previews/sconce.png",
-    "bytes": 35615,
-    "sha256": "f0736a3d340c18fb62fd9f5d25e6ab69063ad545548b95bb359526172391b39f"
-  },
-  {
-    "path": "assets/previews/shower.png",
-    "bytes": 49536,
-    "sha256": "d21e0830a2a3b713c41dd5604ad379face20925a4c4960cb908aeef3a99675cf"
-  },
-  {
-    "path": "assets/previews/storage_basket.png",
-    "bytes": 16530,
-    "sha256": "3e2d1fb63b69a0e8135fd6cdd872d50ecc2ae9447185cb22a6a6455bc24932a6"
-  },
-  {
-    "path": "assets/previews/tableware.png",
-    "bytes": 72286,
-    "sha256": "5afa261be8d860afcc8da2eb233e2cba78ebd69ddf0079e6327e2bb0ceb244cc"
-  },
-  {
-    "path": "assets/previews/tall_cabinet.png",
-    "bytes": 4040,
-    "sha256": "3ab05dd8b10fb55295991d0818423fd00edd1804ed26dee489b49ce3d6786ca8"
-  },
-  {
-    "path": "assets/previews/toilet.png",
-    "bytes": 71246,
-    "sha256": "20b21c129bf296411d6a1e549631f92ea0efdadc1e49b5a82de70ba7b3ba8458"
-  },
-  {
-    "path": "assets/previews/towel.png",
-    "bytes": 69800,
-    "sha256": "be3f0ffe9493379ade0db65ce633d896702ae9286c5a22800869e9f27338de15"
-  },
-  {
-    "path": "assets/previews/vanity_desk.png",
-    "bytes": 8017,
-    "sha256": "3ef7fe8711b3692f43c97353c445dd1784f62bcf39e2c630136812cc2fc24a08"
-  },
-  {
-    "path": "assets/previews/wall_art.png",
-    "bytes": 9846,
-    "sha256": "d759dbd2b2ca17181d59b18e9135e9ef82add8b8629ca41bf638e25e1d45be98"
-  },
-  {
-    "path": "assets/previews/wall_kitchen_cabinet.png",
-    "bytes": 6667,
-    "sha256": "9aabd2063de23422f480277c150bd34e1eb483ab165bec1c65f310ea7182fbc3"
-  },
-  {
-    "path": "assets/previews/wardrobe.png",
-    "bytes": 4878,
-    "sha256": "20a767be9c080ec4c16de6acd0784db7557721cc35d87f937ecddda13aa5ec4f"
-  },
-  {
-    "path": "assets/previews/washing_machine.png",
-    "bytes": 46824,
-    "sha256": "177bd5b35aec178768d262d5ac1ddc863f53c811165b730cfa3e2314478f3694"
   },
   {
     "path": "data/build_report.json",
@@ -736,8 +41,8 @@
   },
   {
     "path": "data/electrical_points.json",
-    "bytes": 26926,
-    "sha256": "27f4a4706709269509e2707515f57cb0e7debb8fd41802ad4ba560f75063a73b"
+    "bytes": 35342,
+    "sha256": "4177ab180a94e9d0c87406bf3f5640596af966a9dcf8a54f8f0525602f7c3e54"
   },
   {
     "path": "data/extracted_walls.json",
@@ -746,8 +51,8 @@
   },
   {
     "path": "data/gallery_views.json",
-    "bytes": 3596,
-    "sha256": "84a34ba51f4a38cf0e43c14ec05ebe859d5fad1a617d87449a96b4ee018720ec"
+    "bytes": 3688,
+    "sha256": "37a9669be714cfe1e85d2877b8ca980510d4c372efee1fde70555ca6572e9487"
   },
   {
     "path": "data/import_audit.json",
@@ -776,23 +81,23 @@
   },
   {
     "path": "data/openings_schedule.json",
-    "bytes": 17218,
-    "sha256": "c7d85f6be8c415faec19fd6c2a93f094eeb36a421abacceeee7536f42ce47883"
+    "bytes": 17301,
+    "sha256": "67cddb3ae641a735c8598758e03f460d67cf94f19e6aa2bfc0ed1b5ba9316422"
   },
   {
     "path": "data/placements.json",
-    "bytes": 140017,
-    "sha256": "557ed62d4f082e854340825c152afb1c8206426707d4a675d0bcfc042871a86e"
+    "bytes": 160582,
+    "sha256": "5455cd80f591403d510b6b09e996e4e44f122c71ac20cc70827314299bf9d681"
   },
   {
     "path": "data/plumbing_fixture_points.json",
-    "bytes": 2179,
-    "sha256": "e61041fc72f2f5ff6d3f257057c118f2dd131947c41bd7ee50f40a13f182edef"
+    "bytes": 2180,
+    "sha256": "e8ccfd3b7285ee47546b2ac0909e95b16f7a929438b9bdfbb4e89a75650e384d"
   },
   {
     "path": "data/project.json",
-    "bytes": 1495,
-    "sha256": "1468966bac1642f9c108d264b71e8f7fce91ef821ccac240ebbfe50050a78e5f"
+    "bytes": 1971,
+    "sha256": "130fc808b9cac561c0c0575b3acc4258afc528d3e4ba6e0ce140f177bfc53330"
   },
   {
     "path": "data/revision10_browser_verification.json",
@@ -908,11 +213,6 @@
     "path": "data/revision16_verification.json",
     "bytes": 1141,
     "sha256": "980acc1a100d9ecce533017dfb98cba8875dc9cbfc6b443e98df29ec6075c3bc"
-  },
-  {
-    "path": "data/revision16_views_audit.png",
-    "bytes": 881901,
-    "sha256": "99a8b0cc7212444a069d910f579945bd4ea5861c047f3ab8a2cb0dd85673a0b7"
   },
   {
     "path": "data/revision17_report.json",
@@ -1050,6 +350,26 @@
     "sha256": "62cc45abc92cf1c04c68d5e160ce11a547661eb32fd117d64efd9e47e97060d1"
   },
   {
+    "path": "data/revision31_report.json",
+    "bytes": 16014,
+    "sha256": "0bada7fa237835b6b10222c901ff205108bd530af97cc79c8eaa393e00184133"
+  },
+  {
+    "path": "data/revision31_verification.json",
+    "bytes": 671,
+    "sha256": "389432187cdd7910dc353b43b61c1e8fc103cc61ded5ff0430ddfe9c1f241fa0"
+  },
+  {
+    "path": "data/revision32_report.json",
+    "bytes": 5312,
+    "sha256": "5e34c634e9f1958441f71c2bf937597fba23671e9fc526b78b4f7fa4c14eb9bd"
+  },
+  {
+    "path": "data/revision32_verification.json",
+    "bytes": 473,
+    "sha256": "baf8781656aeb9272ca840cf112aac9414a7bbd499704c50bcd307a7b8763896"
+  },
+  {
     "path": "data/revision3_report.json",
     "bytes": 67793,
     "sha256": "71eb888ba9989079f00fa2ffae5fc2d9c6f5727e75e3737fb34857d49033b7a8"
@@ -1083,6 +403,11 @@
     "path": "data/revision5_verification.json",
     "bytes": 645,
     "sha256": "871298234b48c1b48d9cf9232c14c2dcea280d5f87f1a535d308ed34012684e2"
+  },
+  {
+    "path": "data/revision64_vectors.json",
+    "bytes": 3669,
+    "sha256": "d5cf73146351c4bb79113f3708d8608a2db780967afc6e6aa5967f87919afa17"
   },
   {
     "path": "data/revision6_browser_verification.json",
@@ -1146,13 +471,18 @@
   },
   {
     "path": "data/room_schedule.json",
-    "bytes": 3684,
-    "sha256": "bf91404044ee68da18ff651b1549fae650c16527e880f72f112e06c18a7b2520"
+    "bytes": 4596,
+    "sha256": "021c8b86f0b98eda81eeb0d0dced7aa90f86b34d9912c4d436ea6ad1b97ce01b"
   },
   {
     "path": "data/selected_assets.json",
     "bytes": 876680,
     "sha256": "54de768eb27146a9a0db9d0226a8867780186ab77a3eb70939550426e98ef214"
+  },
+  {
+    "path": "data/stair_profile.json",
+    "bytes": 5438,
+    "sha256": "55ea47a6911c740e8f24d9e419af360932ece0073b06fa09ed08f1e59289b045"
   },
   {
     "path": "data/verification.json",
@@ -1166,143 +496,78 @@
   },
   {
     "path": "exports/Electrical_Points_Floor_1.svg",
-    "bytes": 21474,
-    "sha256": "385faf942714c48c1d3bd2c7324def4a207617c2a099c41d63f61db0a95f5500"
+    "bytes": 25304,
+    "sha256": "8eae3219c4bd197d19ec2a135cea80700f1ee91f725d55872ab39bed059c785e"
   },
   {
     "path": "exports/Electrical_Points_Floor_2.svg",
-    "bytes": 21968,
-    "sha256": "a6608e491f434f020da51ac11322fc36c4ec351ba1d202c650a929bbb82023ba"
-  },
-  {
-    "path": "exports/revision10_replacements.glb",
-    "bytes": 504664,
-    "sha256": "647128e04a8ef2646dec3d2eec55092b8b30516003981122293b3c7845b9144a"
-  },
-  {
-    "path": "exports/revision11_replacements.glb",
-    "bytes": 14549112,
-    "sha256": "c6d7523bc685ad0f25213a08ebc4444adae4d4945f9c3c03942c4ae755a9ba3f"
-  },
-  {
-    "path": "exports/revision12_replacements.glb",
-    "bytes": 15582068,
-    "sha256": "c5ca322162b566f91c51cbccacd50d733873d39652215d7fabb4a4852ab866fa"
-  },
-  {
-    "path": "exports/revision13_replacements.glb",
-    "bytes": 4439064,
-    "sha256": "0dc865d69002824e7f3db9a78f870a25c863d9d7005615dc60e24ab564542c3f"
-  },
-  {
-    "path": "exports/revision14_replacements.glb",
-    "bytes": 2994140,
-    "sha256": "8f8a513481adfc7b20c653d1464fd4e77f20c1f515c9d084dcbdd74468d54d29"
-  },
-  {
-    "path": "exports/revision15_replacements.glb",
-    "bytes": 76716,
-    "sha256": "fd8497a04956c3b4e40c525bcfd5effa56aa5c97130fce267f2ada68b40d15e3"
-  },
-  {
-    "path": "exports/revision16_floor1.glb",
-    "bytes": 3602236,
-    "sha256": "c5e4975596ba59b88741d6a3d8bd1cad07b36eb0d9e0f6d89c20673f0ddce6f2"
-  },
-  {
-    "path": "exports/revision16_floor2.glb",
-    "bytes": 615300,
-    "sha256": "48341eb32b7d5ce919eca8edaadbb0959e384be2bac27870923a2ee5331d425d"
-  },
-  {
-    "path": "exports/revision18_floor1.glb",
-    "bytes": 32135456,
-    "sha256": "2f69ead88174d7ee4092145b96267e6d34c3aee1fa46490cb84451dab67e0f93"
-  },
-  {
-    "path": "exports/revision18_floor2.glb",
-    "bytes": 2942068,
-    "sha256": "5bb88b7f3b50ceb0ba873bcb0df2c9bdcce5ef46f4cf63695e79051463093076"
-  },
-  {
-    "path": "exports/revision5_replacements.glb",
-    "bytes": 11514148,
-    "sha256": "76d828ac5130873973b15260379923f039abd2e5bac2f2f0cf329765ee49b4a1"
-  },
-  {
-    "path": "exports/revision7_replacements.glb",
-    "bytes": 27226036,
-    "sha256": "afd6447d59fd5b39315f045d7c5bf319acedffea804718e906e96dfa172ad060"
-  },
-  {
-    "path": "exports/revision8_replacements.glb",
-    "bytes": 540744,
-    "sha256": "68bd7da3a7b5d1b3cbf3f16ee474cd64b9210bdaa588ddbf76a7b7027b0c9135"
-  },
-  {
-    "path": "exports/revision9_replacements.glb",
-    "bytes": 2970580,
-    "sha256": "c109dd6227a622b789c7a4349e5961ef58bb61654d69d1b434f527afead5c2a1"
+    "bytes": 29380,
+    "sha256": "abdbd85c784b6f413983250c15e492202aaa1cfcccf0652b545f34df770c3fa2"
   },
   {
     "path": "previews/Bedroom.png",
-    "bytes": 1903185,
-    "sha256": "4f8263975e698b4a95793a960e70086e94bb9991b2761645c4a78d2df4f495ba"
+    "bytes": 1116123,
+    "sha256": "cb12a8cab11196caf9813b29824dccc897cb29cfb5fc34f519df202fd471225d"
   },
   {
     "path": "previews/Bedroom_Desk.png",
-    "bytes": 1964433,
-    "sha256": "53db19c552ad66b36926d7604c9c2a2bae797911a09cff431322aa2e9bf11b2a"
+    "bytes": 1960202,
+    "sha256": "d30a451783993fd4141897fba281d00dad4080724ff4e90754c14d691c8a0bf9"
   },
   {
     "path": "previews/Bedroom_TV.png",
-    "bytes": 1815330,
-    "sha256": "826b81b6e64e2caf415f7c3da69567140da3d1086286716e55370c241e015a24"
+    "bytes": 1834364,
+    "sha256": "5b94915c9f760d67052c3e047fba8978370c359cc291b402e753815f8fc873fa"
   },
   {
     "path": "previews/Child.png",
-    "bytes": 2042967,
-    "sha256": "8190c9e87347ef363572197f2ec4ea66eef83c42b9376132365c2c24028baca6"
+    "bytes": 1956688,
+    "sha256": "77f291743ce4d75aead2a0ca7b45196080ee8fb5193dc87a8e85c0d32a78ce28"
   },
   {
     "path": "previews/Child_Desk.png",
-    "bytes": 1879334,
-    "sha256": "0331dd06534e805cc54fe55447cf16c4f10d6011600d34025f02b4e9d53959ec"
+    "bytes": 1818232,
+    "sha256": "24fe922b804447057e5d54270dd096f0b15afe38f6b4f92cd7b3da161be255b1"
   },
   {
     "path": "previews/Child_Storage.png",
-    "bytes": 1780203,
-    "sha256": "0156fb981f00dfe6940addd54615408c5bc112510a860d84b7650c26281df9dc"
+    "bytes": 1743883,
+    "sha256": "47a8dcfa73dce249a2fdf58c0b5ed398bac890b73fcf8b6a18c1faf35caeaf59"
   },
   {
     "path": "previews/Entry.png",
-    "bytes": 1665318,
-    "sha256": "b33e218b1e6d69d1749247eb4ac78dfc97079154c5ff7734b34748c4238672ad"
+    "bytes": 1711215,
+    "sha256": "27ff0a6ae92ac837c33f8fd7006e4acbb37fce6df9d619f43546bfce66a3dd10"
   },
   {
     "path": "previews/Entry_Reverse.png",
-    "bytes": 1663181,
-    "sha256": "891ad460663dc86a904c7dd15e9d1cc5da2cf0e72850b1358bcfae4d957b4d5e"
+    "bytes": 1703227,
+    "sha256": "866946ae3b8d9b27f498dd348a0d1904a42a3bb2dc1c5a54cdb9431e5885d662"
   },
   {
     "path": "previews/Exterior_Balcony.png",
-    "bytes": 1778285,
-    "sha256": "1ad2c640e87baf7804bef818a2303d32a182b6b5cb65f30423d946ce93d64f8b"
+    "bytes": 1777501,
+    "sha256": "b522ffaedfe6dc64a11842872df600c67da46e54fe1fe1a0fd8c80e2bba06e80"
   },
   {
     "path": "previews/Exterior_Detail.png",
-    "bytes": 1639371,
-    "sha256": "b7e8f12b21bddd767ee474bc0095bb1d484c864cace9471ec0081c9ab738ff2c"
+    "bytes": 1575095,
+    "sha256": "76a0c642a9cfb523735c02ece2622c6374f58bfb4e01f970c7d94bd6336b02d1"
   },
   {
     "path": "previews/Exterior_Entry.png",
-    "bytes": 1736335,
-    "sha256": "0741f9557f3ade7db5227ec924bed6bf4c240ee73a7ee0decd58d67307e64682"
+    "bytes": 1734763,
+    "sha256": "060632289def75d0224e5af7c87ce6fe91df5f3ccc263616bd658483ea8b4e65"
+  },
+  {
+    "path": "previews/Exterior_Terrace.png",
+    "bytes": 1570791,
+    "sha256": "339a68aa0f4096102ca46dcb6009b8c48bda0cad76dd42b0b2290fa398c13511"
   },
   {
     "path": "previews/Ground_Hall.png",
-    "bytes": 1665140,
-    "sha256": "f415d582c9b6d3546ffe3ca2ac5535a5bee695f6e25472c64bfe1d1b46eecb17"
+    "bytes": 1634669,
+    "sha256": "4408d807d1b39b79375110e1f0d9e133a238a2f102e3cd3b6ddf8a6c09eeecbc"
   },
   {
     "path": "previews/Ground_Hall_Reverse.png",
@@ -1311,23 +576,23 @@
   },
   {
     "path": "previews/Ground_Plan.png",
-    "bytes": 1539856,
-    "sha256": "671da0e27ecf4f211f9530e7da263a0683d0ac33f439a4e8740febb4c8534ff8"
+    "bytes": 1518716,
+    "sha256": "a2d90de72038eab6cb1d6351b28144f3507ccedb81bfae94dbfef5151be29565"
   },
   {
     "path": "previews/Ground_Shower.png",
-    "bytes": 1546471,
-    "sha256": "6a8ca61a212f5732335730e89d0ab25a92b261ad38e5f1b67c2d4de8caeddd3c"
+    "bytes": 1595736,
+    "sha256": "07f49a9f9d3058d8f20a35a22b8c4d43cb78c80b24badabf4fd9ab714b2deddc"
   },
   {
     "path": "previews/Ground_Shower_Reverse.png",
-    "bytes": 1541031,
-    "sha256": "3327864c3550f893eb78289c7732e5c35f8a55da39e9ea1b810f5d7842e53182"
+    "bytes": 1769571,
+    "sha256": "4a52ce7342dbece49640552c05b4ecaa439b307b1bff87b58059363693a85569"
   },
   {
     "path": "previews/Kitchen.png",
-    "bytes": 1804562,
-    "sha256": "6a1cc774fe309793a205a2e7c6cb75be26360554b7ec770a2fcf252ba065a75e"
+    "bytes": 1788489,
+    "sha256": "b14eb217906f45adf39fa9eaf4f33907a1611168700866fd1ba0a81f1f6e2b7f"
   },
   {
     "path": "previews/Kitchen_Hood.png",
@@ -1340,24 +605,19 @@
     "sha256": "c51277c15107cba596c17f245361c253e2e2cbe68c2db5e33a1c389367535268"
   },
   {
-    "path": "previews/Kitchen_Pantry_Open.png",
-    "bytes": 1783245,
-    "sha256": "582a7af786573f444053872e0780a32a0d4b8e84e8ca93358a6045cf09d97e13"
-  },
-  {
     "path": "previews/Kitchen_Reverse.png",
-    "bytes": 1647784,
-    "sha256": "059ab5f762e190e62cf5e1540a5ff521e11e601c91b407a8639bd71c5453ffa6"
+    "bytes": 1646186,
+    "sha256": "779dd58a283419fe44ddfe9e0c70571ab2db7c13986c9b374daf5213feeb1a03"
   },
   {
     "path": "previews/Laundry.png",
-    "bytes": 1640619,
-    "sha256": "84e02586cd401b3e5915e5d9debb8d707a9b33ba6d9900691ab1f97505c4efbc"
+    "bytes": 1686088,
+    "sha256": "02d89bdc41a1f05282fc5e90755c3e5f1b89f7549ea6bc8514daad3d9671026f"
   },
   {
     "path": "previews/Laundry_Reverse.png",
-    "bytes": 1711203,
-    "sha256": "94d0c602d36bf381e9da070a85eb36530266118b7f4a15c6449e349b125a162f"
+    "bytes": 1639884,
+    "sha256": "1138da37e70e55daa139feeca92156735e26c88be25c1e6817fee35f9da80de2"
   },
   {
     "path": "previews/Laundry_Storage.png",
@@ -1366,98 +626,88 @@
   },
   {
     "path": "previews/Living.png",
-    "bytes": 2014828,
-    "sha256": "ac8f4e1cb900cc850d295ddbd789c8a7736a016f4ad945c10543079c2a9ba852"
+    "bytes": 1990047,
+    "sha256": "5de07ce611d93d30d86ec265118edf22f251f5d4a8bd2bdd34f186a3fa7b76d0"
   },
   {
     "path": "previews/Living_Dining.png",
-    "bytes": 1883676,
-    "sha256": "4fb5600b3c56d382364f15e2c494f67b3f4443f758c3916529654f604b02f436"
+    "bytes": 1880859,
+    "sha256": "38c40c12ac4aaa53c0caafabaca61ef5abef08eb91c6c356a6577aef04ddcb30"
+  },
+  {
+    "path": "previews/Living_Folded.png",
+    "bytes": 1869732,
+    "sha256": "caee440d1081e616570d61ca9ffa09b9d4c1b260608ef3bce075ee5256f73ec5"
+  },
+  {
+    "path": "previews/Living_Guests.png",
+    "bytes": 1884073,
+    "sha256": "4d5604b290904930668ae79e6c427d59c43ebbbec3c8d53beb1aae65f2826d3f"
   },
   {
     "path": "previews/Living_TV.png",
-    "bytes": 1579718,
-    "sha256": "baecade0b612e969b7f8959262e83a6a3aaae6d237c2a89db6153fbe50a12041"
+    "bytes": 1632128,
+    "sha256": "5b3e21d5bb25400cf512a0bb3467a4a3a51319bfc9159aca4155ef3fa703fcec"
   },
   {
     "path": "previews/Office.png",
-    "bytes": 1998011,
-    "sha256": "4a60ecc7d1a938d24fd834fea044aa0a448b408b6c1a52a5eccf9fc2a5d9bfba"
+    "bytes": 1754854,
+    "sha256": "e02c54b12db08f0e9452472103360af30a0dc3269971398c4792d42c336125fe"
   },
   {
     "path": "previews/Office_Reverse.png",
-    "bytes": 1725516,
-    "sha256": "9e81af849ee9e5ea9d6a76da50e814df90fd9ee995ba3c38c59ba6278033ff99"
+    "bytes": 1863160,
+    "sha256": "b4e0d124edb911f94db3d9ed6f9b5fb87172865666bca4bafd6bf46a29b2f816"
   },
   {
     "path": "previews/Stair_Entry.png",
-    "bytes": 1672946,
-    "sha256": "13125dbde910d82287322df021a58e376f257b09205375ebc0f1326fd4acdcc7"
+    "bytes": 1656121,
+    "sha256": "efefa54cb391edae6e212877cd13bf7d5c4e8292c0a4fec11a377689d244fd6a"
   },
   {
     "path": "previews/Stair_Storage.png",
-    "bytes": 1666009,
-    "sha256": "00f77b452b161383743d0feb2ebcb4808d6e4a88cec11e112f44a3f7bbee61a0"
+    "bytes": 1700410,
+    "sha256": "1c20ea759b71f3cc3ffb2b7a2a4cff05d3ef6ece24b5289ac6a0ea86ba37bee0"
   },
   {
     "path": "previews/Stair_Top.png",
-    "bytes": 1537942,
-    "sha256": "98efbb9459b49308eedc80491b42cd6361fa59d98df9238f3a0f5fd377062f8b"
+    "bytes": 1590058,
+    "sha256": "f1eafef9daaaa8b94792d3dbbefa51bac0d3b3b02bd5a26f06a49c0190b818e1"
   },
   {
     "path": "previews/Upper_Bath.png",
-    "bytes": 1661929,
-    "sha256": "e26fa8ed15f956800c662d3b54837f07d4193b7dfa936d7f5fccb4774be664a3"
+    "bytes": 1681008,
+    "sha256": "812023a78aaaa2ac2f86771961ca39153a2c58b4f1c11c1370a08f6ce0633644"
   },
   {
     "path": "previews/Upper_Bath_Reverse.png",
-    "bytes": 1726488,
-    "sha256": "f1615ad47ca1784f47a86b8ff70d585744f4dbd4d6ef299a10a8668287d560e6"
+    "bytes": 1686809,
+    "sha256": "acf355922cc64238174c2d1f37af4980d5e925ce8b9f1a47163aecffb46c5622"
   },
   {
     "path": "previews/Upper_Hall.png",
-    "bytes": 1635853,
-    "sha256": "911fb74c08dcb87c5f3ea0041bd3f9b0bdd136bb4245e8978f1c9c83c2d635e5"
+    "bytes": 1609129,
+    "sha256": "45da6ea5bfd731442b2a4bd15b3071aabb9f66af29b3818465e839e2479beeec"
   },
   {
     "path": "previews/Upper_Hall_Reverse.png",
-    "bytes": 1495853,
-    "sha256": "c60632eb9a25a1b8cd8c04845850ae66998bd5d2bc35655f52326147cb3afa41"
+    "bytes": 1632413,
+    "sha256": "9f15718f30fe82b3ec58f776ebcf593cea874594db60d2a2ef5c701afedd9fe2"
   },
   {
     "path": "previews/Upper_Plan.png",
-    "bytes": 1602202,
-    "sha256": "91337cbeb0c449b7100c3b6fe53366f3b505e251a000ab4fe20b8b70cdc9848f"
+    "bytes": 1569649,
+    "sha256": "a8930391027beefa185692c690aa932dfd29b6da73f954c750b076cb3aa0eb98"
   },
   {
     "path": "previews/Wardrobe.png",
-    "bytes": 1649457,
-    "sha256": "230c7276796e0796105c60f3626168a70fd9d396368c8f584feaace56f2250a4"
+    "bytes": 1055778,
+    "sha256": "d6e7dd8bc0d586800be33ff76d211da88193dd84c0bfe100fe53bf818b1169b8"
   },
   {
     "path": "previews/Wardrobe_Reverse.png",
-    "bytes": 1780571,
-    "sha256": "290f5f49a24b38a4e2fc6d6c715f3adfc59caccccb40ba5252fa07e77158651c"
-  },
-  {
-    "path": "previews/r7_draft/Kitchen_Reverse.png",
-    "bytes": 652618,
-    "sha256": "a6d732b79ab4adff6e254260bde04bc4e4cbce9df899d39198403c151f0cc733"
-  },
-  {
-    "path": "previews/r7_draft/Laundry.png",
-    "bytes": 651314,
-    "sha256": "7d2b4d52d0ba8cc306ae67c63389e2ff0299a99075be5348098467a6fb070f2f"
-  },
-  {
-    "path": "previews/r7_draft/Laundry_Reverse.png",
-    "bytes": 695310,
-    "sha256": "c16a5cfc996d840bec3543310fc551874a69b31e71478affc2f4ccec2de812f8"
-  },
-  {
-    "path": "previews/r7_draft/Living_TV.png",
-    "bytes": 644314,
-    "sha256": "b82a9d2f82ebf98d0d3f6746ed96f0ea5c02292dae049c9a48eaccc1ffe811a7"
+    "bytes": 1307875,
+    "sha256": "5ad1f7e526af364a5b39baf9c33dc894313b4fa706216e9807404499e3e222a2"
   },
   {
     "path": "scripts/audit_revision7.py",
@@ -1631,8 +881,83 @@
   },
   {
     "path": "scripts/implement_revision30_exterior.py",
-    "bytes": 13788,
-    "sha256": "27767cc8bed55d8c27713479515ef2a25bc63daff98618d0d292a4f5402334ae"
+    "bytes": 13503,
+    "sha256": "932b0d13b303c3fc3d49811337c7ac8d9f1cfc21fcfb69da0db4e9f58a3b8a1f"
+  },
+  {
+    "path": "scripts/implement_revision31_electrical.py",
+    "bytes": 14176,
+    "sha256": "296aa78323ba506b35d83dece4bbe6f3ec3689d153738dae40647db4cb4b7d4a"
+  },
+  {
+    "path": "scripts/implement_revision32_electrical_feedback.py",
+    "bytes": 6825,
+    "sha256": "6edd36ea5b610358ad4b8d32ff587e47b77e213faa414590c8024d619d3f7b7d"
+  },
+  {
+    "path": "scripts/implement_revision33_outlet_positions.py",
+    "bytes": 3768,
+    "sha256": "c0bd34ac8429d4f8c4d2541dffd404ca5e682991e6b2beed93cf1b8b69badb07"
+  },
+  {
+    "path": "scripts/implement_revision34_first_package.py",
+    "bytes": 7459,
+    "sha256": "b2a9949c32a1dca844a9ebef87c7f2f20ab81eb39f0afb2d43f0c1146f061696"
+  },
+  {
+    "path": "scripts/implement_revision35_library_fittings.py",
+    "bytes": 6868,
+    "sha256": "2ac7b7cbd93b10bec592f9e523b3826f72ab9af47d5b7bd680746d1b229643d2"
+  },
+  {
+    "path": "scripts/implement_revision36_stair_lighting.py",
+    "bytes": 3890,
+    "sha256": "eb82479a0738097b6433fedf8f0f5a3ca0f40cd85e976b5dd2ac8b0ff0d9f180"
+  },
+  {
+    "path": "scripts/implement_revision37_upper_bath_fittings.py",
+    "bytes": 3687,
+    "sha256": "0ec9ec8b83a1d032c04671382144a140e54c270c2d3007321e4785caf81f070d"
+  },
+  {
+    "path": "scripts/implement_revision38_bath_grooming_outlet.py",
+    "bytes": 2927,
+    "sha256": "0e3aaaae150d24f2f683901a0c693e0fbf9cca08a96b37b87acabd865d85e4ef"
+  },
+  {
+    "path": "scripts/implement_revision39_exterior_bedroom.py",
+    "bytes": 7552,
+    "sha256": "a1528e6dab832c994ed0888a170582c2501046468ba64b499f8f9af0f135b264"
+  },
+  {
+    "path": "scripts/implement_revision40_shower_sconce.py",
+    "bytes": 4303,
+    "sha256": "758ac57dcba86c57134646a91a513914dbe6ca25ef5d1b13d3ac0e5204803ed1"
+  },
+  {
+    "path": "scripts/implement_revision41_panel_office_baths.py",
+    "bytes": 6830,
+    "sha256": "94ee110624d019fd75f511fc93bdcc8bf0958155918afb2f380a94ff6c1f7d6e"
+  },
+  {
+    "path": "scripts/implement_revision42_office_side_walls.py",
+    "bytes": 3395,
+    "sha256": "e2d34e5c4a57119fb91b5d144401edf6f4835edaa18ef4d9b939b234274a2320"
+  },
+  {
+    "path": "scripts/implement_revision43_office_outlet_alignment.py",
+    "bytes": 3467,
+    "sha256": "bf07c14916e852c908769e859f21ac50a7fd0b3fc5ddfb9ca789cb2c3b552d56"
+  },
+  {
+    "path": "scripts/implement_revision44_home.py",
+    "bytes": 17014,
+    "sha256": "7bf60f48a14d3db461e93a321837beda6cc8c3307b6775e6539ffc4fede4203a"
+  },
+  {
+    "path": "scripts/implement_revision45_services.py",
+    "bytes": 17126,
+    "sha256": "c5905fa28f5780197e35fc4999140f45f28ed74644a0409be2f5414d808a40c7"
   },
   {
     "path": "scripts/inspect_revision12.py",
@@ -1856,8 +1181,8 @@
   },
   {
     "path": "scripts/render_library.py",
-    "bytes": 7096,
-    "sha256": "aeab7714115d44d8c657f05bda990917bc1651ea3b4c19ca9a0b66302d2ef72d"
+    "bytes": 10630,
+    "sha256": "dfcbde9a6eaee189a06bc0278be5c7a99ac9f50be78b4c2e46ae2758f70764dd"
   },
   {
     "path": "scripts/render_revision11_storage.py",
@@ -1886,8 +1211,8 @@
   },
   {
     "path": "scripts/render_revision30_exterior.py",
-    "bytes": 1842,
-    "sha256": "1d226196f7fcd0f360d87b1bd2fdbe0b9f605471aad669240b17dfe6cff67c66"
+    "bytes": 2206,
+    "sha256": "f02f285147bee2a49802b5b1d957f9a4f77e156ca6ece92352816b1a0fd83536"
   },
   {
     "path": "scripts/render_revision7_draft.py",
@@ -1928,6 +1253,96 @@
     "path": "scripts/revision14_walnut_finish.py",
     "bytes": 1146,
     "sha256": "0650bbcb85e83467dee288685ae5484411455b712a81df0aadc0e2434f948953"
+  },
+  {
+    "path": "scripts/revision46_lighting.py",
+    "bytes": 4091,
+    "sha256": "9f61ea3875b81927f8c3d6895dd3d275f6fddc7edc3dedc48274c1b7af16425a"
+  },
+  {
+    "path": "scripts/revision47_entry.py",
+    "bytes": 11568,
+    "sha256": "41a9b8b0299fb4a1e1e3e6f0b039ab88e3132e784d8487c30cbbe28dec3dc55d"
+  },
+  {
+    "path": "scripts/revision48_electrical.py",
+    "bytes": 14076,
+    "sha256": "bfe6f83d0934d7be8592a4e93910e7fac730a95d5e68c43d8e9c2d468dc67799"
+  },
+  {
+    "path": "scripts/revision49_bathrooms.py",
+    "bytes": 15148,
+    "sha256": "c1ccc086ad9186742642d6c55eb3bd25edc947c6e61957bb7edef47c8929d970"
+  },
+  {
+    "path": "scripts/revision51_kitchen.py",
+    "bytes": 6682,
+    "sha256": "d512d72645c72df45dee9af64dfa5324f238c0fc465896190d97716c570fc4ac"
+  },
+  {
+    "path": "scripts/revision52_peninsula.py",
+    "bytes": 15959,
+    "sha256": "443942179b2af5bc517068bc71afcc3324548cec2b0746fba8b23a6672482d23"
+  },
+  {
+    "path": "scripts/revision53_tables.py",
+    "bytes": 9883,
+    "sha256": "573c97ee9352b59146a8c703fe87a8631b0170d848bf2ae774287b96701ed31a"
+  },
+  {
+    "path": "scripts/revision54_tables.py",
+    "bytes": 11531,
+    "sha256": "90db982ed68dc686938877dd96805ca8761f9f991f56d84ae4134f2a369d62e6"
+  },
+  {
+    "path": "scripts/revision55_office.py",
+    "bytes": 11050,
+    "sha256": "ea7b68a3565d17282d4350cc5a8350fe33e1a280cd3e211176034d7885bada92"
+  },
+  {
+    "path": "scripts/revision56_utility.py",
+    "bytes": 11978,
+    "sha256": "1239d4b978de5e4cb5393bf5c3145e1d3f81eb02dd8d6fe065848a2f692b2f68"
+  },
+  {
+    "path": "scripts/revision57_utility.py",
+    "bytes": 11376,
+    "sha256": "adab8f84d9838605957cc2d80518ac14028802435224cfc40b44abcb3883f9e3"
+  },
+  {
+    "path": "scripts/revision58_rooms.py",
+    "bytes": 13460,
+    "sha256": "38d714030b6890087c4edb3121f367b43612f43df70c68df9d1727ab92d057b2"
+  },
+  {
+    "path": "scripts/revision59_glazing.py",
+    "bytes": 12981,
+    "sha256": "04814bf96acb1b32064299508737edb964d9fc6ba8aadf98203ccf9b219f6774"
+  },
+  {
+    "path": "scripts/revision60_exterior.py",
+    "bytes": 13744,
+    "sha256": "a6354d438fa6842dad4be6394d84f985bc38463cf8a7f7b6fa2daf1631c4eee3"
+  },
+  {
+    "path": "scripts/revision61_stairs.py",
+    "bytes": 10495,
+    "sha256": "11115de6365c6eaf18c4f9e0c32fd9063f70b69c89400bd7b97d6fedc92db9e1"
+  },
+  {
+    "path": "scripts/revision62_facades.py",
+    "bytes": 17462,
+    "sha256": "a029a76b2330651308740305dbef23dbccc49898d6bc18501894bc145f61142c"
+  },
+  {
+    "path": "scripts/revision63_roof_zones.py",
+    "bytes": 12987,
+    "sha256": "56f4c1417a3b999579883b984aaac6e10b1aec2256517ea82c2de73ec94b0e93"
+  },
+  {
+    "path": "scripts/revision64_vector_fit.py",
+    "bytes": 13537,
+    "sha256": "d22fca60ac6c0a23fefc1427319a0bf5e2347de0a556a66401f40572c64ff14e"
   },
   {
     "path": "scripts/turn_child_wardrobe_front.py",
@@ -2098,16 +1513,6 @@
     "path": "scripts/verify_revision9_delivery.py",
     "bytes": 1330,
     "sha256": "e6ba3c7e5f147853b072e731411fd24ea3e61a94536c4c7ec095665443b1063e"
-  },
-  {
-    "path": "source/House_Intermediate.blend",
-    "bytes": 19680764,
-    "sha256": "f4757b13c33446510b43b3fd43e02362d00d04f6bb4bc804a1455d85a06b2564"
-  },
-  {
-    "path": "source/House_Library_Revision2.blend",
-    "bytes": 327350875,
-    "sha256": "761d794b16f1d801a2a4f346b6d8501297062f686641fa0d6945b1665efedfbc"
   },
   {
     "path": "source/revision15_placements.json",
