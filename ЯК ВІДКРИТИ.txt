@@ -1,1 +1,1 @@
-Запустіть Update_House.cmd у новому клоні. Почніть зі START_HERE_UK.md. Для перегляду — Відкрити 3D.html. Для редагування — Відкрити Blender.cmd. Git-інструкція — GIT_WORKFLOW_UK.md. Чинна модель — редакція 64.
+Для встановлення з нуля запустіть Setup_House.cmd в окремій папці. Для оновлення наявної копії запустіть Update_House.cmd. Для перегляду відкрийте Відкрити 3D.html. Для редагування відкрийте у Blender файл House_Library_Design/House_Library_Design.blend. Докладніше у GIT_WORKFLOW_UK.md.

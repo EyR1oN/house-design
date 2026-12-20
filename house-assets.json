@@ -1,5 +1,23 @@
 {
   "files": {
+    "Design_Research/concept-four-options.png": {
+      "archive": "library-01.zip",
+      "sha256": "1e0959b259b24f2ce3b6e4b5ea2eaaa0aa6db914681a1cb9e95b2c7bbc8f6acf",
+      "size": 2015739,
+      "tag": "house-assets-r64"
+    },
+    "Design_Research/concept-wall-table.png": {
+      "archive": "library-01.zip",
+      "sha256": "8712d55c4ca56cbf384f3e52dd15fe2dc2ddbc60e39bead53f265989631a3c4b",
+      "size": 1918006,
+      "tag": "house-assets-r64"
+    },
+    "Design_Research/kitchen-storage-check.png": {
+      "archive": "library-01.zip",
+      "sha256": "71d5f6e97e81b1f2ff9091662fea78581ca57de894f6f1e59a0997bb8d68d8cf",
+      "size": 49451,
+      "tag": "house-assets-r64"
+    },
     "House_Browser_Viewer/House_Floor_1.glb": {
       "archive": "house_floor_1-01.zip",
       "sha256": "7b2299faca1814dfd6f71b23791a5eaa08940284c8fbd1f00f7ad78e12a7a278",
@@ -17,6 +35,972 @@
       "sha256": "edd5b6ce1d359f4d670604cbf536691b7e3b494c6562fa85b006798edeb61571",
       "size": 2091656,
       "tag": "house-view-r64"
+    },
+    "House_Browser_Viewer/revision19_doors_floor1.glb": {
+      "archive": "library-01.zip",
+      "sha256": "49815355d1ab6d4bbd5cc06ca93ddd6918a276377fcbdafca8a3c1b827ee54e8",
+      "size": 594124,
+      "tag": "house-assets-r64"
+    },
+    "House_Browser_Viewer/revision20_switches_floor1.glb": {
+      "archive": "library-01.zip",
+      "sha256": "b44806182af955a764a85921e69145d102524bd07e1e545283050b49aa3271dd",
+      "size": 22972,
+      "tag": "house-assets-r64"
+    },
+    "House_Browser_Viewer/revision21_switches_floor1.glb": {
+      "archive": "library-01.zip",
+      "sha256": "afdd7840869d0f1bafccf461d02ad4bd319541a915810967f09fef8ae526ddb9",
+      "size": 17868,
+      "tag": "house-assets-r64"
+    },
+    "House_Browser_Viewer/revision22_child_electrical.glb": {
+      "archive": "library-01.zip",
+      "sha256": "c97135d27c5675804dfb6f8180bfe69bdd2666264b27f2765fa407fb7f9cf817",
+      "size": 63160,
+      "tag": "house-assets-r64"
+    },
+    "House_Browser_Viewer/revision25_switches_floor1.glb": {
+      "archive": "library-01.zip",
+      "sha256": "bfd02fe2f0f802dc5cb1d24880eac7e0068821aea65ceb491cd970648dcd926a",
+      "size": 12044,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/House_Library_Design.blend": {
+      "archive": "blender-01.zip",
+      "sha256": "2bd02244de98ffaee1c608d32b663db90f4a07a320f48a885c4a71905747baf1",
+      "size": 383690780,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/Ready_Furniture_Library.blend": {
+      "archive": "furniture-01.zip",
+      "sha256": "b8433cdb2296e791b3fbe7a4b5a53301ced3aa8748e283e78e4ebb12dcab0e00",
+      "size": 357023526,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/Equipment45.blend": {
+      "archive": "library-01.zip",
+      "sha256": "6a1e1340c81955021fafe13c8363e2cb0e0b4ea69871e2405bf25152026a146f",
+      "size": 114696,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/dining_table_four_legs.blend": {
+      "archive": "library-01.zip",
+      "sha256": "f8e183cf34b90c4e5adc145d096d5a784626b66da65b0136d57e8ac805897764",
+      "size": 5126322,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/kenney_furniture_speaker.glb": {
+      "archive": "library-01.zip",
+      "sha256": "78230b9fb382a937cb19e4bf7556ee9402d33ac80b1baaee2d2eb89493cfa1fc",
+      "size": 15744,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/materials/marble_01_diff.jpg": {
+      "archive": "library-01.zip",
+      "sha256": "d403786171716f86718bdd67eba923d4fb6125c0636bacef0e6a21dd5d623a48",
+      "size": 1269188,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/materials/marble_01_nor_gl.jpg": {
+      "archive": "library-01.zip",
+      "sha256": "d5e17ccb2913adbf28fcb781fddf0aa711259ddea6c1c918442f9a3589aa4660",
+      "size": 409581,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/materials/marble_01_rough.jpg": {
+      "archive": "library-01.zip",
+      "sha256": "1b970e033856c93ee7390d947da5340e101b489fc8c1463354ea9e6655ce039a",
+      "size": 281388,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/materials/white_plaster_02_diff.jpg": {
+      "archive": "library-01.zip",
+      "sha256": "0ca5245ba70777d3e41ff4566c9f8d363855461891802c55cb7dc0f6f85f084e",
+      "size": 2568315,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/materials/white_plaster_02_nor_gl.jpg": {
+      "archive": "library-01.zip",
+      "sha256": "083579b03a8f31ec1886512e5972f3b893610bf26a2098f97910e0f46745cdc9",
+      "size": 3379814,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/materials/white_plaster_02_rough.jpg": {
+      "archive": "library-01.zip",
+      "sha256": "a3dc1911f6e25d88fdb0031fe0cfb602eec5496084c508774c60691bed087417",
+      "size": 1604444,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/materials/wooden_floor_02_diff.jpg": {
+      "archive": "library-01.zip",
+      "sha256": "a7388a0d80bfcb04d478bd6a0b3870065ada33c1f336915c9307a879500fbaf5",
+      "size": 3023675,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/materials/wooden_floor_02_nor_gl.jpg": {
+      "archive": "library-01.zip",
+      "sha256": "eefa60134117ada8e5fcd6053f9046e55fd787799e94013112e3caf733c0841b",
+      "size": 2314571,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/materials/wooden_floor_02_rough.jpg": {
+      "archive": "library-01.zip",
+      "sha256": "6d5d558398872722e7fd52c05c6b75f88cdd1b3383830346366911f28ff8b085",
+      "size": 2549743,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/3d_printer.blend": {
+      "archive": "library-01.zip",
+      "sha256": "3d82ca54d3f81d7de25cb2d9bf5049bf612b30c79fe0898676fad6162fe3d13c",
+      "size": 20000687,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/bath_accessories.blend": {
+      "archive": "library-01.zip",
+      "sha256": "d1bc4c4e8fe1b7fb4472b64741dcf92372ae7cef1814809535ce1d593f0ade6a",
+      "size": 4328372,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/bathroom_basin.blend": {
+      "archive": "library-01.zip",
+      "sha256": "8f7898eae367e6748371591f058f2dd2e2e410cfa8351b952285282e1c4fca13",
+      "size": 326069,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/bathroom_mirror.blend": {
+      "archive": "library-01.zip",
+      "sha256": "99fada8d966339918292b5ca843d51d8c47a12b6aa9a981afdb4b7159753f7f6",
+      "size": 147084,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/bathtub.blend": {
+      "archive": "library-01.zip",
+      "sha256": "adedf7ebb68a3a0fcce9f4e4dbc0b07fa87973006db83f176d554f49e470956e",
+      "size": 6974211,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/bed.blend": {
+      "archive": "library-01.zip",
+      "sha256": "52c684ac9ddfa036ced33937918326f0470e7726152b5bb3566dc6426252083f",
+      "size": 29605502,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/bedside_table.blend": {
+      "archive": "library-01.zip",
+      "sha256": "cb43bfb35e3f49e91d9ca13236e93c1ef29c1587fd37b5dee40e63db363ab78c",
+      "size": 2783339,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/bookcase.blend": {
+      "archive": "library-01.zip",
+      "sha256": "54648eec9b76d38102cf8d8725e5fa7d1f3bc7e61d30783f6597358275d7dffe",
+      "size": 15530692,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/books.blend": {
+      "archive": "library-01.zip",
+      "sha256": "a166f6f4f8045fc66201eb938c17bd0e35349e8c61227d9c0ecaecaac10a63ef",
+      "size": 6145658,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/ceiling_light.blend": {
+      "archive": "library-01.zip",
+      "sha256": "9106d80aaa7360ed1e1ff075994b6944efd9dbb77a88e5c81f19656aba2f4856",
+      "size": 4483683,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/ceramic_vase.blend": {
+      "archive": "library-01.zip",
+      "sha256": "86066f280f72107262c182dba1db310bb50a02aeac0ab70ab1f04257e9ca974c",
+      "size": 13302142,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/child_bed.blend": {
+      "archive": "library-02.zip",
+      "sha256": "63ca2c8edc285492407cc41cf25ed3427e69b05901fbfb2eccbdc216e9355e5d",
+      "size": 29322229,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/child_toy.blend": {
+      "archive": "library-02.zip",
+      "sha256": "3223bceec05086c51a5f1a1839334bb7347022fed47f67a0cb7b2945f38a3c5f",
+      "size": 1411258,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/closet_clothes.blend": {
+      "archive": "library-02.zip",
+      "sha256": "4622da7af805ed53a9c54306753acc01219ac1cdb5db0ddd0b9f060b76dbfb30",
+      "size": 5712066,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/coffee_table.blend": {
+      "archive": "library-02.zip",
+      "sha256": "5a1e161d4f9331aba0cc21d4863564d5a3a60fa1955f247be2dd03ba20ffc0bf",
+      "size": 5056525,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/corner_sofa.blend": {
+      "archive": "library-02.zip",
+      "sha256": "96660afa1a7924d9ca4d14a62a89cc72a377db84088f4052be84d6f2e67cf34d",
+      "size": 19195502,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/cosmetic_jar.blend": {
+      "archive": "library-02.zip",
+      "sha256": "3c2116856e82ddbe97fbc969fbd481ce62160be1917e49b93b82d201bdd52af2",
+      "size": 3017520,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/curtain.blend": {
+      "archive": "library-02.zip",
+      "sha256": "8258637c059a1e1dfcc17ca59615f8a3d8aa4375c230661be8dd704adb355878",
+      "size": 24056594,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/decorative_wall.blend": {
+      "archive": "library-02.zip",
+      "sha256": "01c04cd7e66834dfc31233a29d6c29a262f27922b8bedd286bdab31241cc228f",
+      "size": 7212844,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/desk_lamp.blend": {
+      "archive": "library-02.zip",
+      "sha256": "8509500593e45f615522ca655cfdff8e103426fe4f4507b261a247405f4de781",
+      "size": 21362378,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/desk_wooden.blend": {
+      "archive": "library-02.zip",
+      "sha256": "646a05d8c5aa6cf3dccaa3a05384c1d16f02c084da110dd89074afae054e865f",
+      "size": 2382527,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/dining_chair.blend": {
+      "archive": "library-02.zip",
+      "sha256": "efb3eaa53356e044303552668e4e9f0e45e0aa5aeed23325cafed108acfaa2cf",
+      "size": 3863827,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/dining_table.blend": {
+      "archive": "library-02.zip",
+      "sha256": "5228245b509586c44ba2d9faf4282e2f0e182e4f4589509e109ca1e3fb3c89be",
+      "size": 18958567,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/dining_table_four_legs.blend": {
+      "archive": "library-02.zip",
+      "sha256": "2d2a427029544221a39693e8b62d3b6a9e8ab2352be783150a5c09e39630d11b",
+      "size": 5204197,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/dishwasher.blend": {
+      "archive": "library-02.zip",
+      "sha256": "f324806d709fa0d432e7a8ade6bd250d8757aff44cbc2281b58c32fcc175c365",
+      "size": 1073964,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/dryer.blend": {
+      "archive": "library-02.zip",
+      "sha256": "d5a9c041b788c7b8d5ae3042c8d75ba86c6af8433b97eff07e0e601ca59cbea6",
+      "size": 521850,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/dumbbell.blend": {
+      "archive": "library-03.zip",
+      "sha256": "8c7ae3e1860ab057762627cb904affd9421b44c4e502940f4a98e9763c66bc0d",
+      "size": 2126367,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/entry_bench.blend": {
+      "archive": "library-03.zip",
+      "sha256": "98dbd1ed7a5fd1d4510c293a26a4f5ef3a6b3a53a1d5d67cbb6aefbf52412a75",
+      "size": 2173934,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/hinged_door.blend": {
+      "archive": "library-03.zip",
+      "sha256": "4537dccd608bf6617add171ced2a765428ef48c08196ccd6607e0e24a78bf632",
+      "size": 280157,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/induction_cooktop.blend": {
+      "archive": "library-03.zip",
+      "sha256": "177e9c334a4d773f1cf6c281bc68ca4c8ebbc5eb12272b1230b95150b00443f2",
+      "size": 169777,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/keyboard_mouse.blend": {
+      "archive": "library-03.zip",
+      "sha256": "4b342d0cdff760378bcca4582cd8f044140413c1a9101ebed8295e03afca3a0b",
+      "size": 2303616,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/kitchen_accessories.blend": {
+      "archive": "library-03.zip",
+      "sha256": "56cceecc400ea1bea219cbc727e1ceeb8de6a2116a1a9a15f4a6a1eaa0009860",
+      "size": 142470,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/kitchen_cabinet.blend": {
+      "archive": "library-03.zip",
+      "sha256": "4c8424e3ef54f418869d420cb534e13c243e7b5cf7dcd018ce9ed997044a0591",
+      "size": 257622,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/kitchen_sink.blend": {
+      "archive": "library-03.zip",
+      "sha256": "144bd9d4edfe9e7098150c0ee3ba0edad326160c6b45d6cb1686e90995575eb8",
+      "size": 2307261,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/laundry_cabinet.blend": {
+      "archive": "library-03.zip",
+      "sha256": "3ced77c4f01d7c102f90c4e15a4cdbe07c649d934e45f675d7dc970ae4ea447f",
+      "size": 551796,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/makeup_vanity.blend": {
+      "archive": "library-03.zip",
+      "sha256": "b8eee2d0be00672e6c30767ec1a8a81e320f5bc47f479c82120351f347eca9d5",
+      "size": 6679825,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/media_console.blend": {
+      "archive": "library-03.zip",
+      "sha256": "10aaac4ef90296d52f5997a25034607af1151766f47a6acde3f1a6ea8be23611",
+      "size": 1791838,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/microwave.blend": {
+      "archive": "library-03.zip",
+      "sha256": "37c4061168f871e85a4322f4d32aeaebcb1d75437c5fb75ef19f72111e6231f7",
+      "size": 606366,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/monitor.blend": {
+      "archive": "library-03.zip",
+      "sha256": "c991623b6bfbd358b0b80d926c6386a5d55b551f3a9d60fc5ad61a203aa35464",
+      "size": 4503959,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/office_chair.blend": {
+      "archive": "library-03.zip",
+      "sha256": "d27df8dfca4c9aef902f284cf22049271d0b6a3e457dd57d8b8c2bf4572dd5d5",
+      "size": 4276558,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/open_wardrobe.blend": {
+      "archive": "library-03.zip",
+      "sha256": "f2ea32f4f72de6b58e754d1cc1399818e065766c339658db141d9ebc93466222",
+      "size": 4714361,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/oven.blend": {
+      "archive": "library-03.zip",
+      "sha256": "ab1a3c91b1ef625dcf5eb911991ea35a6626c92201d100c68ba7e1d60f192753",
+      "size": 7043328,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/pendant_lamp.blend": {
+      "archive": "library-03.zip",
+      "sha256": "d1673dd9e27c92174dc97261c9e07e1971d562cbc5406c1e733c8551dd09fe69",
+      "size": 424229,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/potted_plant.blend": {
+      "archive": "library-03.zip",
+      "sha256": "c74c4f9f961b100c8d05a4f653e15e13223457a6cb26609eb850c3f3626ccce2",
+      "size": 7645211,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/printer_sideboard.blend": {
+      "archive": "library-03.zip",
+      "sha256": "50fa7da047ce354a1e9646c071ffd1b7e553085faa09a30e3a4f0a35c852d787",
+      "size": 5133156,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/radiator.blend": {
+      "archive": "library-03.zip",
+      "sha256": "dac2b970a9412dc52b3f349971d0f601fd173df89bfcc9cee085701508df00c4",
+      "size": 810720,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/range_hood.blend": {
+      "archive": "library-03.zip",
+      "sha256": "2194bd7439f6e5e09c7cd08ec4c1a537628c5e629f78f51dbe89135feda7b559",
+      "size": 1282632,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/refrigerator.blend": {
+      "archive": "library-03.zip",
+      "sha256": "95131291ff591f6ff87df48b0671adaba45e523ffb1cfe6e3c8b517161a4d272",
+      "size": 2952713,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/rug.blend": {
+      "archive": "library-03.zip",
+      "sha256": "ead2b428fec1e8d2c5ed774a135494b453889abfcb960656ab55223f35f662c8",
+      "size": 250440,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/sconce.blend": {
+      "archive": "library-03.zip",
+      "sha256": "b83a19cba05915678fc289db91d513f48b883882bd8fdd5905003ff9e264d90d",
+      "size": 7722909,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/shower.blend": {
+      "archive": "library-03.zip",
+      "sha256": "706bf0a2d196f2b9c984a1df7f4033256e6014379836160775ad3bebb5f59ea8",
+      "size": 1256777,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/storage_basket.blend": {
+      "archive": "library-03.zip",
+      "sha256": "faee1b7f80c14057f407fd18557e39df56d9a5ef8fbb96bf8d89bfcee90cfbe6",
+      "size": 25206458,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/tableware.blend": {
+      "archive": "library-03.zip",
+      "sha256": "39ad650e4f416a7c1cbaa9ecbffb0adae4c02801af0e15691a7805c6f8261538",
+      "size": 13078578,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/tall_cabinet.blend": {
+      "archive": "library-03.zip",
+      "sha256": "4c9a69ae58fe9dc157954fcfd299a558018ca560a5ad4abb55c293b242e27dd0",
+      "size": 903186,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/television.blend": {
+      "archive": "library-03.zip",
+      "sha256": "05c55e7964edfb710bcd533cc7560b64c9302244b2a7f592b98ae5e21378c75c",
+      "size": 1041475,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/toilet.blend": {
+      "archive": "library-03.zip",
+      "sha256": "bedc0e41be238c39fa355b662f31841ed87a3b2ff5c563ab4f098dfbe4fab75b",
+      "size": 811463,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/towel.blend": {
+      "archive": "library-03.zip",
+      "sha256": "ebf1cb50e8aa25c9b963a6dde808b244806da27eabfe13835303d3c29fc04b60",
+      "size": 2229529,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/vanity_desk.blend": {
+      "archive": "library-03.zip",
+      "sha256": "9b26b73022414195d107c22969681393245152f63df927dc1f73cb9b1a7f79f8",
+      "size": 3075121,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/wall_art.blend": {
+      "archive": "library-03.zip",
+      "sha256": "258ad6268581b4a0c2e845c19f4a5d4c155db0e119b76c84a541860a5afc4416",
+      "size": 661406,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/wall_kitchen_cabinet.blend": {
+      "archive": "library-03.zip",
+      "sha256": "9b3f5ff5a1669693f4f3915367fb051ffc59705cbe9d68d32b19c624a23f157e",
+      "size": 553156,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/wardrobe.blend": {
+      "archive": "library-03.zip",
+      "sha256": "9dc0ccc5b81f09fb51f3e07ae48dee5ca54d415456107fc21fa64911c0a75466",
+      "size": 230236,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/prepared/washing_machine.blend": {
+      "archive": "library-03.zip",
+      "sha256": "4bdda23ea23f4949a1ac02df510cc1c5a0e11745b8807fce3ef608d5ea4494cf",
+      "size": 4187237,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/3d_printer.png": {
+      "archive": "library-03.zip",
+      "sha256": "7e9e34dabbf70e52c948bc423ec659c78c7712b0d64ff30edae2cd4bc3887362",
+      "size": 12721,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/bath_accessories.png": {
+      "archive": "library-03.zip",
+      "sha256": "fc55f230efec5a6e0b101647ee80b470ce3a4b3cf43c797a0af0a5534e114a28",
+      "size": 33504,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/bathroom_basin.png": {
+      "archive": "library-03.zip",
+      "sha256": "39811c7fda5d53fe3a97dfd022f073bff843f591f0bacc2559719b9340022723",
+      "size": 71890,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/bathroom_mirror.png": {
+      "archive": "library-03.zip",
+      "sha256": "8e5be9497bb41f0a5a41fb4cadb7d3d71f4c12df1c45c85dce71e4605599f040",
+      "size": 8701,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/bathtub.png": {
+      "archive": "library-03.zip",
+      "sha256": "3d6c176c3f16798c3ff028907a19136ecbfb5aecfdcc08b8c4d4e2aaf295a6de",
+      "size": 7965,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/bed.png": {
+      "archive": "library-03.zip",
+      "sha256": "dbacb62fa926830cca11e198beff748724947a0502e614757271d69dd7063016",
+      "size": 7973,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/bedside_table.png": {
+      "archive": "library-03.zip",
+      "sha256": "cfcdb397ac4d9e3154a70983575b7f9ca8cdd6cbd696e1f005ec1cb59f58d379",
+      "size": 6511,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/bookcase.png": {
+      "archive": "library-03.zip",
+      "sha256": "5e51f0f394ab400d80a8805038e2cd68168e24405c0b8deafcc56b6e8aeb1f52",
+      "size": 5967,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/books.png": {
+      "archive": "library-03.zip",
+      "sha256": "e8c4d4cd491bdb1b0793e2d0e3f8881cd24f14ff8bdd53f08e7f05ee5e92b8cc",
+      "size": 57032,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/ceiling_light.png": {
+      "archive": "library-03.zip",
+      "sha256": "f2d359cbd33edd68a44bb1b49a3cb38dddc7fd38aa96fb30b803b2f5159f34ab",
+      "size": 49634,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/ceramic_vase.png": {
+      "archive": "library-03.zip",
+      "sha256": "2a669c0e07ad7c68b41053dcb4f9dcf36591eeb8dc9ed22a1aa8d9d10ec2141e",
+      "size": 5018,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/child_bed.png": {
+      "archive": "library-03.zip",
+      "sha256": "b681c259c410efdc00e9e226c2ccce3eb76dce2f1a3e34aa9f48725fd9c55001",
+      "size": 268776,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/child_toy.png": {
+      "archive": "library-03.zip",
+      "sha256": "e92a15af4be6b4d9f4c42baf8c08da5ec4cd9a217d827ef820c6cf2234132425",
+      "size": 28787,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/closet_clothes.png": {
+      "archive": "library-03.zip",
+      "sha256": "4eeec9aaca0c1274218b151a2cdc90b13cc187bc8b55817c1eb117a3af4b1581",
+      "size": 72709,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/coffee_table.png": {
+      "archive": "library-03.zip",
+      "sha256": "63ea4ab4295c44dc0ff094528de198bf59ced97a74d5e473ea4dfee7401354da",
+      "size": 3715,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/corner_sofa.png": {
+      "archive": "library-03.zip",
+      "sha256": "03967911f25ccd68c254088a429f4b264416891bb3a0e0826cf88191141e78e2",
+      "size": 5146,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/cosmetic_jar.png": {
+      "archive": "library-03.zip",
+      "sha256": "358f954cb2f7eff04183f5bf0a2a61fa578231a676767bce2dd8c4ceebf27190",
+      "size": 22835,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/curtain.png": {
+      "archive": "library-03.zip",
+      "sha256": "459ad36ee757a2c933ada4c715a9c211e21861a5d8e376cd65076e4a48ff68fb",
+      "size": 76964,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/decorative_wall.png": {
+      "archive": "library-03.zip",
+      "sha256": "50daae72e91d55593827260945566e0f5bf33d9d2c5bf1e2cdbd099bc1cb5fad",
+      "size": 236493,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/desk_lamp.png": {
+      "archive": "library-03.zip",
+      "sha256": "444084abb525d95ae85f4e8c933c5742d8f4bbebd005f7180d41aec2b0f1ef24",
+      "size": 43329,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/desk_wooden.png": {
+      "archive": "library-03.zip",
+      "sha256": "e92c2db8c85bfc4cd6885948a6018e0027eb37ed51373dd36112dd9be04a9fdf",
+      "size": 21305,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/dining_chair.png": {
+      "archive": "library-03.zip",
+      "sha256": "c7a57de61c4ee21b152328a72a2cb34e514d121e4b00aa078d12d9d3fbf7eaae",
+      "size": 5953,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/dining_table.png": {
+      "archive": "library-03.zip",
+      "sha256": "fca926fa0cf031b381139dcfd47c5df743780b25a882b2d520c43125d8edace0",
+      "size": 5122,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/dishwasher.png": {
+      "archive": "library-03.zip",
+      "sha256": "0264687dcbacfd63fa760cf6d7567a78ed7b7997b2a1cba0e8fb10d2eb810594",
+      "size": 5810,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/dumbbell.png": {
+      "archive": "library-03.zip",
+      "sha256": "639bf71d400f027d2908355d7904279bde8fd2600a6e1563203af71430a09133",
+      "size": 14655,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/hinged_door.png": {
+      "archive": "library-03.zip",
+      "sha256": "aad18db074db74d1065bce9531194c5b7b1ee5a934d2492f52d3f7e85bccd93c",
+      "size": 147789,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/induction_cooktop.png": {
+      "archive": "library-03.zip",
+      "sha256": "c565cc003c6c8b4a100f8917ee5269d4dd758817c47148a276c0bee83522d9cb",
+      "size": 42244,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/keyboard_mouse.png": {
+      "archive": "library-03.zip",
+      "sha256": "37ce8376c6e324a840af413611f866f7b51aa0679f0740218cedf67109635c2b",
+      "size": 7926,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/kitchen_accessories.png": {
+      "archive": "library-03.zip",
+      "sha256": "aeab13c7f81be06fe2c4651ad48f8545cb9bb9eb925d56a5431b8491cd8f13b0",
+      "size": 7559,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/kitchen_cabinet.png": {
+      "archive": "library-03.zip",
+      "sha256": "d66ca1cb335bca28c7d5ebc093eff895ac1e742c6197d9e177a38a55e411a96a",
+      "size": 4582,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/kitchen_sink.png": {
+      "archive": "library-03.zip",
+      "sha256": "eb1a5adcd7a5535f01946e777346ba067a6c47037369f35ef9480df9869c9511",
+      "size": 4613,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/laundry_cabinet.png": {
+      "archive": "library-03.zip",
+      "sha256": "9aabd2063de23422f480277c150bd34e1eb483ab165bec1c65f310ea7182fbc3",
+      "size": 6667,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/makeup_vanity.png": {
+      "archive": "library-03.zip",
+      "sha256": "80447027c7e7639a39d9dcbeb41d0095fe138494477b3f847d693a705aea359f",
+      "size": 65201,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/media_console.png": {
+      "archive": "library-03.zip",
+      "sha256": "ffbda6c30e1ff898c31471d3165aee5e94eba2663a1084d2df4954a46a715e8b",
+      "size": 62632,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/microwave.png": {
+      "archive": "library-03.zip",
+      "sha256": "2fed07f012ff5fd02707c6c9d17a7abfe2eb7eaa3b9a9427be38569d5098d347",
+      "size": 5936,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/monitor.png": {
+      "archive": "library-03.zip",
+      "sha256": "0929ec45dd17dcbbda6a6fec114c9ff66ca2405611fd75d42808d6576c1a638c",
+      "size": 3680,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/office_chair.png": {
+      "archive": "library-03.zip",
+      "sha256": "54978cb470b3b74c2ccbe76499948609134f1371929e49cab895923673ac5510",
+      "size": 47559,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/open_wardrobe.png": {
+      "archive": "library-03.zip",
+      "sha256": "e54dc6851a1283fde6a67cfdf54392a0676a4c604ad2a31ebe26e419976e4e20",
+      "size": 5077,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/oven.png": {
+      "archive": "library-03.zip",
+      "sha256": "4208123c5fcd3be3f0578e61c5b9d421bf49301d0a9389304d04dbf7d1387931",
+      "size": 5344,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/pendant_lamp.png": {
+      "archive": "library-03.zip",
+      "sha256": "5cb95396afdcd7a304d81f271a8de304a8731091f1007953252d0ebda9142e9d",
+      "size": 3531,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/potted_plant.png": {
+      "archive": "library-03.zip",
+      "sha256": "60b68f48c78f7134324287314c73c41c86bc4e5709553d784569aa436d707bd6",
+      "size": 82906,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/printer_sideboard.png": {
+      "archive": "library-03.zip",
+      "sha256": "e3d7d4f557e4f5c43947f1a211961c35a53c9123a42279735fa41ae59712df7b",
+      "size": 53188,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/r5_table_10.jpg": {
+      "archive": "library-03.zip",
+      "sha256": "c30db1cde19d711fc7ff7ff697a4d8c3e9654a4983a463ed9931f2155e11a3da",
+      "size": 28729,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/r5_table_13.jpg": {
+      "archive": "library-03.zip",
+      "sha256": "b70909e7f19a40f3af1926b798d154604bc7bd04f8d27f3f1ebec5abef6b0a38",
+      "size": 5347,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/r5_table_2.jpg": {
+      "archive": "library-03.zip",
+      "sha256": "0bc789de1ff82dcc87e665830508694dee6b3b8fe5f91d89230243e5d3c351f1",
+      "size": 6505,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/r5_table_3.jpg": {
+      "archive": "library-03.zip",
+      "sha256": "723a1fe373b7d73c599fb508b4c74a23bee22a8ea554f9df5f40ad370c852227",
+      "size": 39385,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/r5_table_4.jpg": {
+      "archive": "library-03.zip",
+      "sha256": "69a46ffc2ffeeb0971a12e3abe499d2d8a73b33bcd489e144fc52611ffc0cbe1",
+      "size": 7260,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/r5_table_7.jpg": {
+      "archive": "library-03.zip",
+      "sha256": "101c0c19b52f299dccc3cd200cf726cc859748569bee50ff46b170f4004da795",
+      "size": 4254,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/r5_table_8.jpg": {
+      "archive": "library-03.zip",
+      "sha256": "efa11ba38ec4ccf72779a5df7c3b34253e54ef7e7aedff4e4891c42fab9e2426",
+      "size": 4068,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/radiator.png": {
+      "archive": "library-03.zip",
+      "sha256": "3c6c6185d6b82a649f76bdbed6da5c42e95b25a8878e014fd79d77b7d7975297",
+      "size": 6382,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/range_hood.png": {
+      "archive": "library-03.zip",
+      "sha256": "861a17ccac9ecb91778e8324dea7cded2eeac419beae3da4420937f21828b927",
+      "size": 44447,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/refrigerator.png": {
+      "archive": "library-03.zip",
+      "sha256": "f0701de5fcdf4876d3f4ce7be55e6d84b20703b7a0c0e88f1e09e80346346b95",
+      "size": 43213,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/rug.png": {
+      "archive": "library-03.zip",
+      "sha256": "6a92ead7a55722a92385ecedba5370e1d598625b101347fb6cbfc8faa27d0c56",
+      "size": 8184,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/sconce.png": {
+      "archive": "library-03.zip",
+      "sha256": "f0736a3d340c18fb62fd9f5d25e6ab69063ad545548b95bb359526172391b39f",
+      "size": 35615,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/shower.png": {
+      "archive": "library-03.zip",
+      "sha256": "d21e0830a2a3b713c41dd5604ad379face20925a4c4960cb908aeef3a99675cf",
+      "size": 49536,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/storage_basket.png": {
+      "archive": "library-03.zip",
+      "sha256": "3e2d1fb63b69a0e8135fd6cdd872d50ecc2ae9447185cb22a6a6455bc24932a6",
+      "size": 16530,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/tableware.png": {
+      "archive": "library-03.zip",
+      "sha256": "5afa261be8d860afcc8da2eb233e2cba78ebd69ddf0079e6327e2bb0ceb244cc",
+      "size": 72286,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/tall_cabinet.png": {
+      "archive": "library-03.zip",
+      "sha256": "3ab05dd8b10fb55295991d0818423fd00edd1804ed26dee489b49ce3d6786ca8",
+      "size": 4040,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/toilet.png": {
+      "archive": "library-03.zip",
+      "sha256": "20b21c129bf296411d6a1e549631f92ea0efdadc1e49b5a82de70ba7b3ba8458",
+      "size": 71246,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/towel.png": {
+      "archive": "library-03.zip",
+      "sha256": "be3f0ffe9493379ade0db65ce633d896702ae9286c5a22800869e9f27338de15",
+      "size": 69800,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/vanity_desk.png": {
+      "archive": "library-03.zip",
+      "sha256": "3ef7fe8711b3692f43c97353c445dd1784f62bcf39e2c630136812cc2fc24a08",
+      "size": 8017,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/wall_art.png": {
+      "archive": "library-03.zip",
+      "sha256": "d759dbd2b2ca17181d59b18e9135e9ef82add8b8629ca41bf638e25e1d45be98",
+      "size": 9846,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/wall_kitchen_cabinet.png": {
+      "archive": "library-03.zip",
+      "sha256": "9aabd2063de23422f480277c150bd34e1eb483ab165bec1c65f310ea7182fbc3",
+      "size": 6667,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/wardrobe.png": {
+      "archive": "library-03.zip",
+      "sha256": "20a767be9c080ec4c16de6acd0784db7557721cc35d87f937ecddda13aa5ec4f",
+      "size": 4878,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/assets/previews/washing_machine.png": {
+      "archive": "library-03.zip",
+      "sha256": "177bd5b35aec178768d262d5ac1ddc863f53c811165b730cfa3e2314478f3694",
+      "size": 46824,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/data/revision16_views_audit.png": {
+      "archive": "library-03.zip",
+      "sha256": "99a8b0cc7212444a069d910f579945bd4ea5861c047f3ab8a2cb0dd85673a0b7",
+      "size": 881901,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/exports/revision10_replacements.glb": {
+      "archive": "library-03.zip",
+      "sha256": "647128e04a8ef2646dec3d2eec55092b8b30516003981122293b3c7845b9144a",
+      "size": 504664,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/exports/revision11_replacements.glb": {
+      "archive": "library-03.zip",
+      "sha256": "c6d7523bc685ad0f25213a08ebc4444adae4d4945f9c3c03942c4ae755a9ba3f",
+      "size": 14549112,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/exports/revision12_replacements.glb": {
+      "archive": "legacy-models-01.zip",
+      "sha256": "c5ca322162b566f91c51cbccacd50d733873d39652215d7fabb4a4852ab866fa",
+      "size": 15582068,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/exports/revision13_replacements.glb": {
+      "archive": "legacy-models-01.zip",
+      "sha256": "0dc865d69002824e7f3db9a78f870a25c863d9d7005615dc60e24ab564542c3f",
+      "size": 4439064,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/exports/revision14_replacements.glb": {
+      "archive": "legacy-models-01.zip",
+      "sha256": "8f8a513481adfc7b20c653d1464fd4e77f20c1f515c9d084dcbdd74468d54d29",
+      "size": 2994140,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/exports/revision15_replacements.glb": {
+      "archive": "legacy-models-01.zip",
+      "sha256": "fd8497a04956c3b4e40c525bcfd5effa56aa5c97130fce267f2ada68b40d15e3",
+      "size": 76716,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/exports/revision16_floor1.glb": {
+      "archive": "legacy-models-01.zip",
+      "sha256": "c5e4975596ba59b88741d6a3d8bd1cad07b36eb0d9e0f6d89c20673f0ddce6f2",
+      "size": 3602236,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/exports/revision16_floor2.glb": {
+      "archive": "legacy-models-01.zip",
+      "sha256": "48341eb32b7d5ce919eca8edaadbb0959e384be2bac27870923a2ee5331d425d",
+      "size": 615300,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/exports/revision18_floor1.glb": {
+      "archive": "legacy-models-01.zip",
+      "sha256": "2f69ead88174d7ee4092145b96267e6d34c3aee1fa46490cb84451dab67e0f93",
+      "size": 32135456,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/exports/revision18_floor2.glb": {
+      "archive": "legacy-models-01.zip",
+      "sha256": "5bb88b7f3b50ceb0ba873bcb0df2c9bdcce5ef46f4cf63695e79051463093076",
+      "size": 2942068,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/exports/revision5_replacements.glb": {
+      "archive": "legacy-models-01.zip",
+      "sha256": "76d828ac5130873973b15260379923f039abd2e5bac2f2f0cf329765ee49b4a1",
+      "size": 11514148,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/exports/revision7_replacements.glb": {
+      "archive": "legacy-models-01.zip",
+      "sha256": "afd6447d59fd5b39315f045d7c5bf319acedffea804718e906e96dfa172ad060",
+      "size": 27226036,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/exports/revision8_replacements.glb": {
+      "archive": "legacy-models-01.zip",
+      "sha256": "68bd7da3a7b5d1b3cbf3f16ee474cd64b9210bdaa588ddbf76a7b7027b0c9135",
+      "size": 540744,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/exports/revision9_replacements.glb": {
+      "archive": "legacy-models-01.zip",
+      "sha256": "c109dd6227a622b789c7a4349e5961ef58bb61654d69d1b434f527afead5c2a1",
+      "size": 2970580,
+      "tag": "house-assets-r64"
     },
     "House_Library_Design/previews/Bedroom.png": {
       "archive": "gallery-01.zip",
@@ -137,6 +1121,12 @@
       "sha256": "c51277c15107cba596c17f245361c253e2e2cbe68c2db5e33a1c389367535268",
       "size": 1639598,
       "tag": "house-view-r64"
+    },
+    "House_Library_Design/previews/Kitchen_Pantry_Open.png": {
+      "archive": "legacy-renders-01.zip",
+      "sha256": "582a7af786573f444053872e0780a32a0d4b8e84e8ca93358a6045cf09d97e13",
+      "size": 1783245,
+      "tag": "house-assets-r64"
     },
     "House_Library_Design/previews/Kitchen_Reverse.png": {
       "archive": "gallery-01.zip",
@@ -263,6 +1253,42 @@
       "sha256": "5ad1f7e526af364a5b39baf9c33dc894313b4fa706216e9807404499e3e222a2",
       "size": 1307875,
       "tag": "house-view-r64"
+    },
+    "House_Library_Design/previews/r7_draft/Kitchen_Reverse.png": {
+      "archive": "legacy-renders-01.zip",
+      "sha256": "a6d732b79ab4adff6e254260bde04bc4e4cbce9df899d39198403c151f0cc733",
+      "size": 652618,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/previews/r7_draft/Laundry.png": {
+      "archive": "legacy-renders-01.zip",
+      "sha256": "7d2b4d52d0ba8cc306ae67c63389e2ff0299a99075be5348098467a6fb070f2f",
+      "size": 651314,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/previews/r7_draft/Laundry_Reverse.png": {
+      "archive": "legacy-renders-01.zip",
+      "sha256": "c16a5cfc996d840bec3543310fc551874a69b31e71478affc2f4ccec2de812f8",
+      "size": 695310,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/previews/r7_draft/Living_TV.png": {
+      "archive": "legacy-renders-01.zip",
+      "sha256": "b82a9d2f82ebf98d0d3f6746ed96f0ea5c02292dae049c9a48eaccc1ffe811a7",
+      "size": 644314,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/source/House_Intermediate.blend": {
+      "archive": "legacy-models-01.zip",
+      "sha256": "f4757b13c33446510b43b3fd43e02362d00d04f6bb4bc804a1455d85a06b2564",
+      "size": 19680764,
+      "tag": "house-assets-r64"
+    },
+    "House_Library_Design/source/House_Library_Revision2.blend": {
+      "archive": "blender-revision2-01.zip",
+      "sha256": "761d794b16f1d801a2a4f346b6d8501297062f686641fa0d6945b1665efedfbc",
+      "size": 327350875,
+      "tag": "house-assets-r64"
     }
   },
   "version": 1
