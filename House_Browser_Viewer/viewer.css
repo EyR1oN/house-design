@@ -11,7 +11,7 @@ button,select,input,a{font:inherit;color:inherit;cursor:pointer;touch-action:man
 button,select{border:0;background:transparent;border-radius:12px;min-height:44px;padding:0 12px}
 button,.brand{display:flex;gap:9px;align-items:center;justify-content:center;font-weight:600}
 button{transition:background-color .15s,color .15s}
-[hidden],#photos,#walk-fov-control,#settings-toggle,#sheet-head,#unfold,#joystick,#swipe-help,#status,.electrical-mode :is(#dining-toggle,#leaf-toggle){display:none!important}
+[hidden],#photos,#walk-fov-control,#settings-toggle,#sheet-head,#unfold,#joystick,#swipe-help,#status{display:none!important}
 button:disabled{opacity:.6;cursor:wait}
 :focus-visible{outline:3px solid #dc9744;outline-offset:2px}
 svg{flex:none;width:20px;height:20px;pointer-events:none}
@@ -42,7 +42,6 @@ input[type=checkbox]:checked,#modes button[aria-pressed=true]:after{background:r
 #section-cut:has(#cut:not(:checked)) #cut-slider{display:none}
 input[type=range]{margin:0;height:28px;width:100%;min-width:0;accent-color:var(--green);touch-action:none}
 output,#walk-fov-value{white-space:nowrap;font-size:13px;color:var(--green);font-weight:650;font-variant-numeric:tabular-nums}
-#electrical-help{font-size:12px;padding:5px 4px 8px;line-height:1.5;color:var(--muted);margin:0}
 #links{justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 #links a{text-underline-offset:4px;padding:6px 3px;text-decoration-color:#a9b5af}
 nav,#loading,#tips,#walk-help{position:absolute;z-index:1;background:#fffefaf5;box-shadow:var(--shadow);border-radius:16px}
@@ -93,7 +92,6 @@ figcaption{padding:10px 4px;font-weight:600}
   #floor-chooser button{min-height:40px;font-size:14px}
   body:not(.walk-mode) #viewport{margin:calc(var(--top) + 51px) 0 calc(var(--bottom) + 124px)}
   #actions{display:grid;grid-template-columns:1fr 1fr}
-  #actions :is(#dining-toggle,#leaf-toggle){grid-column:1/-1}
   #actions #capture,#actions #expand:not([hidden]){display:flex!important;font-size:13px}
   #actions #expand[hidden]{display:none!important}
   #links{font-size:14px}
@@ -101,6 +99,7 @@ figcaption{padding:10px 4px;font-weight:600}
   body.night{background:#101c34}
   .night header{color:#fff}
 }
+@media(max-width:410px){.brand{display:none}}
 @media(max-width:380px){
   :root{--left:9px;--right:9px}
   .brand,#room-picker svg{display:none}

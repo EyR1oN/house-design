@@ -56,9 +56,9 @@ def geometry(level, accents, night_accents):
             return
         if name.startswith('R3_LED_Living_'):
             for t in np.linspace(-.45, .45, 8):
-                accents.append((world[:3, 3] + t * world[:3, :3].sum(axis=1) - [0, .09, 0], .09))
+                accents.append((world[:3, 3] + t * world[:3, :3].sum(axis=1) - [0, .09, 0], .09, name))
         if name.startswith('R15_Hood_Underside_Light'):
-            accents.append((world[:3, 3] - [0, .07, 0], .19))
+            accents.append((world[:3, 3] - [0, .07, 0], .19, name))
         for p in doc['meshes'][node['mesh']]['primitives']:
             material = doc['materials'][p['material']] if 'material' in p else {}
             if material.get('alphaMode') == 'BLEND' or p.get('mode', 4) != 4:
@@ -70,13 +70,13 @@ def geometry(level, accents, night_accents):
                 head = points[points[:, 1] > points[:, 1].max() - .08]
                 center = (head.min(0) + head.max(0)) * .5
                 if name == 'LIB_Child_Task_Lamp':
-                    night_accents.append((center - [.03, .09, 0], .22, .85))
+                    night_accents.append((center - [.03, .09, 0], .22, .85, name))
                 else:
-                    night_accents.append((center - [.04, .13, 0], .43, 1.2))
+                    night_accents.append((center - [.04, .13, 0], .43, 1.2, name))
             if name.startswith('R3_LED_Closet_'):
                 center = (points.min(0) + points.max(0)) * .5
                 for dy in (-.72, -.24, .24, .72):
-                    night_accents.append((center + [0, dy, 0], .052, 1.1))
+                    night_accents.append((center + [0, dy, 0], .052, 1.1, name))
             if material.get('name') == 'WEB_R3 LED warm dimmable diffuser':
                 # Two perpendicular ceiling strips in the bedroom.
                 for axis in (0, 2):
@@ -87,7 +87,7 @@ def geometry(level, accents, night_accents):
                     center = (strip.min(0) + strip.max(0)) * .5 - [0, .11, 0]
                     for pos in np.arange(strip[:, axis].min() + .18, strip[:, axis].max(), .38):
                         center[axis] = pos
-                        night_accents.append((center.copy(), .095, 1.9))
+                        night_accents.append((center.copy(), .095, 1.9, 'Bedroom_LED'))
             if 'indices' in p:
                 points = points[values(p['indices'], 1).ravel()]
             yield points.reshape(-1, 3, 3)
@@ -96,6 +96,41 @@ def geometry(level, accents, night_accents):
     base[1, 3] = (level - 1) * UPPER
     for index in doc['scenes'][doc.get('scene', 0)]['nodes']:
         yield from visit(index, base)
+
+
+def illuminate(scene, xyz, target, center, strength, radius):
+    center = np.asarray(center, 'f')
+    region = np.flatnonzero(np.all(np.abs(xyz - center) < radius, axis=1))
+    start = xyz[region]
+    delta = center - start
+    distance = np.linalg.norm(delta, axis=1).clip(.001)
+    hit = scene.run(start, delta / distance[:, None], query='DISTANCE')
+    visible = hit >= distance - .018
+    falloff = (1 - np.minimum(distance / radius, 1)**2)**2
+    target[region] += strength * visible * falloff / (.32 + distance**2)
+
+def sources(accents, night_accents):
+    devices = ROOT / 'House_Library_Design/data/electrical_points.json'
+    for light in json.loads(devices.read_text(encoding='utf-8')):
+        if light['type'] != 'LIGHT_POINT':
+            continue
+        height = light['height_aff_m'] + (light['level'] - 1) * UPPER
+        center = np.array([light['x_m'], height, -light['y_m']])
+        if light['face'] == 'CEILING_OR_FIXTURE':
+            yield light["id"], 2, center - [0, .19, 0], 1.35, 4.1
+        else:
+            dx, dz = {'N': (0, -1), 'S': (0, 1), 'E': (1, 0), 'W': (-1, 0)}[light['face']]
+            if light['proposed_group'].startswith('NIGHT_'):
+                yield light["id"], 3, center + [.13 * dx, -.045, .13 * dz], .38, 1.38
+            else:
+                # Set the virtual source just clear of the shade and mounting plate.
+                yield light["id"], 3, center + [.19 * dx, .08, .19 * dz], .86, 2.75
+    for center, strength, radius, name in night_accents:
+        key = 'L2_114' if name.startswith('R3_LED_Closet_') else name
+        yield key, 3, center, strength, radius
+    for center, strength, name in accents:
+        key = 'Living_LED' if name.startswith('R3_LED_Living_') else 'Hood'
+        yield key, 2, center, strength, 1.9
 
 
 def bake():
@@ -137,36 +172,8 @@ def bake():
     warm = np.zeros_like(ao)
     night = np.zeros_like(ao)
 
-    def illuminate(target, center, strength, radius):
-        center = np.asarray(center, 'f')
-        region = np.flatnonzero(np.all(np.abs(xyz - center) < radius, axis=1))
-        start = xyz[region]
-        delta = center - start
-        distance = np.linalg.norm(delta, axis=1).clip(.001)
-        hit = scene.run(start, delta / distance[:, None], query='DISTANCE')
-        visible = hit >= distance - .018
-        falloff = (1 - np.minimum(distance / radius, 1)**2)**2
-        target[region] += strength * visible * falloff / (.32 + distance**2)
-
-    devices = ROOT / 'House_Library_Design/data/electrical_points.json'
-    for light in json.loads(devices.read_text(encoding='utf-8')):
-        if light['type'] != 'LIGHT_POINT':
-            continue
-        height = light['height_aff_m'] + (light['level'] - 1) * UPPER
-        center = np.array([light['x_m'], height, -light['y_m']])
-        if light['face'] == 'CEILING_OR_FIXTURE':
-            illuminate(warm, center - [0, .19, 0], 1.35, 4.1)
-        else:
-            dx, dz = {'N': (0, -1), 'S': (0, 1), 'E': (1, 0), 'W': (-1, 0)}[light['face']]
-            if light['proposed_group'].startswith('NIGHT_'):
-                illuminate(night, center + [.13 * dx, -.045, .13 * dz], .38, 1.38)
-            else:
-                # Set the virtual source just clear of the shade and mounting plate.
-                illuminate(night, center + [.19 * dx, .08, .19 * dz], .86, 2.75)
-    for center, strength, radius in night_accents:
-        illuminate(night, center, strength, radius)
-    for center, strength in accents:
-        illuminate(warm, center, strength, 1.9)
+    for _, channel, center, strength, radius in sources(accents, night_accents):
+        illuminate(scene, xyz, warm if channel == 2 else night, center, strength, radius)
 
     # Store linear light with a soft shoulder near each lamp.
     channels = (openness, daylight, 1 - np.exp(-blur(warm, 1.7)), 1 - np.exp(-blur(night, 1.18)))

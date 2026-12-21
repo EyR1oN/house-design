@@ -746,8 +746,8 @@
   },
   {
     "path": "data/electrical_points.json",
-    "bytes": 35324,
-    "sha256": "a9f015d09879cf60a46f1d32347ea9384d2440fb6906134a2da5372d15cc6ece"
+    "bytes": 35378,
+    "sha256": "8406cbbf7e403ed24c0f5efcf1d6527afb75b57f98b1a25969831bd12b7e7ef7"
   },
   {
     "path": "data/extracted_walls.json",
@@ -1206,8 +1206,8 @@
   },
   {
     "path": "exports/Electrical_Points_Floor_1.svg",
-    "bytes": 25304,
-    "sha256": "b3196b2f07c59b93b11ee55a8307087b7d93b9010c8ca0c9002457aef7035171"
+    "bytes": 25336,
+    "sha256": "03cde13b12339aeea9becacc769cf4f0aee91dce6d81a20d9819e30979241ce8"
   },
   {
     "path": "exports/Electrical_Points_Floor_2.svg",

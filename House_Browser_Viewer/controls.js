@@ -19,8 +19,7 @@
     back: 'M20 12H4m7-7-7 7 7 7',
     look: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
     moon: 'M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z',
-    bolt: 'M14 2 4 14h7l-1 8 10-12h-7Z',
-    table: 'M3 6h18v4H3zM5 10v10m14-10v10M12 6v4'
+    bolt: 'M14 2 4 14h7l-1 8 10-12h-7Z'
   };
   function icon(name) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+paths[name]+'"/></svg>';
@@ -37,12 +36,11 @@
     decorate('walk-toggle',body.classList.contains('walk-mode') ? 'back' : 'walk');
     decorate('night-toggle','moon');
     decorate('electrical-toggle','bolt');
-    decorate('leaf-toggle','table');
-    decorate('dining-toggle','table');
+
     body.classList.toggle('night', $('night-toggle').getAttribute('aria-pressed') === 'true');
   }
   const labels = new MutationObserver(decorateButtons);
-  for (const id of ['walk-toggle','night-toggle','electrical-toggle','leaf-toggle','dining-toggle']) {
+  for (const id of ['walk-toggle','night-toggle','electrical-toggle']) {
     labels.observe($(id), {childList:true});
   }
   decorateButtons();
@@ -50,6 +48,7 @@
   function sheet(open) {
     const previous = body.classList.contains('settings-open');
     if (open === previous) return;
+    if (open) window.HOUSE_WALK.release();
     window.dispatchEvent(new Event('housesettings'));
     body.classList.toggle('settings-open', open);
     $('settings-toggle').setAttribute('aria-expanded',String(open));
@@ -91,25 +90,8 @@
     if (el.querySelector('span')) el.querySelector('span').textContent = el.title;
   });
   $('capture').addEventListener('click', () => sheet(false));
-  $('leaf-toggle').addEventListener('click', () => sheet(false));
-  $('dining-toggle').addEventListener('click', () => sheet(false));
 
   function setupBoilerCabinet() {
-    const button = document.createElement('button');
-    button.id = 'boiler-toggle';
-    button.className = 'wide';
-    button.innerHTML = icon('panel') + 'Відкрити шафу котла';
-    button.setAttribute('aria-pressed', 'false');
-    $('modes').append(button);
-    const ground = document.querySelector('[data-floor="1"]');
-    function showControl() {
-      button.hidden = body.classList.contains('electrical-mode') ||
-        !(ground.classList.contains('active') || body.classList.contains('walk-mode'));
-    }
-    const observer = new MutationObserver(showControl);
-    for (const el of [ground, body]) observer.observe(el, {attributes:true, attributeFilter:['class']});
-    showControl();
-
     const axis = new api.Vector3(0, 1, 0);
     // Limit the swing so the pulls stay clear of the window and tall unit.
     const maxSwing = 86 * Math.PI / 180;
@@ -124,9 +106,10 @@
         node.rotateOnWorldAxis(axis, turn);
       }
       api.models[1].updateMatrixWorld(true);
+      if (value === target) window.dispatchEvent(new Event('housepose'));
       api.markDirty();
     }
-    button.onclick = () => {
+    function toggle() {
       if (!window.VIEWER_READY || !api.models[1]) return;
       if (!parts.length) api.models[1].traverse(node => {
         const hinge = node.userData.boiler_hinge;
@@ -137,8 +120,6 @@
       sheet(false);
       cancelAnimationFrame(frame);
       target = 1 - target;
-      button.setAttribute('aria-pressed', String(Boolean(target)));
-      button.lastChild.textContent = target ? 'Закрити шафу котла' : 'Відкрити шафу котла';
       const from = fraction, start = performance.now();
       const duration = Math.max(1, 550 * Math.abs(target - from));
       function step(now) {
@@ -149,6 +130,7 @@
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) step(start + duration);
       else frame = requestAnimationFrame(step);
     };
+    window.HOUSE_BOILER={toggle,get open(){return !!target;}};
     // Build the walking collision grid from the final door positions.
     $('walk-toggle').addEventListener('click', () => {
       if (!frame) return;
@@ -167,14 +149,14 @@
   $('photos-button').addEventListener('click', () => gallery(true));
   $('close-photos').addEventListener('click', () => gallery(false));
   document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
     if ($('photos').classList.contains('open')) $('close-photos').click();
-    else sheet(false);
+    else if(body.classList.contains('settings-open')) {sheet(false);event.preventDefault();}
   });
   function tips() {
     $('tips').textContent = body.classList.contains('walk-mode')
-      ? 'WASD · рух　 Q / E · поворот　 Миша · огляд　 Esc · курсор'
-      : 'Ліва кнопка · обертання　 Права · зсув　 Коліщатко · масштаб';
+      ? body.classList.contains('looking') ? 'WASD · рух　 Q / E · поворот　 Esc · курсор' : 'Оберіть предмет　 F · огляд'
+      : 'Клік · вибрати　 Перетягування · обертати　 Коліщатко · масштаб';
   }
   new MutationObserver(tips).observe(body,{attributes:true,attributeFilter:['class']});
   tips();

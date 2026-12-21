@@ -10,6 +10,106 @@
   const ceiling = /^(WEB_)?(lampada|R3 LED warm dimmable diffuser)$/;
   const bulb = /^(Stair sconces - unlit bulb|Emmision\.001)$/;
 
+  const custom = {value: 0};
+  const diffusers = new Map();
+  const changes = new Map();
+  let fields, loading, original;
+  const dayLights = new Set(['L1_051','L1_052','L1_054','L1_057','L1_058','L1_059',
+    'L2_060','L2_063','L2_066','L2_068','L2_069','L2_113','L2_114','L2_153','Living_LED','Bedroom_LED','Hood']);
+  function enabled(id) {
+    return changes.get(id) ?? (!!night.value || dayLights.has(id));
+  }
+
+  // Fetch once, only after a manual change. This adds no new frame-time texture lookups.
+  async function loadFields() {
+    const response = await fetch('__CIRCUIT_VOLUME__');
+    if (!response.ok) throw Error('Missing fixture light maps');
+    const buf = await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    const length = new DataView(buf).getUint32(0, true);
+    const header = JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,length)));
+    const {width,height,depth} = volume.value.image;
+    if (header.shape.join() !== [width,height,depth].join()) throw Error('Wrong fixture map dimensions');
+    let cursor = 4 + length;
+    for (const field of header.fields) {
+      if (![2,3].includes(field.channel) || field.size.some((n,i) =>
+        n <= 0 || field.origin[i] < 0 || field.origin[i]+n > header.shape[i])) throw Error('Invalid light box');
+      const n = field.size.reduce((a,b)=>a*b);
+      field.bytes = new Uint8Array(buf,cursor,n);
+      cursor += n;
+    }
+    if (cursor !== buf.byteLength) throw Error('Invalid light data');
+    return header.fields;
+  }
+
+  function compose() {
+    if (!fields) return;
+    const {data,width,height} = volume.value.image;
+    // The two presets use the original map. Store just its two artificial light channels.
+    if (!custom.value && !changes.size) return;
+    if (!custom.value) {
+      original = new Uint8Array(data.length/2);
+      for (let i=0;i<data.length;i+=4) {
+        original[i/2] = data[i+2];
+        original[i/2+1] = data[i+3];
+      }
+    }
+    custom.value = Number(changes.size > 0);
+    for (let i=0;i<data.length;i+=4) {
+      data[i+2] = custom.value ? 0 : original[i/2];
+      data[i+3] = custom.value ? 0 : original[i/2+1];
+    }
+    if (!custom.value) original = null;
+    else for (const {key,origin:[ox,oy,oz],size:[w,h,d],bytes,channel} of fields) {
+      if (!enabled(key)) continue;
+      let index = 0;
+      for (let z=oz;z<oz+d;z++) for (let y=oy;y<oy+h;y++) {
+        let dst = 4*((z*height+y)*width+ox)+channel;
+        for (let x=0;x<w;x++,dst+=4) {
+          const value = bytes[index++];
+          if (value) data[dst] += Math.round((255-data[dst])*value/255);
+        }
+      }
+    }
+    volume.value.needsUpdate = true;
+  }
+
+  const tasks = new Map();
+  function refresh() {
+    for (const [id,uniform] of tasks) uniform.value = Number(enabled(id));
+    for (const [material,uniform] of diffusers) {
+      uniform.value = Number(enabled(material.userData.fixtureId));
+      material.emissiveIntensity = uniform.value * material.userData.defaultEmission;
+    }
+    for (const {material,strength,shadeGlass,color,intensity,opacity} of emitters) {
+      const on = enabled(material.userData.fixtureId);
+      if (on) material.emissive.setHex(0xffce91);
+      else material.emissive.copy(color);
+      material.emissiveIntensity = on ? strength : intensity;
+      if (shadeGlass) material.opacity = on ? .62 : opacity;
+    }
+    compose();
+    api.markDirty();
+  }
+
+  function setLights(keys,on) {
+    for (const id of keys) {
+      if (on === (!!night.value || dayLights.has(id))) changes.delete(id);
+      else changes.set(id,on);
+    }
+    refresh();
+    if (changes.size && volume.value && !loading) {
+      loading = loadFields().then(data => {
+        fields = data;
+        refresh();
+        window.dispatchEvent(new Event('lightmapready'));
+      }).catch(error => {
+        loading = null;
+        console.warn('Individual light maps unavailable',error);
+        window.dispatchEvent(new Event('lightmaperror'));
+      });
+    }
+  }
+
   async function load() {
     const response = await fetch('__LIGHT_VOLUME__');
     if (!response.ok) throw Error('Missing room light map');
@@ -42,7 +142,7 @@
   const uniforms = `
     uniform highp sampler3D roomField;
     uniform vec3 roomOrigin, roomScale;
-    uniform float nightMode, electricalMode, fixture;
+    uniform float nightMode, electricalMode, fixture, customMode;
   `;
   const lighting = `
     vec3 roomNormal = normal * mat3(viewMatrix);
@@ -55,7 +155,8 @@
     float ambient = mix(1.0, .14 + .86 * field.r * (.68 + .32 * field.r), furnished);
     vec3 sky = vec3(.85, .92, 1.02) + field.g * vec3(2.35, 2.09, 1.78);
     vec3 lamp = field.b * vec3(1.32, .95, .59);
-    vec3 day = mix(vec3(1.05), sky + lamp, furnished);
+    lamp += field.a * customMode * vec3(1.3, .8, .4);
+    vec3 day = mix(vec3(1.05) + lamp * electricalMode * .30, sky + lamp, furnished);
     // Blue stores ceiling lights, living-room strips and the hood. Alpha
     // stores the extra lamps used at night, including wall sconces and task lights.
     float ceilingLight = field.b * inside;
@@ -64,7 +165,7 @@
     vec3 artificial = ceilingLight * vec3(3.3, 2.42, 1.65) + localLight * vec3(2.6, 1.55, .72);
     vec3 evening = moon + artificial + inside * vec3(.16, .13, .105);
     // Neutral fill keeps sockets readable without shadows from hidden furniture.
-    evening = mix(evening, moon + inside * vec3(.76, .55, .36), electricalMode);
+    evening = mix(evening, moon + inside * vec3(.6, .48, .34) + artificial * .38, electricalMode);
     vec3 lit = totalDiffuse * mix(day, evening, nightMode) * ambient;
     lit += totalSpecular * mix(vec3(1.0), .2 + evening * .54, nightMode) * (.28 + .72 * ambient);
     vec3 emission = totalEmissiveRadiance + vec3(2.9, 2.4, 1.72) * fixture;
@@ -81,7 +182,7 @@
     Object.assign(shader.uniforms, {
       roomField: volume, roomOrigin: origin, roomScale: scale,
       nightMode: night, electricalMode: electrical,
-      fixture: { value: ceiling.test(this.name) ? 1 : 0 }
+      customMode: custom, fixture: diffusers.get(this) || {value:0}
     });
     shader.fragmentShader = uniforms + shader.fragmentShader.replace(
       'vec3 outgoingLight = totalDiffuse + totalSpecular + totalEmissiveRadiance;', lighting
@@ -92,9 +193,10 @@
         vec3 head = roomPosition - deskHead;
         float lens = (1.0 - smoothstep(.046, .06, length(head.xz))) * step(-.06, head.y)
                    * max(smoothstep(.04, .52, -roomNormal.y), 1.0 - smoothstep(-.032, -.012, head.y));
-        vec3 outgoingLight = lit + emission + lens * nightMode * vec3(5.5, 4.35, 3.1);
+        vec3 outgoingLight = lit + emission + lens * taskOn * vec3(5.5, 4.35, 3.1);
       `);
-      shader.fragmentShader = 'uniform vec3 deskHead;\n' + shader.fragmentShader;
+      shader.fragmentShader = 'uniform vec3 deskHead; uniform float taskOn;\n' + shader.fragmentShader;
+      shader.uniforms.taskOn = this.userData.taskOn;
       shader.uniforms.deskHead = { value: this.userData.deskHead };
     }
   }
@@ -107,13 +209,29 @@
       root.updateMatrixWorld(true);
       root.traverse(mesh => {
         if (!mesh.isMesh) return;
+        let node = mesh;
+        while (node.parent && node.parent !== root) node = node.parent;
+        const id = window.HOUSE_DIMENSIONS.fixture(node,mesh);
+        const mat = mesh.material;
+        if (id && (ceiling.test(mat.name) || bulb.test(mat.name) || mat.transmission)) {
+          mesh.material = mat.clone();
+          mesh.material.userData.fixtureId = id;
+          if (ceiling.test(mat.name)) {
+            diffusers.set(mesh.material,{value:Number(enabled(id))});
+            mesh.material.userData.defaultEmission = mat.emissiveIntensity;
+          }
+        }
         // The hood shares its enamel with non-lighting parts of the kitchen.
         if (mesh.name.startsWith('R15_Hood_Underside_Light')) {
           mesh.material = mesh.material.clone();
           mesh.material.userData.hoodLight = true;
+          mesh.material.userData.fixtureId = id;
         }
         if (mesh.name.startsWith('LIB_Office_Task_Lamp_') || mesh.name === 'LIB_Child_Task_Lamp') {
           mesh.material = mesh.material.clone();
+          mesh.material.userData.fixtureId = id;
+          mesh.material.userData.taskOn = {value:Number(enabled(id))};
+          tasks.set(id,mesh.material.userData.taskOn);
           mesh.geometry.computeBoundingBox();
           // Identify the shade in lamp space before turning it with the desk.
           const bounds = mesh.geometry.boundingBox;
@@ -192,20 +310,18 @@
         material.map.anisotropy = 2;
       }
     }
-    api.markDirty();
+    refresh();
   }
 
   window.HOUSE_LIGHTING = {
-    prepare,
+    prepare, enabled, setLights,
+    get custom() {return !!custom.value;},
     get ready() { return !!volume.value; },
     setNight(active) {
       night.value = Number(active);
-      for (const {material, strength, shadeGlass, color, intensity, opacity} of emitters) {
-        if (active) material.emissive.setHex(0xffce91);
-        else material.emissive.copy(color);
-        material.emissiveIntensity = active ? strength : intensity;
-        if (shadeGlass) material.opacity = active ? .62 : opacity;
-      }
+      changes.clear();
+      refresh();
+      window.dispatchEvent(new Event('lightpreset'));
     },
     setElectrical(active) { electrical.value = Number(active); }
   };

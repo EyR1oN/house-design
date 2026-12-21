@@ -106,8 +106,7 @@ const root = path.resolve(process.argv[3] || '.site-dist');
   assert(await cameraNear() > 1, 'Overview needs enough depth precision for paving and window sills');
   const click = selector=>mobile?page.tap(selector):page.click(selector);
   for (const [id, count] of [['leaf', 0], ['leaf', 3], ['dining', 6], ['dining', 0], ['leaf', 3]]) {
-    if (mobile) await click('#settings-toggle');
-    await click('#'+id+'-toggle');
+    await page.evaluate(id=>HOUSE_TABLES.toggle(id==='leaf'?'daily':'guests'),id);
     await page.waitForFunction(count => {
       const floor = window.VIEWER_TEST.models[1];
       const top = floor.getObjectByName('LIB_Dining_Leaf_Top');
@@ -120,8 +119,7 @@ const root = path.resolve(process.argv[3] || '.site-dist');
         && Math.abs(leg.quaternion.y - (count === 6 ? 0 : -Math.SQRT1_2)) < 1e-5
         && Math.abs(end.position.x - (count === 6 ? -1.77 : 0)) < 1e-5;
     }, count);
-    assert.equal(await page.locator('#leaf-toggle').getAttribute('aria-pressed'), String(count === 3));
-    assert.equal(await page.locator('#dining-toggle').getAttribute('aria-pressed'), String(count === 6));
+    assert.equal(await page.evaluate(()=>HOUSE_TABLES.state),count===3?'daily':count===6?'guests':'folded');
     assert.equal(await page.evaluate(() => window.VIEWER_TEST.models[1]
       .getObjectByName('LIB_Living_Coffee_Table').visible), count !== 6);
   }
@@ -224,6 +222,7 @@ const root = path.resolve(process.argv[3] || '.site-dist');
       return Math.hypot(p.x - x, p.z - z) > .02;
     }, start, {timeout:15000});
     await page.keyboard.up('w');
+    await page.evaluate(()=>HOUSE_WALK.release());
     assert.notDeepEqual(await state(),start);
   }
   await click('#walk-toggle');
