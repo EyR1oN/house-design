@@ -142,19 +142,42 @@ def download(tag, archive, path):
                         "--pattern", archive, "--output", str(path)], check=True)
         return
     url = f"https://github.com/{REPO}/releases/download/{tag}/{archive}"
-    for attempt in range(4):
-        try:
-            print("Downloading", tag, archive, flush=True)
-            with urllib.request.urlopen(url, timeout=120) as response, path.open("wb") as f:
-                shutil.copyfileobj(response, f, 1024 * 1024)
-                length = response.headers.get("Content-Length")
-                if length and int(length) != f.tell():
-                    raise OSError("Truncated archive")
-            return
-        except OSError:
-            if attempt == 3:
-                raise
-            time.sleep(2**attempt)
+    print("Downloading", tag, archive, flush=True)
+    # Some connections stall on large responses. Retry only the current
+    # range and still verify the extracted files against the pinned hashes.
+    block = 32 * 1024 * 1024
+    start, total = 0, None
+    with path.open("wb") as f:
+        while total is None or start < total:
+            end = start + block - 1
+            request = urllib.request.Request(url, headers={"Range": f"bytes={start}-{end}"})
+            for attempt in range(4):
+                try:
+                    f.seek(start)
+                    f.truncate()
+                    with urllib.request.urlopen(request, timeout=60) as response:
+                        if response.status == 200 and start == 0:
+                            # Servers that ignore Range can still return the entire file.
+                            shutil.copyfileobj(response, f, 1024 * 1024)
+                            if int(response.headers.get("Content-Length", f.tell())) != f.tell():
+                                raise OSError("Truncated archive")
+                            return
+                        match = re.fullmatch(r"bytes (\d+)-(\d+)/(\d+)", response.headers.get("Content-Range", ""))
+                        if response.status != 206 or not match:
+                            raise OSError("Missing archive range")
+                        first, last, size = map(int, match.groups())
+                        if (first != start or size <= start or last != min(end, size - 1)
+                                or total not in (None, size)):
+                            raise OSError("Unexpected archive range")
+                        shutil.copyfileobj(response, f, 1024 * 1024)
+                        if f.tell() != last + 1:
+                            raise OSError("Truncated archive range")
+                    start, total = last + 1, size
+                    break
+                except OSError:
+                    if attempt == 3:
+                        raise
+                    time.sleep(2**attempt)
 
 
 def plan(rows, previous):

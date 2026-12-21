@@ -20,15 +20,15 @@
     },
     "House_Browser_Viewer/House_Floor_1.glb": {
       "archive": "house_floor_1-01.zip",
-      "sha256": "7b2299faca1814dfd6f71b23791a5eaa08940284c8fbd1f00f7ad78e12a7a278",
-      "size": 135830496,
-      "tag": "house-view-r64"
+      "sha256": "af9ab7f3a295bf0f6c3af02c20db42dd92c01a406f1fec0663aae3d52fc1fcca",
+      "size": 135830132,
+      "tag": "house-assets-r65"
     },
     "House_Browser_Viewer/House_Floor_2.glb": {
       "archive": "house_floor_2-01.zip",
-      "sha256": "08c18d76fe9125dcf9d0f15c1c4bf185cd26e1ff6f5823552a485595fa7cd494",
-      "size": 100515080,
-      "tag": "house-view-r64"
+      "sha256": "d7305dbd192355419f7a8425f648c1bf89ddb0579d6f1e46afb2ea57ecfc55dc",
+      "size": 100514728,
+      "tag": "house-assets-r65"
     },
     "House_Browser_Viewer/House_Floor_3.glb": {
       "archive": "house_floor_3-01.zip",
@@ -68,9 +68,9 @@
     },
     "House_Library_Design/House_Library_Design.blend": {
       "archive": "blender-01.zip",
-      "sha256": "2bd02244de98ffaee1c608d32b663db90f4a07a320f48a885c4a71905747baf1",
-      "size": 383690780,
-      "tag": "house-assets-r64"
+      "sha256": "d17087e46615cae7171476d268b92dadac7e6ebdf238f8f1d19f386e62816b78",
+      "size": 383690253,
+      "tag": "house-assets-r65"
     },
     "House_Library_Design/Ready_Furniture_Library.blend": {
       "archive": "furniture-01.zip",

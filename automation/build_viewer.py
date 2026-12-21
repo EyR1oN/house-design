@@ -1,5 +1,6 @@
 """Pack the current GLBs and gallery images into an offline viewer. Never edits .blend."""
 from pathlib import Path
+from dimensions import add_dimensions
 import argparse
 import base64
 import hashlib
@@ -86,7 +87,7 @@ def lighting_script(site=None):
 def build(output):
     if output.suffix.lower() != '.html':
         raise ValueError('Output must be an HTML file.')
-    template = (ROOT / 'House_Browser_Viewer/viewer_template.html').read_text(encoding='utf-8')
+    template = add_dimensions((ROOT / 'House_Browser_Viewer/viewer_template.html').read_text(encoding='utf-8'))
     template = template.replace('</body>', f'{ASSET_MARKER}</body>', 1)
     if template.count(MARKER) != 1:
         raise ValueError('Viewer template must contain exactly one data marker.')

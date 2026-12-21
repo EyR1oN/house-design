@@ -1,5 +1,6 @@
 """Build public HTML and PDF from the current exported models and render gallery."""
 from pathlib import Path
+from dimensions import add_dimensions
 import argparse
 from datetime import datetime, timezone
 import gzip
@@ -179,7 +180,7 @@ def build(output, site_url):
         image_path.write_bytes(content)
         image_paths.append(image_path)
         data['photos'].append({'title': title, 'url': name})
-    template = (ROOT / 'House_Browser_Viewer/viewer_template.html').read_text(encoding='utf-8')
+    template = add_dimensions((ROOT / 'House_Browser_Viewer/viewer_template.html').read_text(encoding='utf-8'))
     if template.count(FIRST_PERSON_MARKER) != 1:
         raise ValueError('Viewer template must contain exactly one first-person script marker.')
     first_person = (ROOT / 'House_Browser_Viewer/first_person.js').read_text(encoding='utf-8')

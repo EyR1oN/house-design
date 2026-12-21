@@ -47,7 +47,7 @@ const root = path.resolve(process.argv[3] || '.site-dist');
     };
   });
   assert.deepEqual(foyer, {
-    stale:[], block:[8335,300,-2250], laundry:[8335,1050,-2450],
+    stale:[], block:[8335,300,-2250], laundry:[8335,900,-2450],
     panel:[8385,1550,-560], porch:[8878,2500,-1420], side:[1094,42,-478], switches:3, leaf:-3315
   });
   // Verify the assembled viewer, including the hidden storey. Heights are floor-relative.
@@ -74,10 +74,10 @@ const root = path.resolve(process.argv[3] || '.site-dist');
   assert.deepEqual(layout, {
     basin: true, legacyVanity: false, bathroom: [2090, 2200, 1120, 1120],
     stale: [], lights: [2670, 2000], terrace: [76, 0, 0], tv: [800, 960],
-    power: [2350, 2270], dock: [240, -8330], panel: [8385, 1550, -7920], wardrobe: [1050, -6040]
+    power: [2350, 2330], dock: [240, -8330], panel: [8385, 1550, -7920], wardrobe: [900, -6040]
   });
   // Check the rendered solids, including window groups on the hidden floor.
-  // The wall reveals and the original sill tops share a height in revision 46.
+  // R64 has four 20 mm thresholds at floor level and one stair sill on L1.
   const sills = await page.evaluate(()=>{
     const {models, Vector3} = window.VIEWER_TEST;
     return [1,2].map(level=>{
@@ -95,8 +95,8 @@ const root = path.resolve(process.argv[3] || '.site-dist');
       return [...corners].map(key=>Number(key.split(',')[1])).sort((a,b)=>a-b);
     });
   });
-  for (const [level, tops] of [[0,[970,970,1800]], [1,[3200,4100,4100,4200,4500]]]) {
-    const heights = tops.flatMap(top=>[...Array(4).fill(top-25), ...Array(4).fill(top)]).sort((a,b)=>a-b);
+  for (const [level, tops] of [[0,[0,970,1800,1900]], [1,[3200,3200,3200,4100]]]) {
+    const heights = tops.flatMap(top=>[...Array(4).fill(top-(top===level*3200?20:25)), ...Array(4).fill(top)]).sort((a,b)=>a-b);
     const separation = sills[level].map((height,i)=>height-heights[i]);
     assert.equal(separation.length, heights.length);
     assert(separation.every(mm=>mm>=2 && mm<=6), 'Sill overlaps a reveal or obscures the frame');
@@ -147,7 +147,7 @@ const root = path.resolve(process.argv[3] || '.site-dist');
     await click('#fold');
     await click('#unfold');
     await click('#photos-button');
-    assert.equal(await page.locator('#photos-grid figure').count(),40);
+    assert.equal(await page.locator('#photos-grid figure').count(),41);
     await click('#close-photos');
   }
   await click('#walk-toggle');
@@ -176,7 +176,7 @@ const root = path.resolve(process.argv[3] || '.site-dist');
       sconces, guides, hood, shadows: renderer.shadowMap.enabled};
   });
   assert.deepEqual(modeCheck, {changed:true, restored:true, dynamicLights:0, refractive:0,
-    sconces:11, guides:0, hood:2, shadows:false});
+    sconces:10, guides:0, hood:2, shadows:false});
   const state=()=>page.evaluate(()=>{
     const c=window.VIEWER_TEST.camera;
     return {x:c.position.x,z:c.position.z,yaw:c.rotation.y,pitch:c.rotation.x};

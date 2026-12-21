@@ -569,7 +569,7 @@
 
   button.addEventListener('click', () => active ? void exitWalk() : void enterWalk());
   renderer.domElement.addEventListener('click', event => {
-    if (active && event.pointerType !== 'touch' && !event.sourceCapabilities?.firesTouchEvents &&
+    if (active && !document.body.classList.contains('measuring') && event.pointerType !== 'touch' && !event.sourceCapabilities?.firesTouchEvents &&
         document.pointerLockElement !== renderer.domElement) lockPointer();
   });
   function applyLook(deltaX, deltaY) {
@@ -649,7 +649,7 @@
       applyLook(event.clientX - lastPointerX, event.clientY - lastPointerY);
       lastPointerX = event.clientX;
       lastPointerY = event.clientY;
-    } else if (event.target === renderer.domElement) {
+    } else if (event.target === renderer.domElement && !document.body.classList.contains('measuring')) {
       // Touchpads can fail to acquire pointer lock in some browser contexts.
       // Track the pointer while it remains over the 3D view as a fallback.
       applyLook(event.movementX || 0, event.movementY || 0);
@@ -670,7 +670,8 @@
   });
   document.addEventListener('keydown', event => {
     if (!active || !['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight'].includes(event.code)) return;
-    if (event.target instanceof HTMLElement && event.target.closest('input,select,textarea')) return;
+    if (document.querySelector('dialog[open]') ||
+        (event.target instanceof HTMLElement && event.target.closest('input,select,textarea'))) return;
     event.preventDefault();
     keyState.add(event.code);
   });
