@@ -31,7 +31,7 @@
 <rect x="689.50" y="1637.00" width="43.70" height="43.70" fill="none" stroke="#737986" stroke-dasharray="5 4"/>
 <circle cx="451.99" cy="1401.25" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_001_SOCKET / Double outlet under the entry switches / 0.30m</title></circle>
 <circle cx="451.99" cy="1420.8" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_003_SWITCH / Entry and hall together / independent porch light / 0.90m</title></circle>
-<circle cx="393.317" cy="1177" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_004_SWITCH / Kitchen ceiling, second key spare / 0.90m</title></circle>
+<circle cx="393.317" cy="1177" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_004_SWITCH / Kitchen and living ceiling lights, keys 1 and 2 / 0.90m</title></circle>
 <circle cx="452.6" cy="1208.58" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_007_SOCKET / Fridge; accessible upper cabinet service position / 2.22m</title></circle>
 <circle cx="514.7" cy="1208.58" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_008_SOCKET / Oven outlet below oven / 0.22m</title></circle>
 <circle cx="545.75" cy="1208.58" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_009_SOCKET / Microwave outlet above microwave / 1.65m</title></circle>
@@ -55,7 +55,7 @@
 <circle cx="574.5" cy="1280.5" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_058 / Ceiling / 2.88m</title></circle>
 <circle cx="174.3" cy="644.55" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_059 / Storage light / 1.90m</title></circle>
 <circle cx="176.6" cy="1208.58" r="8" fill="#777b85" stroke="#fff" stroke-width="2"><title>E1_070_FAN_POINT / Humidity extraction provision; duct and supply specification pending / 2.40m</title></circle>
-<circle cx="257.272" cy="431.8" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_092_SWITCH / Living ceiling and LED strips / 0.90m</title></circle>
+<circle cx="257.272" cy="431.8" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_092_SWITCH / Kitchen and living ceiling lights, keys 1 and 2 / 0.90m</title></circle>
 <circle cx="620.5" cy="1208.58" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_093_SOCKET / Kitchen boiler on window return / 1.68m</title></circle>
 <circle cx="245.83" cy="300.19" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_094_SWITCH / Lower two-way stair light control beside terrace door, before first step / 0.90m</title></circle>
 <circle cx="124.848" cy="429.5" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_097 / Lower stair wall light controlled together with the upper sconce / 2.67m</title></circle>

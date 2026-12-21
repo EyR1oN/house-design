@@ -9,14 +9,11 @@
   const coordSign = w => alongY(w)?sides[w.face]:-sides[w.face];
   const ids = new Map(walls.flatMap(w=>w.points.map(t=>[t.id,{w,t}])));
   const electricalNode = name => ids.get(name.match(/^E\d_\d+_(?:SOCKET|SWITCH|PANEL|HOB_CONNECTION)/)?.[0]);
-  const objects = /^(?:LIB_|R\d+_(?:Kitchen|Dining|Laundry|Office|Hood))/;
+  const objects = /^(?:LIB_|Kitchen_|R15_|Wardrobe_Slider_|R9_Tower_|R11_Side_|R12_(?:Vanity_|Round_Mirror_)|R7_(?:Gas_Boiler|Boiler_)|R\d+_(?:Kitchen|Dining|Laundry|Office|Hood))/;
   const structure = /^(?:Walls|R7_TV_Continuous_Plaster|Bath_Wall_Cladding)/;
   const frames = /^(?:PART_R_L\d_(?:WINDOWS|DOORS)|LIB_Door_|.*(?:Sill|Glazing|Glazed))/i;
   const floors = /^(?:PART_R_L\d_FLOOR|R18_Ceiling)/;
   const mm = n => Math.round(1000*Math.abs(n));
-  const tags = {light:'світильник',electric:'розетку, світильник або вимикач',wall:'стіну',object:'предмет меблів',
-    levels:'стіну, підлогу або стелю',opening:'вікно або двері',auto:'розетку, стіну, вікно або меблі'};
-
   const lights=__LIGHT_POINTS__;
   const lampByKey=new Map(lights.map(p=>[p.mesh || p.id,p]));
   const indoor=w=>!['Фасад','Балкони'].includes(w.room);
@@ -135,23 +132,14 @@
     if(root===api.models[3])return;
     const floor=root===api.models[2]?2:1;
     const group=walls.filter(w=>w.floor===floor);
-    if(['auto','electric','light'].includes(mode)) {
-      const lamp=lampAt(node,group,floor);
-      if(lamp || mode==='light')return lamp;
-    }
+    const lamp=lampAt(node,group,floor);
+    if(lamp)return lamp;
     const match=electricalNode(name);
-    if(!['auto','wall','electric'].includes(mode) && match)return;
-    if(mode==='opening' && !frames.test(name))return;
-    if(mode==='object' && !objects.test(name))return;
-    if(mode==='levels' && !floors.test(name) && !structure.test(name))return;
-    if(mode==='electric' && !structure.test(name) && !match)return;
-    if(mode==='wall' && !structure.test(name) && !match && !frames.test(name))return;
-    if(match)return mode==='wall'?{w:match.w}:match;
+    if(match)return match;
     if(structure.test(name)) {
       const w=wallAt(group,hit,dir);
       if(!w)return;
-      if(mode==='levels')return {w,u:station(w,pos),levels:true,pos};
-      if(mode==='auto'||mode==='electric') {
+      {
         // Only enlarge tap targets on the same visible wall, never across a corner.
         const rect=canvas.getBoundingClientRect(), target=pos.clone().project(api.camera);
         let best=event.pointerType==='touch'?24:12, near;
@@ -170,11 +158,11 @@
         }
         if(near)return {w,t:near};
       }
-      return mode==='electric'?null:{w};
+      return {w};
     }
     if(frames.test(name)) {
       const m=openingAt(group,pos,name);
-      if(m)return mode==='wall'?{w:m.w}:m;
+      if(m)return m;
       return;
     }
     if(floors.test(name)) {
@@ -206,12 +194,9 @@
       el.append(hint);
     }
   }
-  function measureObject(node,floor) {
-    const box=new api.Box3().setFromObject(node,true);
-    const family=node.name.match(/^LIB_(?:Kitchen_Peninsula|Laundry_Washer|Laundry_Dryer|Kitchen_Dry_Storage|Dining_Console|Dining_Leaf)/)?.[0];
-    if(family) for(const n of api.models[floor].children) {
-      if(n.visible && n.name.startsWith(family))box.expandByObject(n,true);
-    }
+  function measureObject({node,members=[node],name}) {
+    const box=new api.Box3();
+    for(const part of members)if(part.visible)box.expandByObject(part,true);
     if(box.isEmpty())return;
     const {min,max}=box, size=box.getSize(vector()), eye=api.camera.position;
     const A=vector().set(eye.x>(min.x+max.x)/2?max.x:min.x,min.y,eye.z>(min.z+max.z)/2?max.z:min.z);
@@ -219,10 +204,8 @@
     const C=A.clone(); C.z=min.z+max.z-A.z;
     const D=A.clone(); D.y=max.y;
     span(A,B,mm(size.x)); span(A,C,mm(size.z)); span(A,D,mm(size.y),blue);
-    const title=/Desk/.test(node.name)?'Стіл':/Sofa/.test(node.name)?'Диван':
-      /Peninsula/.test(node.name)?'Півострів':/Bed_?\d*$/.test(node.name)?'Ліжко':'Предмет';
-    describe(title+' · габарити по осях моделі, мм',
-      [`X ${mm(size.x)}`,`Z ${mm(size.z)}`,`Висота ${mm(size.y)}`]);
+    describe(name+' · габарити, мм',
+      [`По підлозі ${mm(size.x)} × ${mm(size.z)}`,`Висота ${mm(size.y)}`]);
   }
   function surfaceBelow(w,t) {
     const root=api.models[w.floor];
@@ -335,6 +318,10 @@
       return {x:(p.x+1)*W/2,y:(1-p.y)*H/2};
     }
     const used=[];
+    // Position measurements along their actual line, outside the floating card.
+    const view=overlay.getBoundingClientRect(), card=$('inspect').getBoundingClientRect();
+    const behindCard=(x,y,width)=>x+width/2+5>card.left-view.left && x-width/2-5<card.right-view.left &&
+      y+15>card.top-view.top && y-15<card.bottom-view.top;
     let index=0;
     function paint(type,attrs,label) {
       let el=overlay.children[index++];
@@ -385,7 +372,7 @@
       if((hi-lo)*len<Math.min(width+6,Math.abs(dx/len)*width+34))continue;
       for(const k of [.5,.33,.67,.2,.8]) {
         const t=lo+(hi-lo)*k, X=x(t),Y=y(t);
-        if(X<width/2+2 || X>W-width/2-2 || Y<14 || Y>H-14 ||
+        if(behindCard(X,Y,width) || X<width/2+2 || X>W-width/2-2 || Y<14 || Y>H-14 ||
            used.some(o=>Math.abs(X-o.X)<(width+o.width)/2+4 && Math.abs(Y-o.Y)<26))continue;
         const box={X,Y,width,color,value};
         labels.push(box); used.push(box);
@@ -404,4 +391,11 @@
     }
     while(overlay.children.length>index)overlay.lastChild.remove();
   }
-  window.HOUSE_DIMENSIONS={render};
+  function fixture(node,mesh) {
+    if(node.name.startsWith('R3_LED_Living_'))return 'Living_LED';
+    if(node.name.startsWith('R3_LED_Closet_'))return 'L2_114';
+    if(mesh.material.name==='WEB_R3 LED warm dimmable diffuser')return 'Bedroom_LED';
+    if(node.name.startsWith('R15_Hood_Underside_Light'))return 'Hood';
+    if(/^LIB_(Child_Task_Lamp|Office_Task_Lamp_[12])$/.test(node.name))return node.name;
+    return lampPoint(node)?.id;
+  }

@@ -146,7 +146,7 @@
     }
   }
 
-  function addObstacleBox(mesh) {
+  function addObstacleBox(mesh, grid=obstacles) {
     const geometry = mesh.geometry;
     if (!geometry.boundingBox) geometry.computeBoundingBox();
     if (!geometry.boundingBox) return;
@@ -162,7 +162,7 @@
     if (!diningTop && (width < 0.055 || depth < 0.055 || width > 4.5 || depth > 4.5)) return;
     if (box.max.y < 0.05 || box.min.y > floorOffset + 2.8) return;
     const item = { minX: box.min.x, maxX: box.max.x, minZ: box.min.z, maxZ: box.max.z, minY: box.min.y, maxY: box.max.y };
-    addToGrid(obstacles, item.minX, item.maxX, item.minZ, item.maxZ, item);
+    addToGrid(grid, item.minX, item.maxX, item.minZ, item.maxZ, item);
   }
 
   function isPartOf(mesh, name) {
@@ -186,6 +186,15 @@
     return false;
   }
 
+  const dining=new Map();
+  function refreshDining() {
+    dining.clear();
+    if (!floorModels.length) return;
+    for (const part of api.models[1].children) {
+      if (!part.name.startsWith('LIB_Dining_') || part.userData.diningHidden) continue;
+      part.traverse(node=>{if (node.isMesh) addObstacleBox(node,dining);});
+    }
+  }
   function buildNavigation() {
     surfaces = new Map();
     walls = new Map();
@@ -257,7 +266,7 @@
         // doorway as one giant furniture obstacle.
         if (mesh.userData.viewer_clip_with_walls) return;
         for (let node = mesh; node; node = node.parent) {
-          if (node.userData?.diningHidden) return;
+          if (node.name.startsWith('LIB_Dining_') || node.userData?.diningHidden) return;
         }
         if (isPartOf(mesh, 'LIB_Living_Corner_Sofa')) return;
         addObstacleBox(mesh);
@@ -330,11 +339,16 @@
   }
 
   function blockedByFurniture(x, z, y) {
-    for (const box of nearbyItems(obstacles, x, z, playerRadius)) {
+    for (const grid of [obstacles,dining]) for (const box of nearbyItems(grid,x,z,playerRadius)) {
       if (box.maxY < y + 0.12 || box.minY > y + playerHeight) continue;
       const closestX = clamp(x, box.minX, box.maxX);
       const closestZ = clamp(z, box.minZ, box.maxZ);
-      if (Math.hypot(x - closestX, z - closestZ) < playerRadius) return true;
+      if (Math.hypot(x - closestX, z - closestZ) >= playerRadius) continue;
+      // The extended table can appear around a visitor. Let them step out.
+      const here=camera.position;
+      if (active && grid===dining && Math.hypot(here.x-clamp(here.x,box.minX,box.maxX),
+          here.z-clamp(here.z,box.minZ,box.maxZ))<playerRadius) continue;
+      return true;
     }
     return false;
   }
@@ -397,18 +411,53 @@
     if (window.VIEWER_ERROR) throw new Error(window.VIEWER_ERROR);
   }
 
-  function updatePointerState() {
-    const locked = document.pointerLockElement === renderer.domElement;
-    if (!locked) keyState.clear();
-    help.hidden = true;
-    document.body.classList.toggle('walking', active);
-    if (active) status.textContent = 'Прогулянка';
+  // Cursor mode is explicit. Losing pointer lock never arms hover-look again.
+  const resume=document.createElement('button');
+  resume.id='resume-look';
+  resume.textContent='Огляд · F';
+  resume.hidden=true;
+  button.after(resume);
+  let looking=false, mouseWalk=false;
+  function setLook(on) {
+    looking=active && mouseWalk && on;
+    document.body.classList.toggle('looking',looking);
+    resume.hidden=!active || !mouseWalk || looking;
+    stopInput();
     api.markDirty();
   }
-
-  async function enterWalk() {
+  function release() {
+    if (looking) setLook(false);
+    if (document.pointerLockElement===renderer.domElement) document.exitPointerLock();
+  }
+  function resumeLook(){
+    if (!active || document.body.classList.contains('settings-open')) return;
+    mouseWalk=true;
+    window.dispatchEvent(new Event('houselook'));
+    setLook(true);
+    lockPointer();
+  }
+  resume.onclick=resumeLook;
+  function updatePointerState() {
+    if (document.pointerLockElement!==renderer.domElement) setLook(false);
+    else if (!looking && !initializing) release();
+  }
+  document.addEventListener('keydown',event=>{
+    if (!active || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+    if (event.key==='Escape' && looking) {
+      release();
+      event.preventDefault();
+    } else if (event.code==='KeyF' && !event.target.closest('input,select,textarea') &&
+               !document.body.classList.contains('settings-open')) {
+      event.preventDefault();
+      if (looking) release(); else resumeLook();
+    }
+  });
+  window.addEventListener('blur',release);
+  async function enterWalk(event) {
     if (active || initializing) return;
     initializing = true;
+    mouseWalk = event.pointerType!=='touch' && !event.sourceCapabilities?.firesTouchEvents;
+    if (mouseWalk) lockPointer();
     button.disabled = true;
     const view = Number(document.querySelector('[data-floor].active')?.dataset.floor || 1);
     const selected = view === 2 ? 2 : 1;
@@ -446,6 +495,7 @@
       floorModels = [{ root: lower, floor: 1 }, { root: upper, floor: 2 }];
       scene.updateMatrixWorld(true);
       buildNavigation();
+      refreshDining();
 
       const spawn = findSpawn(selected);
       feetY = spawn.y;
@@ -466,7 +516,9 @@
       active = true;
       previousTime = performance.now();
       button.textContent = 'Вийти';
-      updatePointerState();
+      document.body.classList.add('walking');
+      help.hidden=true;
+      setLook(mouseWalk);
     } catch (error) {
       active = false;
       if (document.pointerLockElement === renderer.domElement) document.exitPointerLock();
@@ -497,7 +549,7 @@
     if (!active) return;
     const selected = feetY >= floorOffset / 2 ? 2 : 1;
     active = false;
-    stopInput();
+    setLook(false);
     document.body.classList.remove('walking');
     if (document.pointerLockElement === renderer.domElement) document.exitPointerLock();
     scene.remove(...floorModels.map(item => item.root));
@@ -567,11 +619,7 @@
     return move(dx, dz) || Boolean(turnInput);
   }
 
-  button.addEventListener('click', () => active ? void exitWalk() : void enterWalk());
-  renderer.domElement.addEventListener('click', event => {
-    if (active && !document.body.classList.contains('measuring') && event.pointerType !== 'touch' && !event.sourceCapabilities?.firesTouchEvents &&
-        document.pointerLockElement !== renderer.domElement) lockPointer();
-  });
+  button.addEventListener('click', event => active ? void exitWalk() : void enterWalk(event));
   function applyLook(deltaX, deltaY) {
     yaw -= deltaX * 0.0022;
     pitch = clamp(pitch - deltaY * 0.0022, -1.38, 1.38);
@@ -642,14 +690,14 @@
   }
   document.addEventListener('pointerlockchange', updatePointerState);
   document.addEventListener('mousemove', event => {
-    if (!active || event.sourceCapabilities?.firesTouchEvents) return;
-    if (document.pointerLockElement === renderer.domElement) {
+    if (!active || event.sourceCapabilities?.firesTouchEvents || document.body.classList.contains('settings-open')) return;
+    if (looking && document.pointerLockElement === renderer.domElement) {
       applyLook(event.movementX, event.movementY);
     } else if (dragLooking) {
       applyLook(event.clientX - lastPointerX, event.clientY - lastPointerY);
       lastPointerX = event.clientX;
       lastPointerY = event.clientY;
-    } else if (event.target === renderer.domElement && !document.body.classList.contains('measuring')) {
+    } else if (looking && event.target === renderer.domElement) {
       // Touchpads can fail to acquire pointer lock in some browser contexts.
       // Track the pointer while it remains over the 3D view as a fallback.
       applyLook(event.movementX || 0, event.movementY || 0);
@@ -670,7 +718,7 @@
   });
   document.addEventListener('keydown', event => {
     if (!active || !['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight'].includes(event.code)) return;
-    if (document.querySelector('dialog[open]') ||
+    if (document.querySelector('.settings-open,dialog[open]') ||
         (event.target instanceof HTMLElement && event.target.closest('input,select,textarea'))) return;
     event.preventDefault();
     keyState.add(event.code);
@@ -682,6 +730,7 @@
   window.addEventListener('housesettings', stopInput);
 
   window.HOUSE_WALK = {
+    release, refreshDining, get looking(){return looking;},
     get active() { return active; },
     update() {
       const now = performance.now();

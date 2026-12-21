@@ -171,11 +171,15 @@ def light_points():
 
 
 def add_dimensions(template):
+    from circuits import catalogue
     viewer = DATA.parents[1] / 'House_Browser_Viewer'
     css = (viewer / 'dimensions.css').read_text(encoding='utf8')
     js = (viewer / 'dimensions.js').read_text(encoding='utf8')
+    css += '\n' + (viewer / 'circuits.css').read_text(encoding='utf8')
+    js += '\n' + (viewer / 'circuits.js').read_text(encoding='utf8').replace('__DEVICES__', catalogue())
     js = js.replace('/*__MEASURE_SCENE__*/', (viewer / 'measure_scene.js').read_text(encoding='utf8'))
     js = js.replace('__LIGHT_POINTS__', json.dumps(light_points(), separators=(',', ':')))
+    js += '\n' + (viewer / 'object_menu.js').read_text(encoding='utf8')
     data = json.dumps(schedule(), ensure_ascii=False, separators=(',', ':'))
     if template.count('__DIMENSIONS__') != 1:
         raise ValueError('Missing dimensions placeholder')

@@ -75,13 +75,16 @@ def reachable_node_indices(document):
 
 def lighting_script(site=None):
     folder = ROOT / 'House_Browser_Viewer'
-    payload = read_asset(folder / 'lighting.bin.gz')
-    if site is None:
-        url = 'data:application/octet-stream;base64,' + base64.b64encode(payload).decode('ascii')
-    else:
-        url = 'lighting-' + hashlib.sha256(payload).hexdigest()[:12] + '.bin'
-        (site / url).write_bytes(payload)
-    return (folder / 'lighting.js').read_text(encoding='utf-8').replace('__LIGHT_VOLUME__', url)
+    script = (folder / 'lighting.js').read_text(encoding='utf-8')
+    for name, marker in [('lighting', '__LIGHT_VOLUME__'), ('circuits', '__CIRCUIT_VOLUME__')]:
+        payload = read_asset(folder / (name + '.bin.gz'))
+        if site is None:
+            url = 'data:application/octet-stream;base64,' + base64.b64encode(payload).decode('ascii')
+        else:
+            url = name + '-' + hashlib.sha256(payload).hexdigest()[:12] + '.bin'
+            (site / url).write_bytes(payload)
+        script = script.replace(marker, url)
+    return script
 
 
 def build(output):

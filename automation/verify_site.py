@@ -33,7 +33,9 @@ def verify(root):
     pdf = PdfReader(root / 'house-design.pdf')
     assert len(pdf.pages) == info['pdf_pages']
     assert 'Будинок' in pdf.pages[0].extract_text()
-    assert 'dining-toggle' in page and 'leaf-toggle' in page and 'dining_pivot' in page and 'gateleg_pivot' in page
+    assert 'window.HOUSE_TABLES' in page and 'dining_pivot' in page and 'gateleg_pivot' in page
+    assert 'window.HOUSE_INSPECT' in page and 'window.HOUSE_BOILER' in page
+    assert not any(old in page for old in ['dining-toggle', 'leaf-toggle', 'wire-pick', 'boiler-toggle', 'd-list'])
     assert 'window.HOUSE_WALK' in page
     assert 'id="joystick"' in page and 'id="settings-toggle"' in page
     assert '__VIEWER_CSS__' not in page
@@ -49,6 +51,25 @@ def verify(root):
     for index in range(4):
         plane = raw[28 + index * count:28 + (index + 1) * count]
         assert max(plane) > min(plane), f'Empty lighting channel {index}'
+    assert 'window.HOUSE_CIRCUITS' in page and '__DEVICES__' not in page
+    maps = re.search(r"fetch\('(circuits-([0-9a-f]{12})\.bin)'\)", page)
+    assert maps and '__CIRCUIT_VOLUME__' not in page
+    compressed = (root / maps[1]).read_bytes()
+    assert hashlib.sha256(compressed).hexdigest()[:12] == maps[2]
+    data_bytes = gzip.decompress(compressed)
+    start = 4 + struct.unpack_from('<I', data_bytes)[0]
+    header = json.loads(data_bytes[4:start])
+    assert header['shape'] == [w, h, d]
+    fields = header['fields']
+    points = json.loads((Path(__file__).resolve().parents[1] /
+                         'House_Library_Design/data/electrical_points.json').read_bytes())
+    expected = {p['id'] for p in points if p['type'] == 'LIGHT_POINT'}
+    assert expected <= {f['key'] for f in fields}
+    for field in fields:
+        a, b, c = field['size']
+        assert a*b*c > 0 and field['channel'] in (2, 3)
+        start += a*b*c
+    assert start == len(data_bytes)
     assert 'electrical-toggle' in page
     assert 'data-design-status' in page and 'PROPOSED' in page
     assert 'KeyW' in page and 'ArrowUp' in page

@@ -46,7 +46,7 @@
   <nav aria-label="Інструменти">
     <button id="unfold" data-icon="panel" aria-label="Розгорнути панель"></button>
     <button id="reset" data-icon="focus" aria-label="Весь поверх"></button>
-    <button id="measure-toggle" data-icon="ruler" aria-label="Розміри" disabled><span>Розміри</span></button>
+    <button id="measure-toggle" data-icon="ruler" aria-label="Рулетка між двома точками" disabled><span>Рулетка</span></button>
     <button id="photos-button" data-icon="photos" aria-label="Галерея"><span>Галерея</span></button>
     <button id="capture" data-icon="camera" aria-label="Зберегти знімок"></button>
     <button id="expand" data-icon="expand" aria-label="На весь екран"></button>
@@ -4098,12 +4098,13 @@ function ju() {
   const changed = window.HOUSE_WALK?.active ? window.HOUSE_WALK.update() : rn.update();
   if (Bi || changed || bl) {
     updateDepthRange();
+    window.HOUSE_INSPECT?.sync();
     $t.render(Ln, xn);
     window.HOUSE_DIMENSIONS?.render();
     Bi = false;
   }
 }
-ju();El(1);window.VIEWER_TEST={Box3:Zt,Ray:Vn,PointLight:wi,Data3DTexture:eo,renderer:$t,scene:Ln,camera:xn,controls:rn,showFloor:El,loadAllFloors,fit:Cs,models:ya,Vector3:P,setInternalMode(m){Ma=m;updateDepthRange()},setCut(v){Ku=v;Ju()},markDirty(){Bi=!0}};})();
+ju();El(1);window.VIEWER_TEST={Box3:Zt,Ray:Vn,HighlightMaterial:pn,PointLight:wi,Data3DTexture:eo,renderer:$t,scene:Ln,camera:xn,controls:rn,showFloor:El,loadAllFloors,fit:Cs,models:ya,Vector3:P,setInternalMode(m){Ma=m;updateDepthRange()},setCut(v){Ku=v;Ju()},markDirty(){Bi=!0}};})();
 /**
  * @license
  * Copyright 2010-2025 Three.js Authors
@@ -4111,27 +4112,8 @@ ju();El(1);window.VIEWER_TEST={Box3:Zt,Ray:Vn,PointLight:wi,Data3DTexture:eo,ren
  */
 </script><script>(() => {
   const api = window.VIEWER_TEST;
-  const firstFloor = document.querySelector('[data-floor="1"]');
-  function control(id, layout) {
-    const button = document.createElement('button');
-    button.id = id;
-    button.className = 'wide';
-    button.onclick = () => change(layout === state ? 'folded' : layout);
-    document.querySelector('#actions').append(button);
-    return button;
-  }
-  const leaf = control('leaf-toggle', 'daily');
-  const consoleTable = control('dining-toggle', 'guests');
   const hinges = [], consoleParts = [], settings = [], stowed = [], seats = [];
   let state = 'daily', animation = 0;
-
-  function sync() {
-    leaf.hidden = consoleTable.hidden = !firstFloor.classList.contains('active');
-    leaf.setAttribute('aria-pressed', String(state === 'daily'));
-    consoleTable.setAttribute('aria-pressed', String(state === 'guests'));
-    leaf.textContent = state === 'daily' ? 'Скласти столик' : 'Підняти столик · 3 місця';
-    consoleTable.textContent = state === 'guests' ? 'Скласти консоль' : 'Розкласти консоль · 6 місць';
-  }
 
   function transform(node, pose) {
     const position = node.position.clone(), rotation = node.quaternion.clone(), scale = node.scale.clone();
@@ -4234,18 +4216,18 @@ ju();El(1);window.VIEWER_TEST={Box3:Zt,Ray:Vn,PointLight:wi,Data3DTexture:eo,ren
     for (const {node, daily, extended} of consoleParts) setPose(node, state === 'guests' ? extended : daily);
     arrange(state);
     api.models[1].updateMatrixWorld(true);
+    window.HOUSE_WALK?.refreshDining();
+    window.dispatchEvent(new Event("housepose"));
     api.markDirty();
   }
 
   function change(next) {
     const root = api.models[1];
-    if (!window.VIEWER_READY || !root || leaf.hidden ||
-        document.body.matches('.walk-mode, .electrical-mode')) return;
+    if (!window.VIEWER_READY || !root?.visible || window.HOUSE_ELECTRICAL_MODE.active) return;
     if (animation) finish();
     if (!hinges.length) prepare(root);
     const previous = state;
     state = next;
-    sync();
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
     arrange('folded');
     const stages = [];
@@ -4276,7 +4258,6 @@ ju();El(1);window.VIEWER_TEST={Box3:Zt,Ray:Vn,PointLight:wi,Data3DTexture:eo,ren
   document.addEventListener('click', event => {
     if (animation && event.target.closest('#walk-toggle, #electrical-toggle, [data-floor]')) finish();
   }, true);
-  new MutationObserver(sync).observe(firstFloor, {attributes: true, attributeFilter: ['class']});
-  sync();
+  window.HOUSE_TABLES = {get state(){return state;}, toggle(layout){change(layout===state?'folded':layout);}};
 })();
 </script><script>__FIRST_PERSON_SCRIPT__</script><script>__DIMENSIONS__</script></body></html>

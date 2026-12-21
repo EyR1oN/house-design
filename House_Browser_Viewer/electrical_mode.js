@@ -7,17 +7,9 @@
   button.id = 'electrical-toggle';
   button.className = 'wide';
   button.type = 'button';
-  button.textContent = 'Режим електрика';
+  button.textContent = 'Сховати меблі';
   button.setAttribute('aria-pressed', 'false');
   document.querySelector('#modes').append(button);
-
-  const help = document.createElement('p');
-  help.id = 'electrical-help';
-  help.setAttribute('data-design-status', 'PROPOSED');
-  help.className = 'subtle';
-  help.hidden = true;
-  help.textContent = 'Показано стаціонарні світильники та запропоновані електроточки. Меблі й переносні лампи приховані.';
-  button.insertAdjacentElement('afterend', help);
 
   const changedVisibility = new Map();
   let enabled = false;
@@ -87,8 +79,8 @@
     }
     document.body.classList.toggle('electrical-mode', enabled);
     button.setAttribute('aria-pressed', String(enabled));
-    button.textContent = 'Режим електрика';
-    help.hidden = !enabled;
+    button.textContent = 'Сховати меблі';
+    window.dispatchEvent(new Event('housevisibility'));
   }
 
   button.addEventListener('click', () => setEnabled(!enabled));
