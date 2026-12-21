@@ -11,8 +11,8 @@
   },
   {
     "path": "House_Library_Design.blend",
-    "bytes": 383690780,
-    "sha256": "2bd02244de98ffaee1c608d32b663db90f4a07a320f48a885c4a71905747baf1"
+    "bytes": 383690253,
+    "sha256": "d17087e46615cae7171476d268b92dadac7e6ebdf238f8f1d19f386e62816b78"
   },
   {
     "path": "Open_Library_Design.ps1",
@@ -746,8 +746,8 @@
   },
   {
     "path": "data/electrical_points.json",
-    "bytes": 35342,
-    "sha256": "4177ab180a94e9d0c87406bf3f5640596af966a9dcf8a54f8f0525602f7c3e54"
+    "bytes": 35324,
+    "sha256": "a9f015d09879cf60a46f1d32347ea9384d2440fb6906134a2da5372d15cc6ece"
   },
   {
     "path": "data/extracted_walls.json",
@@ -1207,12 +1207,12 @@
   {
     "path": "exports/Electrical_Points_Floor_1.svg",
     "bytes": 25304,
-    "sha256": "8eae3219c4bd197d19ec2a135cea80700f1ee91f725d55872ab39bed059c785e"
+    "sha256": "b3196b2f07c59b93b11ee55a8307087b7d93b9010c8ca0c9002457aef7035171"
   },
   {
     "path": "exports/Electrical_Points_Floor_2.svg",
     "bytes": 29380,
-    "sha256": "abdbd85c784b6f413983250c15e492202aaa1cfcccf0652b545f34df770c3fa2"
+    "sha256": "d16b0ae2c9f9ce1058a5c1d059dc8adb8583d51d2cce36a43a56cbff77d578a0"
   },
   {
     "path": "exports/revision10_replacements.glb",

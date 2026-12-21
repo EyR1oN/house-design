@@ -5,6 +5,7 @@
   const compact = matchMedia('(max-width:820px),(max-height:540px),(pointer:coarse)');
   const paths = {
     house: 'M3 10 12 3l9 7v10h-6v-7H9v7H3z M12 3v5l9 7',
+    ruler: 'M2 15 15 2l7 7L9 22z M6 11l3 3m0-6 2 2m1-5 3 3',
     pin: 'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
     settings: 'M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m8 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
     close: 'm6 6 12 12M6 18 18 6',

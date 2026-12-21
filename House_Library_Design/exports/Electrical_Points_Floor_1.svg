@@ -30,8 +30,8 @@
 <polygon points="689.5,1680.7 733.2,1680.7 733.2,1637.0 689.5,1637.0" fill="#cdc5b5" stroke="#948a78" stroke-width="1"/>
 <rect x="689.50" y="1637.00" width="43.70" height="43.70" fill="none" stroke="#737986" stroke-dasharray="5 4"/>
 <circle cx="451.99" cy="1401.25" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_001_SOCKET / Double outlet under the entry switches / 0.30m</title></circle>
-<circle cx="451.99" cy="1420.8" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_003_SWITCH / Entry and hall together / independent porch light / 1.05m</title></circle>
-<circle cx="393.317" cy="1177" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_004_SWITCH / Kitchen ceiling, second key spare / 1.05m</title></circle>
+<circle cx="451.99" cy="1420.8" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_003_SWITCH / Entry and hall together / independent porch light / 0.90m</title></circle>
+<circle cx="393.317" cy="1177" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_004_SWITCH / Kitchen ceiling, second key spare / 0.90m</title></circle>
 <circle cx="452.6" cy="1208.58" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_007_SOCKET / Fridge; accessible upper cabinet service position / 2.22m</title></circle>
 <circle cx="514.7" cy="1208.58" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_008_SOCKET / Oven outlet below oven / 0.22m</title></circle>
 <circle cx="545.75" cy="1208.58" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_009_SOCKET / Microwave outlet above microwave / 1.65m</title></circle>
@@ -40,13 +40,13 @@
 <circle cx="688.879" cy="875.7" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_012_SOCKET / Extractor hood; service access required / 2.30m</title></circle>
 <circle cx="257.27" cy="568.65" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_013_SOCKET / Visible double outlet below the living room TV / 0.80m</title></circle>
 <circle cx="688.879" cy="652.6" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_016_SOCKET / Low general outlet beside the sofa and dining chair / 0.30m</title></circle>
-<circle cx="393.317" cy="1156.3" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_019_SWITCH / Living ceiling and LED strips / 1.05m</title></circle>
-<circle cx="257.272" cy="650.875" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_020_SWITCH / Storage light / 1.05m</title></circle>
+<circle cx="393.317" cy="1156.3" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_019_SWITCH / Living ceiling and LED strips / 0.90m</title></circle>
+<circle cx="257.272" cy="650.875" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_020_SWITCH / Storage light / 0.90m</title></circle>
 <circle cx="125.481" cy="702.05" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_021_SOCKET / Robot charging directly above the dock / 0.24m</title></circle>
 <circle cx="688.879" cy="1321.325" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_022_SOCKET / Washer outlet on rear wall above towel shelf / 1.64m</title></circle>
 <circle cx="688.879" cy="1339.725" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_023_SOCKET / Dryer outlet on rear wall above towel shelf / 1.64m</title></circle>
-<circle cx="451.99" cy="1378.25" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_024_SWITCH / Laundry light from foyer, latch side / 1.05m</title></circle>
-<circle cx="242.776" cy="990.7" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_025_SWITCH / Shower ceiling light and independent extractor control / 1.05m</title></circle>
+<circle cx="451.99" cy="1378.25" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_024_SWITCH / Laundry light from foyer, latch side / 0.90m</title></circle>
+<circle cx="242.776" cy="990.7" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_025_SWITCH / Shower ceiling light and independent extractor control / 0.90m</title></circle>
 <circle cx="125.48" cy="981.5" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_026_SOCKET / Grooming point outside shower footprint; wet-zone review required / 1.12m</title></circle>
 <circle cx="310" cy="1464.5" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_051 / Ceiling / 2.88m</title></circle>
 <circle cx="549.2" cy="1050.5" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_052 / Ceiling / 2.88m</title></circle>
@@ -55,13 +55,13 @@
 <circle cx="574.5" cy="1280.5" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_058 / Ceiling / 2.88m</title></circle>
 <circle cx="174.3" cy="644.55" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_059 / Storage light / 1.90m</title></circle>
 <circle cx="176.6" cy="1208.58" r="8" fill="#777b85" stroke="#fff" stroke-width="2"><title>E1_070_FAN_POINT / Humidity extraction provision; duct and supply specification pending / 2.40m</title></circle>
-<circle cx="257.272" cy="431.8" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_092_SWITCH / Living ceiling and LED strips / 1.05m</title></circle>
+<circle cx="257.272" cy="431.8" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_092_SWITCH / Living ceiling and LED strips / 0.90m</title></circle>
 <circle cx="620.5" cy="1208.58" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_093_SOCKET / Kitchen boiler on window return / 1.68m</title></circle>
-<circle cx="245.83" cy="300.19" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_094_SWITCH / Lower two-way stair light control beside terrace door, before first step / 1.05m</title></circle>
+<circle cx="245.83" cy="300.19" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_094_SWITCH / Lower two-way stair light control beside terrace door, before first step / 0.90m</title></circle>
 <circle cx="124.848" cy="429.5" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_097 / Lower stair wall light controlled together with the upper sconce / 2.67m</title></circle>
 <circle cx="752.003" cy="1110.3" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_099_SOCKET / Side facade outlet below the kitchen window near the porch / 0.42m</title></circle>
 <circle cx="699.85" cy="237.047" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_100_SOCKET / Rear outdoor outlet near the right corner / 0.10m</title></circle>
-<circle cx="254.57" cy="300.191" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_102_SWITCH / Terrace light beside stair control / 1.05m</title></circle>
+<circle cx="254.57" cy="300.191" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_102_SWITCH / Terrace light beside stair control / 0.90m</title></circle>
 <circle cx="514.47" cy="1496.7" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_103 / Porch light centered above entry / 2.50m</title></circle>
 <circle cx="261.7" cy="237.68" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L1_104 / Terrace wall light / 1.87m</title></circle>
 <circle cx="457.798" cy="1595.6" r="8" fill="#68547b" stroke="#fff" stroke-width="2"><title>E1_106_PANEL / Recessed panel behind entry door / 1.55m</title></circle>
@@ -123,9 +123,9 @@
 <circle cx="953" cy="230" r="5" fill="#ae6928"/>
 <text x="970" y="236" font-size="17" fill="#39342d">001 · Передпокій · Розетка ×2 · Під вимикачами · 0.30 м</text>
 <circle cx="953" cy="265" r="5" fill="#4a8263"/>
-<text x="970" y="271" font-size="17" fill="#39342d">003 · Передпокій · Вимикач ×2 · 1.05 м</text>
+<text x="970" y="271" font-size="17" fill="#39342d">003 · Передпокій · Вимикач ×2 · 0.90 м</text>
 <circle cx="953" cy="300" r="5" fill="#4a8263"/>
-<text x="970" y="306" font-size="17" fill="#39342d">004 · Кухня · Вимикач ×2 · Стеля та резерв · 1.05 м</text>
+<text x="970" y="306" font-size="17" fill="#39342d">004 · Кухня · Вимикач ×2 · Стеля та резерв · 0.90 м</text>
 <circle cx="953" cy="335" r="5" fill="#ae6928"/>
 <text x="970" y="341" font-size="17" fill="#39342d">007 · Кухня · Розетка · Холодильник · 2.22 м</text>
 <circle cx="953" cy="370" r="5" fill="#ae6928"/>
@@ -143,9 +143,9 @@
 <circle cx="953" cy="580" r="5" fill="#ae6928"/>
 <text x="970" y="586" font-size="17" fill="#39342d">016 · Вітальня · Розетка ×2 · Біля дивана · 0.30 м</text>
 <circle cx="953" cy="615" r="5" fill="#4a8263"/>
-<text x="970" y="621" font-size="17" fill="#39342d">019 · Вітальня · Вимикач ×2 · Стеля та LED · 1.05 м</text>
+<text x="970" y="621" font-size="17" fill="#39342d">019 · Вітальня · Вимикач ×2 · Стеля та LED · 0.90 м</text>
 <circle cx="953" cy="650" r="5" fill="#4a8263"/>
-<text x="970" y="656" font-size="17" fill="#39342d">020 · Комора · Вимикач · 1.05 м</text>
+<text x="970" y="656" font-size="17" fill="#39342d">020 · Комора · Вимикач · 0.90 м</text>
 <circle cx="953" cy="685" r="5" fill="#ae6928"/>
 <text x="970" y="691" font-size="17" fill="#39342d">021 · Комора · Розетка · Над базою робота · 0.24 м</text>
 <circle cx="953" cy="720" r="5" fill="#ae6928"/>
@@ -153,9 +153,9 @@
 <circle cx="953" cy="755" r="5" fill="#ae6928"/>
 <text x="970" y="761" font-size="17" fill="#39342d">023 · Пральня · Розетка · Сушарка · ніша · 1.64 м</text>
 <circle cx="953" cy="790" r="5" fill="#4a8263"/>
-<text x="970" y="796" font-size="17" fill="#39342d">024 · Передпокій · Вимикач · Пральня · 1.05 м</text>
+<text x="970" y="796" font-size="17" fill="#39342d">024 · Передпокій · Вимикач · Пральня · 0.90 м</text>
 <circle cx="953" cy="825" r="5" fill="#4a8263"/>
-<text x="970" y="831" font-size="17" fill="#39342d">025 · Душова · Вимикач ×2 · Стеля / витяжка · 1.05 м</text>
+<text x="970" y="831" font-size="17" fill="#39342d">025 · Душова · Вимикач ×2 · Стеля / витяжка · 0.90 м</text>
 <circle cx="953" cy="860" r="5" fill="#ae6928"/>
 <text x="970" y="866" font-size="17" fill="#39342d">026 · Душова · Розетка · Біля дзеркала · 1.12 м</text>
 <circle cx="953" cy="895" r="5" fill="#9b873d"/>
@@ -173,11 +173,11 @@
 <circle cx="953" cy="1105" r="5" fill="#777b85"/>
 <text x="970" y="1111" font-size="17" fill="#39342d">070 · Душова · Вентилятор · 2.40 м</text>
 <circle cx="953" cy="1140" r="5" fill="#4a8263"/>
-<text x="970" y="1146" font-size="17" fill="#39342d">092 · Вітальня · Вимикач ×2 · Стеля та LED · 1.05 м</text>
+<text x="970" y="1146" font-size="17" fill="#39342d">092 · Вітальня · Вимикач ×2 · Стеля та LED · 0.90 м</text>
 <circle cx="953" cy="1175" r="5" fill="#ae6928"/>
 <text x="970" y="1181" font-size="17" fill="#39342d">093 · Кухня · Розетка · Котел біля вікна · 1.68 м</text>
 <circle cx="953" cy="1210" r="5" fill="#4a8263"/>
-<text x="970" y="1216" font-size="17" fill="#39342d">094 · Сходи · Вимикач · 1.05 м</text>
+<text x="970" y="1216" font-size="17" fill="#39342d">094 · Сходи · Вимикач · 0.90 м</text>
 <circle cx="953" cy="1245" r="5" fill="#9b873d"/>
 <text x="970" y="1251" font-size="17" fill="#39342d">097 · Сходи · Світло · 2.67 м</text>
 <circle cx="953" cy="1280" r="5" fill="#ae6928"/>
@@ -185,7 +185,7 @@
 <circle cx="953" cy="1315" r="5" fill="#ae6928"/>
 <text x="970" y="1321" font-size="17" fill="#39342d">100 · Фасад · Розетка · Біля заднього кута · 0.10 м</text>
 <circle cx="953" cy="1350" r="5" fill="#4a8263"/>
-<text x="970" y="1356" font-size="17" fill="#39342d">102 · Вітальня · Вимикач · Тераса · 1.05 м</text>
+<text x="970" y="1356" font-size="17" fill="#39342d">102 · Вітальня · Вимикач · Тераса · 0.90 м</text>
 <circle cx="953" cy="1385" r="5" fill="#9b873d"/>
 <text x="970" y="1391" font-size="17" fill="#39342d">103 · Фасад · Світло · Над входом · 2.50 м</text>
 <circle cx="953" cy="1420" r="5" fill="#9b873d"/>

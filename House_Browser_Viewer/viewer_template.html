@@ -46,6 +46,7 @@
   <nav aria-label="Інструменти">
     <button id="unfold" data-icon="panel" aria-label="Розгорнути панель"></button>
     <button id="reset" data-icon="focus" aria-label="Весь поверх"></button>
+    <button id="measure-toggle" data-icon="ruler" aria-label="Розміри" disabled><span>Розміри</span></button>
     <button id="photos-button" data-icon="photos" aria-label="Галерея"><span>Галерея</span></button>
     <button id="capture" data-icon="camera" aria-label="Зберегти знімок"></button>
     <button id="expand" data-icon="expand" aria-label="На весь екран"></button>
@@ -4079,6 +4080,8 @@ async function El(i) {
     Ke("loading").hidden = true;
     Ke("status").textContent = i === 3 ? "Дах · права секція" : (i === 1 ? "Перший" : "Другий") + " поверх · обидва поверхи завантажені";
     window.VIEWER_READY = true;
+    Ke("measure-toggle").disabled = false;
+    window.dispatchEvent(new CustomEvent("housefloor", {detail:i}));
     Ke("walk-toggle").disabled = false;
   } catch (error) {
     if (request !== floorRequest) return;
@@ -4096,10 +4099,11 @@ function ju() {
   if (Bi || changed || bl) {
     updateDepthRange();
     $t.render(Ln, xn);
+    window.HOUSE_DIMENSIONS?.render();
     Bi = false;
   }
 }
-ju();El(1);window.VIEWER_TEST={PointLight:wi,Data3DTexture:eo,renderer:$t,scene:Ln,camera:xn,controls:rn,showFloor:El,loadAllFloors,fit:Cs,models:ya,Vector3:P,setInternalMode(m){Ma=m;updateDepthRange()},setCut(v){Ku=v;Ju()},markDirty(){Bi=!0}};})();
+ju();El(1);window.VIEWER_TEST={Box3:Zt,Ray:Vn,PointLight:wi,Data3DTexture:eo,renderer:$t,scene:Ln,camera:xn,controls:rn,showFloor:El,loadAllFloors,fit:Cs,models:ya,Vector3:P,setInternalMode(m){Ma=m;updateDepthRange()},setCut(v){Ku=v;Ju()},markDirty(){Bi=!0}};})();
 /**
  * @license
  * Copyright 2010-2025 Three.js Authors
@@ -4275,4 +4279,4 @@ ju();El(1);window.VIEWER_TEST={PointLight:wi,Data3DTexture:eo,renderer:$t,scene:
   new MutationObserver(sync).observe(firstFloor, {attributes: true, attributeFilter: ['class']});
   sync();
 })();
-</script><script>__FIRST_PERSON_SCRIPT__</script></body></html>
+</script><script>__FIRST_PERSON_SCRIPT__</script><script>__DIMENSIONS__</script></body></html>
