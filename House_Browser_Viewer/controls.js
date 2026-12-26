@@ -183,6 +183,7 @@
         window.HOUSE_WALK?.refreshDining();
         window.dispatchEvent(new Event('housepose'));
       }
+      window.HOUSE_REFLECTIONS?.invalidate();
       api.markDirty();
       if(moving.size)frame=requestAnimationFrame(step);
     }

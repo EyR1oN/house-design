@@ -88,6 +88,7 @@
       if (shadeGlass) material.opacity = on ? .62 : opacity;
     }
     compose();
+    window.HOUSE_REFLECTIONS?.invalidate();
     api.markDirty();
   }
 
@@ -354,6 +355,7 @@
         material.map.anisotropy = 2;
       }
     }
+    window.HOUSE_GRAPHICS?.prepare(roots);
     refresh();
   }
 

@@ -30,6 +30,13 @@
         <label id="auto-label">Автообертання<input id="auto" type="checkbox"></label>
       </div>
       <div id="modes"></div>
+      <div id="quality">
+        <span id="quality-label">Якість графіки</span>
+        <div role="group" aria-labelledby="quality-label">
+          <button type="button" data-quality="base" aria-pressed="true">Базова</button>
+          <button type="button" data-quality="high" aria-pressed="false">Покращена</button>
+        </div>
+      </div>
       <div id="actions"></div>
       <div id="links"><!--publish-links--></div>
     </section>
@@ -4111,12 +4118,13 @@ function ju() {
     updateDepthRange();
     window.HOUSE_WIRING?.sync();
     window.HOUSE_INSPECT?.sync();
+    window.HOUSE_GRAPHICS?.reflect();
     $t.render(Ln, xn);
     window.HOUSE_DIMENSIONS?.render();
     Bi = false;
   }
 }
-ju();El(1);window.VIEWER_TEST={Box3:Zt,Ray:Vn,Mesh:ot,Geometry:Kt,Attribute:_t,HighlightMaterial:pn,PointLight:wi,Data3DTexture:eo,renderer:$t,scene:Ln,camera:xn,controls:rn,showFloor:El,loadAllFloors,fit:Cs,models:ya,Vector3:P,setInternalMode(m){Ma=m;updateDepthRange()},setCut(v){Ku=v;Ju()},markDirty(){Bi=!0}};})();
+ju();El(1);window.VIEWER_TEST={RenderTarget:bn,DataTexture:Js,Box3:Zt,Ray:Vn,Mesh:ot,Geometry:Kt,Attribute:_t,HighlightMaterial:pn,PointLight:wi,Data3DTexture:eo,renderer:$t,scene:Ln,camera:xn,controls:rn,showFloor:El,loadAllFloors,fit:Cs,models:ya,Vector3:P,setInternalMode(m){Ma=m;updateDepthRange()},setCut(v){Ku=v;Ju()},markDirty(){Bi=!0}};})();
 /**
  * @license
  * Copyright 2010-2025 Three.js Authors
@@ -4263,6 +4271,7 @@ ju();El(1);window.VIEWER_TEST={Box3:Zt,Ray:Vn,Mesh:ot,Geometry:Kt,Attribute:_t,H
       const stage = Math.floor(progress);
       if (stage >= stages.length) return finish();
       stages[stage](progress-stage);
+      window.HOUSE_REFLECTIONS?.invalidate();
       api.markDirty();
       animation = requestAnimationFrame(frame);
     }

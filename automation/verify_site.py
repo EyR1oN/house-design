@@ -40,6 +40,9 @@ def verify(root):
     assert 'id="joystick"' in page and 'id="settings-toggle"' in page
     assert '__VIEWER_CSS__' not in page
     assert 'window.HOUSE_ELECTRICAL_MODE' in page
+    assert 'window.HOUSE_GRAPHICS' in page and 'window.HOUSE_REFLECTIONS' in page
+    for preset in ('base', 'high'):
+        assert f'data-quality="{preset}"' in page
     volume = re.search(r"fetch\('(lighting-([0-9a-f]{12})\.bin)'\)", page)
     assert volume and '__LIGHT_VOLUME__' not in page, 'Expected a light volume URL'
     compressed = (root / volume[1]).read_bytes()
