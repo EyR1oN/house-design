@@ -277,10 +277,15 @@ const root = path.resolve(target);
           assertPose(box(group[0]).min.x > home[0].min.x+.11,'Vanity must extend into the room');
         assertPose(ctrl.open(id)!==door && group.every((n,i)=>!box(n).equals(home[i])),'Moving group');
         ctrl.toggle(id);
+        if(group[0].userData.door)ctrl.toggle(group[0].userData.door);
         assertPose(ctrl.open(id)===door && group.every((n,i)=>box(n).equals(home[i])),'Restored pose');
         function assertPose(ok,what){if(!ok)throw Error(what+' '+id);}
       }
-      if(ground.size!==25)throw Error('Missing movable assemblies: '+ground.size);
+      // Check the original assemblies and the additional viewer mechanisms separately.
+      for(const id of ['Washer','Dryer','Curtain_0','LIB_Storage_Basket'])
+        if(!ground.delete(id))throw Error('Missing '+id);
+      const sashes=[...ground.keys()].filter(k=>k.startsWith('LIB_Sash_'));
+      if(sashes.length!==4 || ground.size-sashes.length!==25)throw Error('Ground mechanisms: '+ground.size);
       return checks.size;
     });
     assert.equal(checked,29);
@@ -328,6 +333,7 @@ const root = path.resolve(target);
           if(Math.min(pane.x,pane.z)>.05)throw Error('Misaligned balcony '+id);
         }
         ctrl.toggle(id);
+        if(n.userData.door)ctrl.toggle(n.userData.door);
         if(ctrl.open(id)!==door || members.some((p,i)=>!bounds(p).equals(initial[i])))
           throw Error('Upper assembly failed to return '+id);
       }
@@ -339,7 +345,7 @@ const root = path.resolve(target);
       }
       return [ids.size,doors.size];
     });
-    assert.deepEqual(upper,[38,7]);
+    assert.deepEqual(upper,[38+3+3,7]); // three tilting sashes and three curtain tracks
     await page.emulateMedia({reducedMotion:'no-preference'});
     await aim([7.35,1.42,-5.47],[6.83,1.25,-5.018]);
     assert.equal(await title(),'Двері душової');

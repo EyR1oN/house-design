@@ -27,14 +27,22 @@ def contacts(level, layout):
         rays[:] = [r*np.cos(angle),y,r*np.sin(angle)]
         distance = scene.run(points, rays, query='DISTANCE')
         shadow += .64*np.exp(-distance/.22) + .36*np.exp(-distance/.67)
+    # A second slice shares the first slice's layout selection. A moving
+    # console therefore leaves no permanent sun shadow on the floor.
+    sunlight = np.zeros(len(points), 'f')
+    for i in range(12):
+        r = .019 * np.sqrt((i+.5) / 12)
+        rays[:] = [.41 + r*np.cos(i*2.4), .52 + r*np.sin(i*2.4), -.88]
+        sunlight += (scene.run(points, rays, query='DISTANCE') > 20) / 12
+    sunlight = gaussian_filter(sunlight.reshape(x.shape), .95)
     field = gaussian_filter(shadow.reshape(x.shape)/count, .78)
     print('Floor contacts', level, layout, flush=True)
-    return np.rint(np.clip(field, 0, 1)*85).astype('u1')*3
+    return np.rint(np.clip([field, sunlight], 0, 1)*85).astype('u1')*3
 
 
 if __name__ == '__main__':
     channels = [contacts(1, layout) for layout in ('daily','folded','guests')]
     channels.append(contacts(2, None))
-    h, w = channels[0].shape
+    _, h, w = channels[0].shape
     raw = struct.pack('<2I',w,h) + np.stack(channels, axis=-1).tobytes()
     (VIEWER/'contacts.bin.gz').write_bytes(gzip.compress(raw, compresslevel=6, mtime=0))

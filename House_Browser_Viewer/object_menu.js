@@ -102,6 +102,16 @@
       // A single exported wall or window mesh can span an entire floor.
       item.targets=item.part?.name.startsWith('LIB_Door_')?[item.part]:[];
     } else return;
+    const appliance=item.node?.name.match(/^LIB_Laundry_(Washer|Dryer)_/)?.[1] ||
+      ({LIB_F69_OvenBody:'LIB_F69_Oven',LIB_F69_DishBody:'LIB_F69_Dishwasher',
+        LIB_F69_MWBody:'LIB_F69_MW'})[item.node?.name];
+    if(appliance){item.action='cabinet';item.cabinet=appliance;}
+    if(item.part?.userData.sash){
+      item.action='cabinet';
+      item.name=item.part.userData.label_uk;
+      item.cabinet=item.part.name;
+      item.targets=[item.part];
+    }
     if(item.part?.userData.door_leaf){
       // Measure the actual wall opening even when the slab is swung out.
       const {cabinet_group:id,label_uk}=item.part.userData;
@@ -245,7 +255,9 @@
     } else if(kind==='cabinet') {
       const key=current.cabinet;
       const opened=window.HOUSE_CABINETS.open(key);
-      action(opened?'Закрити':'Відкрити',()=>{
+      const text=key.startsWith('Curtain_')?(opened?'Розсунути штори':'Засунути штори'):
+        current.part?.userData.sash?(opened?'Закрити вікно':'Провітрити'):(opened?'Закрити':'Відкрити');
+      action(text,()=>{
         window.HOUSE_CABINETS.toggle(key);
         update();
       }).className='i-primary';

@@ -75,6 +75,8 @@
       float reveal = 1.0-smoothstep(.001,.002+feather,abs(h-.071));
       diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.82,.75,.65),base*.9);
       diffuseColor.rgb *= 1.0 - upright*reveal*.40*min(1.,.004/feather);
+      float lip = 1.0-smoothstep(.0006,.003+feather,abs(h-.066));
+      diffuseColor.rgb *= 1.0+base*lip*.12*min(1.,.004/feather)-.15*base*(1.-smoothstep(0.,.012,h));
       roughnessFactor = mix(.85,.49,base);
       bump = grain.y*.00054 + cloud*.00063;`,
     plaster:`

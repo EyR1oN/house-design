@@ -206,8 +206,9 @@
         }
         continue;
       }
+      if (part.userData.curtain!=null) continue;
       if (part.userData.cabinet_motion || part.userData.boiler_hinge) {
-        const box=new api.Box3().setFromObject(part,true);
+        const box=new api.Box3().setFromObject(part);
         const item={minX:box.min.x,maxX:box.max.x,minZ:box.min.z,maxZ:box.max.z,minY:box.min.y,maxY:box.max.y};
         addToGrid(dining,item.minX,item.maxX,item.minZ,item.maxZ,item);
         continue;

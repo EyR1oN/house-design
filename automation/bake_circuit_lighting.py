@@ -4,7 +4,7 @@ import gzip
 import json
 import struct
 
-from bake_viewer_lighting import (np, gaussian_filter, EmbreeScene, TriangleMesh, geometry,
+from bake_viewer_lighting import (np, diffuse_lamp, EmbreeScene, TriangleMesh, geometry,
                                   sources, illuminate, SHAPE, ORIGIN, STEP, VIEWER)
 
 
@@ -22,7 +22,7 @@ def bake():
         field = np.zeros(len(xyz), 'f')
         for center, strength, radius in lights:
             illuminate(scene, xyz, field, center, strength, radius)
-        blurred = gaussian_filter(field.reshape(SHAPE[::-1]), 1.7 if channel == 2 else 1.18)
+        blurred = diffuse_lamp(field, channel)
         # Store only the lit box. Runtime combines independent transmittances.
         pixels = np.rint((1 - np.exp(-blurred)) * 255).astype('u1')
         if not pixels.any():

@@ -146,8 +146,8 @@
     const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
     const data = await new Response(stream).arrayBuffer();
     const [w,d] = new Uint32Array(data,0,2);
-    if (!w || !d || data.byteLength !== 8+4*w*d) throw Error('Invalid floor map');
-    const texture = new api.Data3DTexture(new Uint8Array(data,8),w,d,1);
+    if (!w || !d || data.byteLength !== 8+8*w*d) throw Error('Invalid floor map');
+    const texture = new api.Data3DTexture(new Uint8Array(data,8),w,d,2);
     texture.magFilter = texture.minFilter = 1006;
     texture.needsUpdate = true;
     return texture;
@@ -163,7 +163,9 @@
     return null;
   });
 
+  const drapes={value:new Float32Array(4)};
   const uniforms = `
+    uniform vec4 drapes;
     uniform highp sampler3D roomField;
     uniform vec3 roomOrigin, roomScale;
     uniform float nightMode, electricalMode, fixture, customMode;
@@ -180,21 +182,31 @@
     // Keep the direction in sync with bake_viewer_lighting.py.
     float ambient = mix(1.0, .125 + .875 * field.r * (.54 + .46 * field.r), furnished);
     float sun = smoothstep(.345, .95, field.g);
+    // Limit transmitted daylight to the room served by each track.
+    float curtain = 0.;
+    if (roomPosition.y<3.10) {
+      // Feather the transition through the open kitchen and up to the stairwell.
+      curtain=drapes.x*smoothstep(6.48,7.28,roomPosition.x)*smoothstep(6.90,9.30,-roomPosition.z);
+    } else if(roomPosition.z < -7.48 && roomPosition.x>6.55) curtain=drapes.y;
+    else if(roomPosition.z > -5.34 && roomPosition.x>8.41) curtain=drapes.z;
+    else if(roomPosition.z > -4.23 && roomPosition.x<=8.41) curtain=drapes.w;
+    curtain *= furnished;
     float facing = max(dot(roomNormal, normalize(vec3(.41, .52, -.88))), 0.0);
     float up = clamp(.5 + .5 * roomNormal.y, 0.0, 1.0);
-    vec3 sky = vec3(.735, .795, .89) + min(field.g, .34) * vec3(2.34, 2.48, 2.68);
-    sky += sun * (.16 + 3.8 * facing) * vec3(1.0, .82, .59);
+    vec3 sky = vec3(.645, .713, .832) + min(field.g, .34) * vec3(2.34, 2.48, 2.68);
+    sky *= 1.-.48*curtain;
+    sky += sun * (1.-.96*curtain) * (.18 + 4.16 * facing) * vec3(1., .846, .654);
     // Soft bounce from the floor on downward-facing surfaces.
     sky += (1.0 - up) * field.r * vec3(.16, .104, .06);
-    vec3 lamp = field.b * vec3(1.45, 1.06, .68) * (.75 + .50 * up);
+    vec3 lamp = field.b * vec3(1.64, 1.28, .91) * (.69 + .68 * up);
     lamp += field.a * customMode * vec3(1.3, .8, .4);
     vec3 day = mix(vec3(1.05) + lamp * electricalMode * .30, sky + lamp, furnished);
     float ceilingLight = field.b * inside;
     float localLight = field.a * smoothstep(0.0, .015, min(edge.x, min(edge.y, edge.z)));
-    vec3 moon = vec3(.085, .127, .215);
-    vec3 artificial = ceilingLight * vec3(3.48, 2.6, 1.79) * (.66 + .68 * up)
-                    + localLight * vec3(3.05, 1.96, 1.04);
-    vec3 evening = moon + artificial + inside * vec3(.146, .119, .097);
+    vec3 moon = vec3(.052, .092, .183) * (1.-.62*curtain);
+    vec3 artificial = ceilingLight * vec3(3.97, 2.98, 2.05) * (.54 + .88 * up)
+                    + localLight * vec3(3.64, 2.37, 1.36);
+    vec3 evening = moon + artificial + inside * vec3(.097, .079, .065);
     // Neutral fill keeps sockets readable without shadows from hidden furniture.
     evening = mix(evening, moon + inside * vec3(.6, .48, .34) + artificial * .38, electricalMode);
     vec3 lit = totalDiffuse * mix(day, evening, nightMode) * ambient;
@@ -212,7 +224,7 @@
       `);
     }
     Object.assign(shader.uniforms, {
-      roomField: volume, roomOrigin: origin, roomScale: scale,
+      drapes, roomField: volume, roomOrigin: origin, roomScale: scale,
       nightMode: night, electricalMode: electrical,
       customMode: custom, fixture: diffusers.get(this) || {value:0}
     });
@@ -220,13 +232,17 @@
       'vec3 outgoingLight = totalDiffuse + totalSpecular + totalEmissiveRadiance;', lighting
     );
     if (this.userData.floorShadow) {
+      shader.fragmentShader=shader.fragmentShader.replace('float facing =', `
+        vec4 solar=texture(floorContacts,vec3(coord.xz,.75));
+        sun=mix(dot(solar.rgb,diningLayout),solar.a,step(2.,roomPosition.y));
+        float facing =`);
       shader.uniforms.floorContacts = contacts;
       shader.uniforms.diningLayout = layout;
       shader.fragmentShader = 'uniform highp sampler3D floorContacts; uniform vec3 diningLayout;\n' +
         shader.fragmentShader.replace('vec3 lit = totalDiffuse', `
-          vec4 shade = texture(floorContacts, vec3(coord.xz, .5));
+          vec4 shade = texture(floorContacts, vec3(coord.xz, .25));
           float contact = mix(dot(shade.rgb,diningLayout), shade.a, step(2.0,roomPosition.y));
-          ambient *= 1.0 - .87 * furnished * max(roomNormal.y,0.0) * contact;
+          ambient *= 1.0 - .91 * furnished * max(roomNormal.y,0.0) * contact;
           vec3 lit = totalDiffuse`);
     }
     if (this.userData.deskHead) {
@@ -250,7 +266,7 @@
     for (const root of roots) {
       root.updateMatrixWorld(true);
       root.traverse(mesh => {
-        if (!mesh.isMesh) return;
+        if (!mesh.isMesh || mesh.userData.contactLeaf) return;
         let node = mesh;
         while (node.parent && node.parent !== root) node = node.parent;
         const id = window.HOUSE_DIMENSIONS.fixture(node,mesh);
@@ -359,7 +375,7 @@
   }
 
   window.HOUSE_LIGHTING = {
-    prepare, enabled, setLights,
+    prepare, enabled, setLights, setCurtain(i,t){drapes.value[i]=t;},
     get custom() {return !!custom.value;},
     get ready() { return !!volume.value; },
     setNight(active) {
