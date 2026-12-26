@@ -40,6 +40,14 @@ def verify(root):
     assert 'id="joystick"' in page and 'id="settings-toggle"' in page
     assert '__VIEWER_CSS__' not in page
     assert 'window.HOUSE_ELECTRICAL_MODE' in page
+    assert 'window.HOUSE_GRAPHICS' in page and 'window.HOUSE_REFLECTIONS' in page
+    for preset in ('base', 'high'):
+        assert f'data-quality="{preset}"' in page
+    for preset in ('day', 'night'):
+        atlas = re.search(rf'mirrors-{preset}-([0-9a-f]{{12}})\.webp', page)
+        assert atlas and '__MIRRORS_' not in page
+        raw = (root / atlas[0]).read_bytes()
+        assert raw[8:12] == b'WEBP' and hashlib.sha256(raw).hexdigest()[:12] == atlas[1]
     volume = re.search(r"fetch\('(lighting-([0-9a-f]{12})\.bin)'\)", page)
     assert volume and '__LIGHT_VOLUME__' not in page, 'Expected a light volume URL'
     compressed = (root / volume[1]).read_bytes()
@@ -57,8 +65,9 @@ def verify(root):
     assert hashlib.sha256(packed).hexdigest()[:12] == floor[2]
     data = gzip.decompress(packed)
     assert struct.unpack_from('<2I', data) == (w*4, d*4)
-    assert len(data) == 8 + 64*w*d
-    planes = [data[8+i::4] for i in range(4)]
+    assert len(data) == 8 + 128*w*d
+    planes = [data[8+i:8+64*w*d:4] for i in range(4)]
+    assert max(data[8+64*w*d:]) > 0, "Missing floor sun"
     assert len(set(planes)) == 4 and all(min(p) < max(p) for p in planes)
     assert 'window.HOUSE_CIRCUITS' in page and '__DEVICES__' not in page
     maps = re.search(r"fetch\('(circuits-([0-9a-f]{12})\.bin)'\)", page)

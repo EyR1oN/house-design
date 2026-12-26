@@ -101,6 +101,10 @@
     // the object hierarchy intact for dimensions and walk collision bounds.
     const interiors=[];
     function registerContents(root){
+      root.traverse(mesh=>{
+        const ids=mesh.userData.contents;
+        if(ids)interiors.push({ids,parts:[mesh]});
+      });
       const keys={
         Jars:['Store00','Store10'], ColdLiner:['Cold0','Cold1'],
         DishBody:['Dishwasher'], OvenBody:['Oven'], MWBody:['MW']
@@ -114,7 +118,7 @@
         if(!ids)continue;
         const parts=node.children.filter(mesh=>{
           const mat=mesh.material?.name;
-          if(!mat)return false;
+          if(!mat || mesh.userData.contents)return false;
           if(id==='DishBody')return mat==='F69_milk';
           if(id==='OvenBody'||id==='MWBody')return mat==='F69_steel';
           if(keys[id])return true;
@@ -155,15 +159,30 @@
           delta,
           axis:h?new api.Vector3(0,1,0):new api.Vector3(m[3],m[4],m[5])});
       }
+      for(const mesh of root.children){
+        const id=mesh.userData.contactLeaf;
+        if(id && units.has(id))units.get(id).contact=mesh;
+      }
       registerContents(root);
       contents();
     }
     function pose(unit,value){
       unit.value=value;
       for(const {node,angle,position,rotation,delta,axis} of unit.parts){
+        const data=node.userData;
+        if(data.curtain!=null){
+          node.scale[data.side?'z':'x']=data.stack+(data.extended-data.stack)*value;
+          window.HOUSE_LIGHTING.setCurtain(data.curtain,value);
+        }
         node.position.copy(position);
         if(angle){
           node.position.sub(delta).applyAxisAngle(axis,angle*value).add(delta);
+          if(unit.contact){
+            const contact=unit.contact;
+            contact.quaternion.setFromAxisAngle(axis,angle*value);
+            contact.position.copy(delta).multiplyScalar(-1).applyQuaternion(contact.quaternion).add(delta);
+            contact.updateMatrixWorld(true);
+          }
           node.quaternion.copy(rotation);
           node.rotateOnWorldAxis(axis,angle*value);
         }else node.position.addScaledVector(delta,value);
@@ -209,11 +228,22 @@
       if(!window.VIEWER_READY)return;
       index();
       const unit=units.get(id);
-      if(!unit || (!unit.door && window.HOUSE_ELECTRICAL_MODE?.active))return;
+      if(!unit || (!unit.door && !unit.parts[0].node.userData.sash && window.HOUSE_ELECTRICAL_MODE?.active))return;
       sheet(false);
       const now=performance.now();
       const target=unit.target?0:1;
       let start=now;
+      // The balcony and terrace start open (target=0). Retract fabric
+      // before moving a door through the track, and vice versa.
+      const crossing=unit.parts[0].node.userData.door;
+      if(crossing && target===1){
+        const leaf=units.get(crossing);
+        if(leaf && (leaf.value!==1 || leaf.target!==1))start=move(leaf,1,now);
+      }
+      if(unit.door && target===0)for(const track of units.values()){
+        if(track.parts[0].node.userData.door===id && (track.value || track.target))
+          start=Math.max(start,move(track,0,now));
+      }
       if(target>unit.target)for(const [key,other] of units){
         if(key===id || !(other.target || other.value) || !conflicts(id,key))continue;
         start=Math.max(start,move(other,0,now));
@@ -228,7 +258,7 @@
       const unit=units.get(id);
       return unit?.door ? !unit.target : !!unit?.target;
     }
-    window.HOUSE_CABINETS={toggle,open};
+    window.HOUSE_CABINETS={toggle,open,get busy(){return !!moving.size;}};
     window.HOUSE_BOILER={toggle:()=>toggle('boiler'),get open(){return open('boiler')}};
   }
   setupCabinets();

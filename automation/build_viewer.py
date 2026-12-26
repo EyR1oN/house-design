@@ -75,7 +75,8 @@ def reachable_node_indices(document):
 
 def lighting_script(site=None):
     folder = ROOT / 'House_Browser_Viewer'
-    script = (folder / 'lighting.js').read_text(encoding='utf-8') + '\n' + (folder / 'occlusion.js').read_text(encoding='utf-8')
+    script = '\n'.join((folder / name).read_text(encoding='utf-8')
+                       for name in ('lighting.js', 'occlusion.js', 'reflections.js', 'finishes.js', 'interior.js'))
     for name, marker in [('lighting', '__LIGHT_VOLUME__'), ('circuits', '__CIRCUIT_VOLUME__'),
                          ('contacts', '__FLOOR_CONTACTS__')]:
         payload = read_asset(folder / (name + '.bin.gz'))
@@ -85,6 +86,14 @@ def lighting_script(site=None):
             url = name + '-' + hashlib.sha256(payload).hexdigest()[:12] + '.bin'
             (site / url).write_bytes(payload)
         script = script.replace(marker, url)
+    for preset in ('day', 'night'):
+        payload = read_asset(folder / f'mirrors-{preset}.webp')
+        if site is None:
+            url = 'data:image/webp;base64,' + base64.b64encode(payload).decode('ascii')
+        else:
+            url = f'mirrors-{preset}-{hashlib.sha256(payload).hexdigest()[:12]}.webp'
+            (site / url).write_bytes(payload)
+        script = script.replace(f'__MIRRORS_{preset.upper()}__', url)
     return script
 
 

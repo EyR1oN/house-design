@@ -120,10 +120,24 @@ def illuminate(scene, xyz, target, center, strength, radius):
     start = xyz[region]
     delta = center - start
     distance = np.linalg.norm(delta, axis=1).clip(.001)
-    hit = scene.run(start, delta / distance[:, None], query='DISTANCE')
-    visible = hit >= distance - .018
+    # Sample a small luminous surface rather than casting one hard shadow
+    # from its centre. Both the preset and the per-switch baker use this.
+    spread = .115 if radius >= 4 else (.04 if radius >= 2 else 0)
+    samples = ((0, 0), (spread, 0), (-spread, 0), (0, spread), (0, -spread)) if spread else ((0, 0),)
+    visible = np.zeros(len(region), 'f')
+    for dx, dz in samples:
+        ray = delta + np.array([dx, 0, dz], 'f')
+        length = np.linalg.norm(ray, axis=1).clip(.001)
+        hit = scene.run(start, ray / length[:, None], query='DISTANCE')
+        visible += (hit >= length - .018) / len(samples)
     falloff = (1 - np.minimum(distance / radius, 1)**2)**2
-    target[region] += strength * visible * falloff / (.32 + distance**2)
+    target[region] += strength * visible * falloff / (.36 + distance**2)
+
+
+def diffuse_lamp(field, channel):
+    # Small warm spill around lit surfaces, with no additional runtime samples.
+    source = field.reshape(SHAPE[::-1])
+    return .88 * gaussian_filter(source, 1.4 if channel == 2 else .96) + .12 * gaussian_filter(source, 3.9)
 
 def sources(accents, night_accents):
     devices = ROOT / 'House_Library_Design/data/electrical_points.json'
@@ -171,7 +185,7 @@ def bake():
     # A low-discrepancy sphere estimates short-range occlusion and sky visibility.
     ao = np.zeros(len(xyz), 'f')
     sky = np.zeros_like(ao)
-    samples = 32
+    samples = 48
     for i in range(samples):
         y = (i + .5) * 2 / samples - 1
         angle = i * 2.39996323
@@ -188,7 +202,8 @@ def bake():
     sun = np.zeros_like(ao)
     for dx, dz in ((-.014, 0), (.014, 0), (0, -.014), (0, .014)):
         sun += .25 * (trace([.41 + dx, .52 + dz, -.88]) > 20)
-    diffuse = np.minimum(blur(sky, 2.3) * .051, .34)
+    diffuse = np.minimum(blur(sky, 2.3) * .032, .34)
+    diffuse = np.minimum(.83 * diffuse + .17 * blur(diffuse, 6) + .048 * blur(sun, 5), .34)
     daylight = diffuse + .66 * blur(sun, .68)
     warm = np.zeros_like(ao)
     night = np.zeros_like(ao)
@@ -197,7 +212,7 @@ def bake():
         illuminate(scene, xyz, warm if channel == 2 else night, center, strength, radius)
 
     # Store linear light with a soft shoulder near each lamp.
-    channels = (openness, daylight, 1 - np.exp(-blur(warm, 1.7)), 1 - np.exp(-blur(night, 1.18)))
+    channels = (openness, daylight, 1 - np.exp(-diffuse_lamp(warm, 2).ravel()), 1 - np.exp(-diffuse_lamp(night, 3).ravel()))
     rgba = np.rint(np.column_stack(channels) * 255).astype('u1')
     header = struct.pack('<3I4f', *SHAPE, *ORIGIN, STEP)
     # Planar layout compresses the mostly-empty night channel efficiently.

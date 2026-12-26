@@ -4,7 +4,7 @@
 (() => {
   const api = window.VIEWER_TEST;
   const panels = [], candidates = [], hidden = [], active = [];
-  const center = new api.Vector3();
+  const eyeDirection = new api.Vector3(), offset = new api.Vector3();
   const axes = ['x','y','z'];
 
   function extract(mesh) {
@@ -39,19 +39,35 @@
       api.models[level].traverse(mesh=>{
         if (!mesh.isMesh || mesh.isInstancedMesh || mesh.isSkinnedMesh) return;
         if ([mesh.name,mesh.parent?.name].some(name=>name==='Walls' || name==='R_L2_STRUCTURAL_SLAB')) {
+          // Submit the opaque shell first for early depth rejection.
+          mesh.renderOrder=-2;
           extract(mesh);
         } else {
-          if (!mesh.geometry.boundingSphere) mesh.geometry.computeBoundingSphere();
-          candidates.push(mesh);
+          if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+          candidates.push({mesh,world:null,center:new api.Vector3(),half:new api.Vector3()});
         }
       });
+    }
+    // Only join complete coplanar rectangles sharing an entire edge.
+    for (let i=0; i<panels.length; i++) {
+      const p=panels[i];
+      for (let j=i+1;j<panels.length;j++) {
+        const q=panels[j];
+        if(p.mesh!==q.mesh || p.axis!==q.axis || p.lo[p.axis]!==q.lo[p.axis])continue;
+        const aligned=(u,v)=>p.lo[u]===q.lo[u] && p.hi[u]===q.hi[u] &&
+          p.lo[v]<=q.hi[v] && q.lo[v]<=p.hi[v];
+        if (!aligned(p.u,p.v) && !aligned(p.v,p.u))continue;
+        p.lo.min(q.lo);p.hi.max(q.hi);
+        p.area=(p.hi[p.u]-p.lo[p.u])*(p.hi[p.v]-p.lo[p.v]);
+        panels.splice(j,1);j=i;
+      }
     }
     panels.sort((a,b)=>b.area-a.area);
   }
 
-  // Project the complete bounding sphere (enclosed in a cube) onto a panel.
+  // Project the world-space bounding box onto a panel.
   // Both extreme depths must project inside every edge, with a margin.
-  function contained(k,eye,r,near,far,panel) {
+  function contained(center,k,eye,r,near,far,panel) {
     const d = center[k]-eye[k];
     const lo = eye[k]+(d-r)*(d<r ? near : far);
     const hi = eye[k]+(d+r)*(d> -r ? near : far);
@@ -62,6 +78,7 @@
     if (!window.HOUSE_WALK?.active || camera !== api.camera) return;
     if (!candidates.length) prepare();
     const eye = camera.position;
+    camera.getWorldDirection(eyeDirection);
     active.length = 0;
     for (const panel of panels) {
       const wall = panel.mesh;
@@ -73,18 +90,30 @@
       panel.distance = Math.abs(distance);
       active.push(panel);
     }
-    for (const mesh of candidates) {
+    const bounds=new api.Box3();
+    for (const candidate of candidates) {
+      const {mesh,center,half}=candidate;
       if (!mesh.visible || !mesh.layers.test(camera.layers)) continue;
-      const sphere = mesh.geometry.boundingSphere;
-      const r = sphere.radius * mesh.matrixWorld.getMaxScaleOnAxis();
-      center.copy(sphere.center).applyMatrix4(mesh.matrixWorld);
+      // A long shallow shelf or door is poorly bounded by a sphere.
+      // Most transforms are stationary while walking. Recheck moving parts,
+      // including descendants of hinges, on any world matrix change.
+      if(!candidate.world || !candidate.world.equals(mesh.matrixWorld)){
+        if(!candidate.world)candidate.world=mesh.matrixWorld.clone();
+        else candidate.world.copy(mesh.matrixWorld);
+        bounds.copy(mesh.geometry.boundingBox).applyMatrix4(mesh.matrixWorld);
+        bounds.getCenter(center);
+        bounds.getSize(half).multiplyScalar(.5);
+      }
+      // Objects entirely behind the eye will be culled by the camera.
+      if(offset.subVectors(center,eye).dot(eyeDirection) + Math.abs(half.x*eyeDirection.x) +
+         Math.abs(half.y*eyeDirection.y)+Math.abs(half.z*eyeDirection.z)<=0)continue;
       for (const panel of active) {
         const axis = panel.axis;
         const depth = (center[axis]-eye[axis])*panel.sign;
-        const z = panel.distance;
+        const z = panel.distance, r=half[axis];
         if (depth-r<=z+.01) continue;
         const near = z/(depth-r), far = z/(depth+r);
-        if (!contained(panel.u,eye,r,near,far,panel) || !contained(panel.v,eye,r,near,far,panel)) continue;
+        if (!contained(center,panel.u,eye,half[panel.u],near,far,panel) || !contained(center,panel.v,eye,half[panel.v],near,far,panel)) continue;
         // Hide for this draw alone. Children, selection, routes and collisions
         // use their normal layers. Never change doors' or furniture's visibility.
         hidden.push(mesh,mesh.layers.mask);

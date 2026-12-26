@@ -145,3 +145,16 @@ figcaption{padding:10px 4px;font-weight:600}
   .walking #swipe-help{pointer-events:none;text-align:center;color:white;gap:5px;bottom:calc(var(--bottom) + 40px);right:calc(var(--right) + 16px);font-size:13px;text-shadow:0 1px 4px #000;background:#14231e6b;padding:12px 16px;border-radius:18px}
   .walking.look-used #swipe-help,.walking #tips{display:none!important}
 }
+
+#quality{border-top:1px solid var(--line);margin-top:10px;padding-top:13px}
+#quality-label{display:block;margin:0 4px 8px;font-weight:600}
+#quality [role=group]{display:flex;background:#eeefe9;border-radius:13px;padding:4px}
+#settings #quality button{flex:1;justify-content:center;min-height:37px;padding:0 6px;font-size:13px;color:#53615c}
+#settings #quality button[aria-pressed=true]{background:var(--panel);border-radius:10px;color:var(--green);font-weight:650;box-shadow:0 1px 5px #193c3224}
+@media(max-height:540px) and (orientation:landscape){
+  .walk-mode #walk-fov-control{margin:3px 0}
+  .walk-mode #modes,.walk-mode #quality{margin-top:5px;padding-top:5px}
+  .walk-mode #quality-label{margin-bottom:4px}
+  .walk-mode #settings button{min-height:40px}
+  .walk-mode #settings #quality button{min-height:36px}
+}

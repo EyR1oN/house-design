@@ -160,10 +160,10 @@
       }
       return {w};
     }
-    if(frames.test(name)) {
+    if(frames.test(name) || node.userData.sash) {
       const m=openingAt(group,pos,name);
       if(m)return m;
-      if(node.userData.door_leaf)return {node,floor};
+      if(node.userData.door_leaf || node.userData.sash)return {node,floor};
       return;
     }
     if(floors.test(name)) {
