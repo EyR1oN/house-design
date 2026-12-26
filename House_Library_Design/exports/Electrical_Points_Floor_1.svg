@@ -36,7 +36,7 @@
 <circle cx="514.7" cy="1208.58" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_008_SOCKET / Oven outlet below oven / 0.22m</title></circle>
 <circle cx="545.75" cy="1208.58" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_009_SOCKET / Microwave outlet above microwave / 1.65m</title></circle>
 <circle cx="688.879" cy="1013.7" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_010_SOCKET / Dishwasher outlet at plinth level (temporary layout only) / 0.05m</title></circle>
-<circle cx="688.879" cy="918.25" r="8" fill="#b94e42" stroke="#fff" stroke-width="2"><title>E1_011_HOB_CONNECTION / Induction connection; final supply by appliance specification / 0.35m</title></circle>
+<circle cx="688.879" cy="918.25" r="8" fill="#b94e42" stroke="#fff" stroke-width="2"><title>E1_011_HOB_CONNECTION / Proposed electrical point for gas hob ignition only, subject to appliance selection / 0.35m</title></circle>
 <circle cx="688.879" cy="875.7" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_012_SOCKET / Extractor hood; service access required / 2.30m</title></circle>
 <circle cx="257.27" cy="568.65" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_013_SOCKET / Visible double outlet below the living room TV / 0.80m</title></circle>
 <circle cx="688.879" cy="652.6" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_016_SOCKET / Low general outlet beside the sofa and dining chair / 0.30m</title></circle>

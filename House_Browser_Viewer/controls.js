@@ -92,55 +92,137 @@
   });
   $('capture').addEventListener('click', () => sheet(false));
 
-  function setupBoilerCabinet() {
-    const axis = new api.Vector3(0, 1, 0);
-    // Limit the swing so the pulls stay clear of the window and tall unit.
-    const maxSwing = 86 * Math.PI / 180;
-    const parts = [];
-    let frame = 0, fraction = 0, target = 0;
-    function pose(value) {
-      fraction = value;
-      for (const {node, pivot, angle, position, rotation} of parts) {
-        const turn = Math.sign(angle) * Math.min(Math.abs(angle), maxSwing) * fraction;
-        node.position.copy(position).sub(pivot).applyAxisAngle(axis, turn).add(pivot);
-        node.quaternion.copy(rotation);
-        node.rotateOnWorldAxis(axis, turn);
+  // One entry per movable front, including its handle and stored contents.
+  function setupCabinets() {
+    const units=new Map(), moving=new Set();
+    let frame=0;
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    // Exclude concealed parts from both draw submission and raycasts. Leave
+    // the object hierarchy intact for dimensions and walk collision bounds.
+    const interiors=[];
+    function registerContents(root){
+      const keys={
+        Jars:['Store00','Store10'], ColdLiner:['Cold0','Cold1'],
+        DishBody:['Dishwasher'], OvenBody:['Oven'], MWBody:['MW']
+      };
+      for(const node of root.children){
+        if(!node.name.startsWith('LIB_F69_'))continue;
+        const id=node.name.slice(8);
+        const drawer=node.userData.cabinet_motion?.[6]===0;
+        const lined=/^(Cold[01]|Dishwasher)$/.test(id);
+        const ids=keys[id] || (drawer || lined?[(node.userData.cabinet_group || node.name).slice(8)]:null);
+        if(!ids)continue;
+        const parts=node.children.filter(mesh=>{
+          const mat=mesh.material?.name;
+          if(!mat)return false;
+          if(id==='DishBody')return mat==='F69_milk';
+          if(id==='OvenBody'||id==='MWBody')return mat==='F69_steel';
+          if(keys[id])return true;
+          if(id.startsWith('Media'))return mat==='F69_case';
+          return mat!=='F69_oak' && mat!=='F69_bronze';
+        });
+        interiors.push({ids:ids.map(id=>'LIB_F69_'+id),parts});
       }
-      api.models[1].updateMatrixWorld(true);
-      if (value === target) window.dispatchEvent(new Event('housepose'));
-      api.markDirty();
     }
-    function toggle() {
-      if (!window.VIEWER_READY || !api.models[1]) return;
-      if (!parts.length) api.models[1].traverse(node => {
-        const hinge = node.userData.boiler_hinge;
-        if (hinge) parts.push({node, pivot:new api.Vector3().fromArray(hinge), angle:hinge[3],
-          position:node.position.clone(), rotation:node.quaternion.clone()});
-      });
-      if (!parts.length) return;
-      sheet(false);
-      cancelAnimationFrame(frame);
-      target = 1 - target;
-      const from = fraction, start = performance.now();
-      const duration = Math.max(1, 550 * Math.abs(target - from));
-      function step(now) {
-        const t = Math.max(0, Math.min(1, (now - start) / duration));
-        pose(from + (target - from) * t * t * (3 - 2 * t));
-        frame = t < 1 ? requestAnimationFrame(step) : 0;
+    function contents(){
+      if(window.HOUSE_ELECTRICAL_MODE?.active)return;
+      for(const {ids,parts} of interiors){
+        const visible=ids.some(id=>units.get(id)?.value>0);
+        for(const mesh of parts)mesh.visible=visible;
       }
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) step(start + duration);
-      else frame = requestAnimationFrame(step);
-    };
-    window.HOUSE_BOILER={toggle,get open(){return !!target;}};
-    // Build the walking collision grid from the final door positions.
-    $('walk-toggle').addEventListener('click', () => {
-      if (!frame) return;
-      cancelAnimationFrame(frame);
-      frame = 0;
-      pose(target);
-    }, true);
+    }
+    window.addEventListener('housefloor',index);
+    window.addEventListener('housevisibility',contents);
+    function index(){
+      if(units.size || !api.models[1])return;
+      for(const node of api.models[1].children){
+        const {cabinet_motion:m,cabinet_group,boiler_hinge:h}=node.userData;
+        if(!m && !h)continue;
+        const id=h?'boiler':cabinet_group || node.name;
+        if(!units.has(id))units.set(id,{value:0,target:0,parts:[],door:!!node.userData.door_leaf});
+        // Source displacements are Blender XYZ. Hinge axes are already in viewer space.
+        const angle=h?Math.sign(h[3])*Math.min(Math.abs(h[3]),86*Math.PI/180):m[6];
+        if(m && !angle && m[0] && m[1])units.get(id).diagonal=true;
+        const delta=h?new api.Vector3().fromArray(h):new api.Vector3(m[0],m[2],-m[1]);
+        units.get(id).parts.push({node,angle,position:node.position.clone(),rotation:node.quaternion.clone(),
+          delta,
+          axis:h?new api.Vector3(0,1,0):new api.Vector3(m[3],m[4],m[5])});
+      }
+      registerContents(api.models[1]);
+      contents();
+    }
+    function pose(unit,value){
+      unit.value=value;
+      for(const {node,angle,position,rotation,delta,axis} of unit.parts){
+        node.position.copy(position);
+        if(angle){
+          node.position.sub(delta).applyAxisAngle(axis,angle*value).add(delta);
+          node.quaternion.copy(rotation);
+          node.rotateOnWorldAxis(axis,angle*value);
+        }else node.position.addScaledVector(delta,value);
+        node.updateMatrixWorld(true);
+      }
+    }
+    function step(now){
+      frame=0;
+      let finished=false;
+      for(const unit of moving){
+        const t=unit.duration?Math.min(1,Math.max(0,(now-unit.start)/unit.duration)):1;
+        pose(unit,t===1?unit.target:unit.from+(unit.target-unit.from)*t*t*(3-2*t));
+        if(t===1){moving.delete(unit);finished=true;}
+      }
+      contents();
+      if(finished){
+        window.HOUSE_WALK?.refreshDining();
+        window.dispatchEvent(new Event('housepose'));
+      }
+      api.markDirty();
+      if(moving.size)frame=requestAnimationFrame(step);
+    }
+    function move(unit,target,start){
+      unit.from=unit.value;
+      unit.target=target;
+      unit.start=start;
+      unit.duration=reduced.matches?0:(unit.diagonal?620:420)*Math.abs(target-unit.value);
+      moving.add(unit);
+      return start+unit.duration;
+    }
+    // Adjacent drawers opening across the same internal corner must clear first.
+    const corners=[
+      ['LIB_F69_Pan','LIB_F69_Bar1'],['LIB_F69_MW','boiler'],['Pantry0','Pantry1'],['LIB_F69_Oven','LIB_F69_Waste'],
+      ...['Oven','Waste'].flatMap(id=>['Drainer','Bowls'].map(other=>['LIB_F69_'+id,'LIB_F69_'+other]))
+    ];
+    function conflicts(a,b){
+      return corners.some(group=>group.some(p=>a.startsWith(p) &&
+        group.some(q=>p!==q && b.startsWith(q))));
+    }
+    function toggle(id){
+      if(!window.VIEWER_READY)return;
+      index();
+      const unit=units.get(id);
+      if(!unit || (!unit.door && window.HOUSE_ELECTRICAL_MODE?.active))return;
+      sheet(false);
+      const now=performance.now();
+      const target=unit.target?0:1;
+      let start=now;
+      if(target>unit.target)for(const [key,other] of units){
+        if(key===id || !(other.target || other.value) || !conflicts(id,key))continue;
+        start=Math.max(start,move(other,0,now));
+      }
+      move(unit,target,start);
+      if(frame)cancelAnimationFrame(frame);
+      step(now);
+    }
+    // The saved walkthrough has open passage doors and closed cabinet fronts.
+    function open(id){
+      index();
+      const unit=units.get(id);
+      return unit?.door ? !unit.target : !!unit?.target;
+    }
+    window.HOUSE_CABINETS={toggle,open};
+    window.HOUSE_BOILER={toggle:()=>toggle('boiler'),get open(){return open('boiler')}};
   }
-  setupBoilerCabinet();
+  setupCabinets();
 
   function gallery(open) {
     document.querySelector('main').inert = open;

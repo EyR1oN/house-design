@@ -1214,138 +1214,6 @@
     ]
   },
   {
-    "label": "Kitchen_Base_Return",
-    "role": "kitchen_cabinet",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/1de7c416-bc0c-425e-8b70-e480d528acfe/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        9.749999046325684,
-        10.389999389648438
-      ],
-      [
-        4.599999904632568,
-        5.049999713897705
-      ],
-      [
-        0.0,
-        0.8600000143051147
-      ]
-    ],
-    "scale": [
-      0.9523801204846528,
-      0.749999749565129,
-      1.075000064074997
-    ],
-    "objects": [
-      "LIB_Kitchen_Base_Return_Low Poly Kitchen Cabinet V5_PREPARED",
-      "LIB_Kitchen_Base_Return_KCC_OpeningCover_V1_Front600_Cabinet5_P",
-      "LIB_Kitchen_Base_Return_KCC_Handle_V6_Medium_D1C5_PREPARED",
-      "LIB_Kitchen_Base_Return_KC-F600_Drawer_SizeL_V1_D1C5_PREPARED",
-      "LIB_Kitchen_Base_Return_KC-F600_Drawer_Front_SizeL_V3_D1C5_PREP"
-    ]
-  },
-  {
-    "label": "Kitchen_Base_Sink",
-    "role": "kitchen_cabinet",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/1de7c416-bc0c-425e-8b70-e480d528acfe/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        9.749999046325684,
-        10.389999389648438
-      ],
-      [
-        5.049999713897705,
-        5.694999694824219
-      ],
-      [
-        0.0,
-        0.8600000143051147
-      ]
-    ],
-    "scale": [
-      0.9523801204846528,
-      1.0749996410433518,
-      1.075000064074997
-    ],
-    "objects": [
-      "LIB_Kitchen_Base_Sink_Low Poly Kitchen Cabinet V5_PREPARED",
-      "LIB_Kitchen_Base_Sink_KCC_OpeningCover_V1_Front600_Cabinet5_PRE",
-      "LIB_Kitchen_Base_Sink_KCC_Handle_V6_Medium_D1C5_PREPARED",
-      "LIB_Kitchen_Base_Sink_KC-F600_Drawer_SizeL_V1_D1C5_PREPARED",
-      "LIB_Kitchen_Base_Sink_KC-F600_Drawer_Front_SizeL_V3_D1C5_PREPAR"
-    ]
-  },
-  {
-    "label": "Kitchen_Base_Hob",
-    "role": "kitchen_cabinet",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/1de7c416-bc0c-425e-8b70-e480d528acfe/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        9.749999046325684,
-        10.389999389648438
-      ],
-      [
-        6.143557071685791,
-        6.829999923706055
-      ],
-      [
-        0.0,
-        0.8600000143051147
-      ]
-    ],
-    "scale": [
-      1.1440716981887817,
-      0.9523801207542419,
-      1.0750000476837158
-    ],
-    "objects": [
-      "LIB_Kitchen_Base_Hob_Low Poly Kitchen Cabinet V5_PREPARED",
-      "LIB_Kitchen_Base_Hob_KCC_OpeningCover_V1_Front600_Cabinet5_PREP",
-      "LIB_Kitchen_Base_Hob_KCC_Handle_V6_Medium_D1C5_PREPARED",
-      "LIB_Kitchen_Base_Hob_KC-F600_Drawer_SizeL_V1_D1C5_PREPARED",
-      "LIB_Kitchen_Base_Hob_KC-F600_Drawer_Front_SizeL_V3_D1C5_PREPARE"
-    ]
-  },
-  {
-    "label": "Kitchen_Dishwasher_45cm",
-    "role": "dishwasher",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/02f0e9e0-af34-44a7-bc84-8f5d80bcb21f/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        9.769999504089355,
-        10.369999885559082
-      ],
-      [
-        5.695000171661377,
-        6.144999980926514
-      ],
-      [
-        0.10000000149011612,
-        0.8500000238418579
-      ]
-    ],
-    "scale": [
-      1.1529061394364883,
-      0.8181818004482052,
-      1.2604471850628063
-    ],
-    "objects": [
-      "LIB_Kitchen_Dishwasher_45cm_Electrolux dishwasher_PREPARED"
-    ]
-  },
-  {
     "label": "Kitchen_Window_Sink",
     "role": "kitchen_sink",
     "group": "Kitchen",
@@ -1389,134 +1257,6 @@
       "LIB_Kitchen_Window_Sink_Bolt_PREPARED",
       "LIB_Kitchen_Window_Sink_bobles_PREPARED",
       "LIB_Kitchen_Window_Sink_base_PREPARED"
-    ]
-  },
-  {
-    "label": "Kitchen_Hob",
-    "role": "induction_cooktop",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/9b0f1bb9-39b7-468f-bc9d-1b0e2a8f5fb1/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        9.8100004196167,
-        10.300000190734863
-      ],
-      [
-        6.194999694824219,
-        6.784999847412109
-      ],
-      [
-        0.9110000133514404,
-        0.9190000295639038
-      ]
-    ],
-    "scale": [
-      0.9423077268713337,
-      1.0000000444509234,
-      1.6000000357627877
-    ],
-    "objects": [
-      "LIB_Kitchen_Hob_CookTop Induction_PREPARED"
-    ]
-  },
-  {
-    "label": "Kitchen_Fridge",
-    "role": "refrigerator",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/28e8b164-f76e-4a90-8ca9-d5a636e46bdf/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        8.02500057220459,
-        8.654999732971191
-      ],
-      [
-        3.950000047683716,
-        4.590000152587891
-      ],
-      [
-        0.11999999731779099,
-        2.0
-      ]
-    ],
-    "scale": [
-      1.154043749112533,
-      1.051549142240304,
-      1.1323957289540445
-    ],
-    "objects": [
-      "LIB_Kitchen_Fridge_Logo_PREPARED",
-      "LIB_Kitchen_Fridge_Legs_PREPARED",
-      "LIB_Kitchen_Fridge_Door.Top_PREPARED",
-      "LIB_Kitchen_Fridge_Door.Hinge_PREPARED",
-      "LIB_Kitchen_Fridge_Door.Bottom_PREPARED",
-      "LIB_Kitchen_Fridge_Body_PREPARED"
-    ]
-  },
-  {
-    "label": "Kitchen_Oven",
-    "role": "oven",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/8b2ffd81-3ac7-445f-8399-7e280a3d61b7/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        8.72499942779541,
-        9.305000305175781
-      ],
-      [
-        4.069999694824219,
-        4.650000095367432
-      ],
-      [
-        0.3500000536441803,
-        0.9500000476837158
-      ]
-    ],
-    "scale": [
-      0.9747897982597351,
-      1.0124484300613403,
-      1.318681240081787
-    ],
-    "objects": [
-      "LIB_Kitchen_Oven_Midea Electric Oven_PREPARED"
-    ]
-  },
-  {
-    "label": "Kitchen_Microwave",
-    "role": "microwave",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/13adce73-815b-4480-8886-ac176c629a89/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        8.730000495910645,
-        9.300000190734863
-      ],
-      [
-        4.150000095367432,
-        4.650000095367432
-      ],
-      [
-        1.0499999523162842,
-        1.4499999284744263
-      ]
-    ],
-    "scale": [
-      1.0575138330459595,
-      1.1621421575546265,
-      1.259881854057312
-    ],
-    "objects": [
-      "LIB_Kitchen_Microwave_Microwave Brastemp BMS45CB_PREPARED",
-      "LIB_Kitchen_Microwave_Cube.004_PREPARED",
-      "LIB_Kitchen_Microwave_Circle.002_PREPARED",
-      "LIB_Kitchen_Microwave_Circle.001_PREPARED"
     ]
   },
   {
@@ -1592,71 +1332,6 @@
     ]
   },
   {
-    "label": "Kitchen_Fridge_Housing",
-    "role": "tall_cabinet",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/ab8e6566-152f-4325-9c5f-957cacc68bf8/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        7.949999809265137,
-        8.6899995803833
-      ],
-      [
-        3.9200003147125244,
-        4.600000381469727
-      ],
-      [
-        0.0,
-        2.875
-      ]
-    ],
-    "scale": [
-      0.74,
-      1.7894724435762042,
-      1.5972222645341625
-    ],
-    "objects": [
-      "LIB_Kitchen_Fridge_Housing_Aybike Tall Kitchen Pantry Cabinet.0"
-    ]
-  },
-  {
-    "label": "Kitchen_Fridge_Upper_Storage",
-    "role": "kitchen_cabinet",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/1de7c416-bc0c-425e-8b70-e480d528acfe/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        8.015000343322754,
-        8.664999961853027
-      ],
-      [
-        3.950000047683716,
-        4.590000152587891
-      ],
-      [
-        2.0374999046325684,
-        2.875
-      ]
-    ],
-    "scale": [
-      1.0833327572074614,
-      0.9523800360111049,
-      0.9852942281940941
-    ],
-    "objects": [
-      "LIB_Kitchen_Fridge_Upper_Storage_Low Poly Kitchen Cabinet V5_PR",
-      "LIB_Kitchen_Fridge_Upper_Storage_KCC_OpeningCover_V1_Front600_C",
-      "LIB_Kitchen_Fridge_Upper_Storage_KCC_Handle_V6_Medium_D1C5_PREP",
-      "LIB_Kitchen_Fridge_Upper_Storage_KCC-F600_Top_V3_Cabinet5_PREPA",
-      "LIB_Kitchen_Fridge_Upper_Storage_KC-F600_Drawer_SizeL_V1_D1C5_P",
-      "LIB_Kitchen_Fridge_Upper_Storage_KC-F600_Drawer_Front_SizeL_V3_"
-    ]
-  },
-  {
     "label": "Living_TV",
     "role": "television",
     "group": "Stair_Storage",
@@ -1684,37 +1359,6 @@
     ],
     "objects": [
       "LIB_Living_TV_Plane.082_PREPARED"
-    ]
-  },
-  {
-    "label": "Living_Media_Console",
-    "role": "media_console",
-    "group": "Stair_Storage",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/8fda8634-6b47-45e5-9996-e69c0be96269/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        6.644999980926514,
-        6.820000171661377
-      ],
-      [
-        8.824999809265137,
-        10.47499942779541
-      ],
-      [
-        0.0,
-        0.5
-      ]
-    ],
-    "scale": [
-      1.709490180015564,
-      0.34448811411857605,
-      0.9842516779899597
-    ],
-    "objects": [
-      "LIB_Living_Media_Console_legs_PREPARED",
-      "LIB_Living_Media_Console_body_PREPARED"
     ]
   },
   {
@@ -1887,74 +1531,6 @@
     ]
   },
   {
-    "label": "Ground_Shower_Fittings",
-    "role": "shower",
-    "group": "WC",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/9633934c-2130-4137-ac03-cb938ffbbcbd/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        5.549832344055176,
-        5.970559120178223
-      ],
-      [
-        4.254151344299316,
-        4.593354225158691
-      ],
-      [
-        0.24473930895328522,
-        2.0306975841522217
-      ]
-    ],
-    "scale": [
-      1.1843600269800423,
-      1.1844567214403132,
-      1.0015671579121517
-    ],
-    "objects": [
-      "LIB_Ground_Shower_Cube_PREPARED"
-    ]
-  },
-  {
-    "label": "Ground_Compact_Vanity",
-    "role": "bathroom_basin",
-    "group": "WC",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/ac1d6866-a121-4d34-bd6b-a1b0724a9d6a/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        5.492,
-        5.79
-      ],
-      [
-        5.355,
-        5.805
-      ],
-      [
-        0.39,
-        0.9935
-      ]
-    ],
-    "scale": [
-      1,
-      1,
-      1
-    ],
-    "objects": [
-      "LIB_Ground_Round_Vanity_Tap",
-      "LIB_Ground_Round_Vanity_Ceramic",
-      "LIB_Ground_Round_Vanity_Drain",
-      "LIB_Ground_Round_Vanity_Stopper",
-      "LIB_Ground_Round_Vanity_Drawer_1",
-      "LIB_Ground_Round_Vanity_Drawer_2",
-      "LIB_Ground_Round_Vanity_Grip_1",
-      "LIB_Ground_Round_Vanity_Grip_2"
-    ],
-    "variant": "Round 450, custom ceramic bowl and fluted ash cabinet with library mixer"
-  },
-  {
     "label": "Ground_Vanity_Mirror",
     "role": "bathroom_mirror",
     "group": "WC",
@@ -2015,66 +1591,6 @@
       "LIB_Ground_Toilet_Toilet FlushPlate _PREPARED",
       "LIB_Ground_Toilet_Seat_PREPARED",
       "LIB_Ground_Toilet_Cover_PREPARED"
-    ]
-  },
-  {
-    "label": "Entry_Wardrobe_1.0825",
-    "role": "wardrobe",
-    "group": "Entry",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/e5ed3e5f-f06c-4bf5-ae4c-28b65c00d65d/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        5.5,
-        6.100000381469727
-      ],
-      [
-        0.21999990940093994,
-        1.9449999332427979
-      ],
-      [
-        0.0,
-        2.875
-      ]
-    ],
-    "scale": [
-      0.9677408116182007,
-      0.8539603033108901,
-      1.2499998963397567
-    ],
-    "objects": [
-      "LIB_Entry_Wardrobe_1.0825_Modern Wardrobe_PREPARED"
-    ]
-  },
-  {
-    "label": "Entry_Wardrobe_2.8075",
-    "role": "wardrobe",
-    "group": "Entry",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/e5ed3e5f-f06c-4bf5-ae4c-28b65c00d65d/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        5.5,
-        6.100000381469727
-      ],
-      [
-        1.9449999332427979,
-        3.6700000762939453
-      ],
-      [
-        0.0,
-        2.875
-      ]
-    ],
-    "scale": [
-      0.9677408116182007,
-      0.8539603033108901,
-      1.2499998963397567
-    ],
-    "objects": [
-      "LIB_Entry_Wardrobe_2.8075_Modern Wardrobe_PREPARED"
     ]
   },
   {
@@ -2317,102 +1833,6 @@
     "objects": [
       "LIB_Plant_Kitchen_pot_PREPARED",
       "LIB_Plant_Kitchen_plant_PREPARED"
-    ]
-  },
-  {
-    "label": "Living_Art",
-    "role": "wall_art",
-    "group": "Living_Dining",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/41236cc9-007d-4750-90f3-e4563842ae27/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        10.34749984741211,
-        10.372499465942383
-      ],
-      [
-        7.779999732971191,
-        8.779999732971191
-      ],
-      [
-        1.3399999141693115,
-        2.0399999618530273
-      ]
-    ],
-    "scale": [
-      0.9827382907797345,
-      1.4058992707970819,
-      0.666666621253607
-    ],
-    "objects": [
-      "LIB_Living_Art_Image_PREPARED",
-      "LIB_Living_Art_Glass_PREPARED",
-      "LIB_Living_Art_Cube_PREPARED",
-      "LIB_Living_Art_Cube.003_PREPARED",
-      "LIB_Living_Art_Cube.002_PREPARED",
-      "LIB_Living_Art_Cube.001_PREPARED",
-      "LIB_Living_Art_Back Board_PREPARED"
-    ]
-  },
-  {
-    "label": "Curtain_Living_Dining_6.72",
-    "role": "curtain",
-    "group": "Living_Dining",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/93f849d0-1f40-424c-9536-46c8a9a89c19/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        6.657474994659424,
-        6.844974994659424
-      ],
-      [
-        11.630000114440918,
-        11.769999504089355
-      ],
-      [
-        0.21000000834465027,
-        2.6600000858306885
-      ]
-    ],
-    "scale": [
-      0.1593055016501142,
-      0.6228425446698244,
-      0.9006839681494436
-    ],
-    "objects": [
-      "LIB_Curtain_Living_Dining_6.72_Plane02_PREPARED"
-    ]
-  },
-  {
-    "label": "Curtain_Living_Dining_9.27",
-    "role": "curtain",
-    "group": "Living_Dining",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/93f849d0-1f40-424c-9536-46c8a9a89c19/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        9.140000343322754,
-        9.399999618530273
-      ],
-      [
-        11.630000114440918,
-        11.769999504089355
-      ],
-      [
-        0.03999999910593033,
-        2.6600000858306885
-      ]
-    ],
-    "scale": [
-      0.22090362895482504,
-      0.6228425446698244,
-      0.9631804067557315
-    ],
-    "objects": [
-      "LIB_Curtain_Living_Dining_9.27_Plane02_PREPARED"
     ]
   },
   {
@@ -3302,36 +2722,6 @@
     ]
   },
   {
-    "label": "Ground_Vanity_Soap",
-    "role": "bath_accessories",
-    "group": "WC",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/e69e8001-c1a0-495f-ae90-9c967d128c6c/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        5.5035,
-        5.5585
-      ],
-      [
-        5.6975,
-        5.7525
-      ],
-      [
-        0.860138,
-        1.020138
-      ]
-    ],
-    "scale": [
-      0.6673163009507256,
-      0.7281926826844279,
-      0.7652907132592267
-    ],
-    "objects": [
-      "LIB_Ground_Vanity_Soap_Delphine Lotion Dispenser White_PREPARED"
-    ]
-  },
-  {
     "label": "Upper_Vanity_Soap",
     "role": "bath_accessories",
     "group": "Upper_Bath",
@@ -3571,120 +2961,6 @@
     ]
   },
   {
-    "label": "Door_L1_KITCHEN_DOOR",
-    "role": "hinged_door",
-    "group": "Entry",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/5b017692-720c-4d46-942a-3e69bb30d817/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        6.662561416625977,
-        7.699999809265137
-      ],
-      [
-        2.900723457336426,
-        3.942499876022339
-      ],
-      [
-        0.006000000052154064,
-        2.0999999046325684
-      ]
-    ],
-    "scale": [
-      1.1473015100596675,
-      1.0007832906856433,
-      1.0156161870268792
-    ],
-    "objects": [
-      "LIB_Door_L1_KITCHEN_DOOR_Latch_PREPARED",
-      "LIB_Door_L1_KITCHEN_DOOR_Latch.001_PREPARED",
-      "LIB_Door_L1_KITCHEN_DOOR_Hinge Pin.002_PREPARED",
-      "LIB_Door_L1_KITCHEN_DOOR_Hinge Door Side.002_PREPARED",
-      "LIB_Door_L1_KITCHEN_DOOR_Handle_PREPARED",
-      "LIB_Door_L1_KITCHEN_DOOR_Handle Base_PREPARED",
-      "LIB_Door_L1_KITCHEN_DOOR_Door.001_PREPARED",
-      "LIB_Door_L1_KITCHEN_DOOR_Door Frame_PREPARED",
-      "LIB_Door_L1_KITCHEN_DOOR_Cube_PREPARED"
-    ]
-  },
-  {
-    "label": "Door_L1_WC_DOOR",
-    "role": "hinged_door",
-    "group": "Entry",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/5b017692-720c-4d46-942a-3e69bb30d817/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        6.367499828338623,
-        7.124891757965088
-      ],
-      [
-        4.912440776824951,
-        5.659999847412109
-      ],
-      [
-        0.006000000052154064,
-        2.0999999046325684
-      ]
-    ],
-    "scale": [
-      1.0007829062664853,
-      0.8031110570417674,
-      1.0156161870268792
-    ],
-    "objects": [
-      "LIB_Door_L1_WC_DOOR_Latch_PREPARED",
-      "LIB_Door_L1_WC_DOOR_Latch.001_PREPARED",
-      "LIB_Door_L1_WC_DOOR_Hinge Pin.002_PREPARED",
-      "LIB_Door_L1_WC_DOOR_Hinge Door Side.002_PREPARED",
-      "LIB_Door_L1_WC_DOOR_Handle_PREPARED",
-      "LIB_Door_L1_WC_DOOR_Handle Base_PREPARED",
-      "LIB_Door_L1_WC_DOOR_Door.001_PREPARED",
-      "LIB_Door_L1_WC_DOOR_Door Frame_PREPARED",
-      "LIB_Door_L1_WC_DOOR_Cube_PREPARED"
-    ]
-  },
-  {
-    "label": "Door_L1_LAUNDRY_DOOR",
-    "role": "hinged_door",
-    "group": "Entry",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/5b017692-720c-4d46-942a-3e69bb30d817/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        7.747758,
-        8.444056
-      ],
-      [
-        2.6,
-        3.347558
-      ],
-      [
-        0.006,
-        2.1
-      ]
-    ],
-    "scale": [
-      1.0007829062664853,
-      0.803111057041767,
-      1.0156161870268792
-    ],
-    "objects": [
-      "LIB_Door_L1_LAUNDRY_DOOR_Latch_PREPARED",
-      "LIB_Door_L1_LAUNDRY_DOOR_Latch.001_PREPARED",
-      "LIB_Door_L1_LAUNDRY_DOOR_Hinge Pin.002_PREPARED",
-      "LIB_Door_L1_LAUNDRY_DOOR_Hinge Door Side.002_PREPARED",
-      "LIB_Door_L1_LAUNDRY_DOOR_Handle_PREPARED",
-      "LIB_Door_L1_LAUNDRY_DOOR_Handle Base_PREPARED",
-      "LIB_Door_L1_LAUNDRY_DOOR_Door.001_PREPARED",
-      "LIB_Door_L1_LAUNDRY_DOOR_Door Frame_PREPARED",
-      "LIB_Door_L1_LAUNDRY_DOOR_Cube_PREPARED"
-    ]
-  },
-  {
     "label": "Door_L2_REAR_BEDROOM_DOOR",
     "role": "hinged_door",
     "group": "Upper_Hall",
@@ -3885,50 +3161,6 @@
       3.200000047683716
     ],
     "door_open_angle_deg": 90
-  },
-  {
-    "label": "Door_STORAGE",
-    "role": "hinged_door",
-    "group": "Entry",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/5b017692-720c-4d46-942a-3e69bb30d817/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        6.472499847412109,
-        7.229891777038574
-      ],
-      [
-        7.932440280914307,
-        8.680000305175781
-      ],
-      [
-        0.006000000052154064,
-        2.0999999046325684
-      ]
-    ],
-    "scale": [
-      1.0007829062664853,
-      0.8031110570417664,
-      1.0156161870268792
-    ],
-    "objects": [
-      "LIB_Door_STORAGE_Latch_PREPARED",
-      "LIB_Door_STORAGE_Latch.001_PREPARED",
-      "LIB_Door_STORAGE_Hinge Pin.002_PREPARED",
-      "LIB_Door_STORAGE_Hinge Door Side.002_PREPARED",
-      "LIB_Door_STORAGE_Handle_PREPARED",
-      "LIB_Door_STORAGE_Handle Base_PREPARED",
-      "LIB_Door_STORAGE_Door.001_PREPARED",
-      "LIB_Door_STORAGE_Door Frame_PREPARED",
-      "LIB_Door_STORAGE_Cube_PREPARED"
-    ],
-    "door_hinge": [
-      6.5663251876831055,
-      8.003615379333496,
-      0.0
-    ],
-    "door_open_angle_deg": -90
   },
   {
     "label": "Bedroom_Makeup_Vanity",
@@ -4689,39 +3921,6 @@
         0,
         2.62
       ]
-    ]
-  },
-  {
-    "label": "Ground_WC_Overtoilet_Cabinet",
-    "role": "wall_kitchen_cabinet",
-    "group": "WC",
-    "level": 1,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/21f63b56-d21c-499c-96ea-de7df9bf0576/",
-    "license": "royalty_free",
-    "scale": [
-      0.9000000536441836,
-      0.8235164763811154,
-      0.7624999886378647
-    ],
-    "bounds": [
-      [
-        5.670000076293945,
-        6.210000038146973
-      ],
-      [
-        6.747999668121338,
-        7.0279998779296875
-      ],
-      [
-        1.4950000047683716,
-        2.1050000190734863
-      ]
-    ],
-    "objects": [
-      "LIB_Ground_WC_Overtoilet_Cabinet_Library_0",
-      "LIB_Ground_WC_Overtoilet_Cabinet_Library_1",
-      "LIB_Ground_WC_Overtoilet_Cabinet_Library_2",
-      "LIB_Ground_WC_Overtoilet_Cabinet_Library_3"
     ]
   },
   {
@@ -5941,11 +5140,7 @@
       "LIB_Kitchen_Oven_Housing_Shelf6",
       "LIB_Kitchen_Oven_Housing_Shelf7",
       "LIB_Kitchen_Oven_Housing_Shelf8",
-      "LIB_Kitchen_Oven_Housing_Front0",
       "LIB_Kitchen_Oven_Housing_Front1",
-      "LIB_Kitchen_Oven_Housing_Front2",
-      "LIB_Kitchen_Oven_Housing_Pull",
-      "LIB_Kitchen_Oven_Housing_UpperPull",
       "LIB_Kitchen_Oven_Housing_Trim0",
       "LIB_Kitchen_Oven_Housing_Trim1"
     ]
@@ -5978,16 +5173,8 @@
     ],
     "objects": [
       "LIB_Kitchen_Coffee_Plinth",
-      "LIB_Kitchen_Coffee_Case",
       "LIB_Kitchen_Coffee_Top",
-      "LIB_Kitchen_Coffee_Splash",
-      "LIB_Kitchen_Coffee_Front0",
-      "LIB_Kitchen_Coffee_Grip0",
-      "LIB_Kitchen_Coffee_Front1",
-      "LIB_Kitchen_Coffee_Grip1",
-      "LIB_Kitchen_Coffee_Front2",
-      "LIB_Kitchen_Coffee_Grip2",
-      "LIB_Kitchen_Coffee_Blind"
+      "LIB_Kitchen_Coffee_Splash"
     ]
   },
   {
@@ -6003,7 +5190,7 @@
         10.38599967956543
       ],
       [
-        6.8429999351501465,
+        6.832,
         7.489999771118164
       ],
       [
@@ -6024,58 +5211,7 @@
       "LIB_Kitchen_Peninsula_Toe",
       "LIB_Kitchen_Peninsula_Back",
       "LIB_Kitchen_Peninsula_End",
-      "LIB_Kitchen_Peninsula_EndRight",
-      "LIB_Kitchen_Peninsula_Body0",
-      "LIB_Kitchen_Peninsula_Drawer00",
-      "LIB_Kitchen_Peninsula_Pull00",
-      "LIB_Kitchen_Peninsula_Drawer01",
-      "LIB_Kitchen_Peninsula_Pull01",
-      "LIB_Kitchen_Peninsula_Drawer02",
-      "LIB_Kitchen_Peninsula_Pull02",
-      "LIB_Kitchen_Peninsula_Body1",
-      "LIB_Kitchen_Peninsula_Drawer10",
-      "LIB_Kitchen_Peninsula_Pull10",
-      "LIB_Kitchen_Peninsula_Drawer11",
-      "LIB_Kitchen_Peninsula_Pull11",
-      "LIB_Kitchen_Peninsula_Drawer12",
-      "LIB_Kitchen_Peninsula_Pull12"
-    ]
-  },
-  {
-    "label": "Kitchen_Dry_Storage",
-    "role": "built_in_cabinet",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": null,
-    "license": "project geometry",
-    "bounds": [
-      [
-        6.52400016784668,
-        6.860000133514404
-      ],
-      [
-        6.059999942779541,
-        6.960000038146973
-      ],
-      [
-        0.0010000000474974513,
-        2.575000047683716
-      ]
-    ],
-    "scale": [
-      1,
-      1,
-      1
-    ],
-    "objects": [
-      "LIB_Kitchen_Dry_Storage_Plinth",
-      "LIB_Kitchen_Dry_Storage_Carcass",
-      "LIB_Kitchen_Dry_Storage_Door00",
-      "LIB_Kitchen_Dry_Storage_Door01",
-      "LIB_Kitchen_Dry_Storage_Handle0",
-      "LIB_Kitchen_Dry_Storage_Door10",
-      "LIB_Kitchen_Dry_Storage_Door11",
-      "LIB_Kitchen_Dry_Storage_Handle1"
+      "LIB_Kitchen_Peninsula_EndRight"
     ]
   },
   {
@@ -6309,7 +5445,6 @@
       "LIB_Laundry_Linen_Slat8",
       "LIB_Laundry_Linen_Handle",
       "LIB_Laundry_Linen_Shelf",
-      "LIB_Laundry_Linen_Upper",
       "LIB_Laundry_Linen_Upper_Door",
       "LIB_Laundry_Linen_Upper_Pull",
       "LIB_Laundry_Linen_Lower_Back"
@@ -6339,10 +5474,8 @@
     "objects": [
       "LIB_Kitchen_Boiler_Side_0",
       "LIB_Kitchen_Boiler_Front_0",
-      "LIB_Kitchen_Boiler_Pull_0",
       "LIB_Kitchen_Boiler_Jamb",
       "LIB_Kitchen_Boiler_Front_1",
-      "LIB_Kitchen_Boiler_Pull_1",
       "LIB_Kitchen_Boiler_Rack_0",
       "LIB_Kitchen_Boiler_Rack_End_0_0",
       "LIB_Kitchen_Boiler_Rack_End_0_1",
@@ -6363,7 +5496,7 @@
       ],
       [
         3.945000171661377,
-        4.630000114440918
+        4.606
       ],
       [
         1.3560000658035278,
@@ -6495,5 +5628,2679 @@
     ],
     "license": "royalty_free",
     "source_url": "https://www.blenderkit.com/asset-gallery-detail/c8c6bf76-0991-4a38-b340-c155bc2e925c/"
+  },
+  {
+    "label": "F69_Sink",
+    "role": "interior",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.75,
+        10.37
+      ],
+      [
+        5.05,
+        5.695
+      ],
+      [
+        0.001,
+        0.87
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Sink"
+    ]
+  },
+  {
+    "label": "F69_DishBody",
+    "role": "interior",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.802,
+        10.364
+      ],
+      [
+        5.695,
+        6.145
+      ],
+      [
+        0.001,
+        0.858
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_DishBody"
+    ]
+  },
+  {
+    "label": "F69_BarCase0",
+    "role": "interior",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        7.922,
+        8.687
+      ],
+      [
+        6.919,
+        7.45
+      ],
+      [
+        0.094,
+        0.87
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_BarCase0"
+    ]
+  },
+  {
+    "label": "F69_BarCase1",
+    "role": "interior",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.692,
+        9.457
+      ],
+      [
+        6.919,
+        7.45
+      ],
+      [
+        0.094,
+        0.87
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_BarCase1"
+    ]
+  },
+  {
+    "label": "F69_CoffeeCase",
+    "role": "interior",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.341,
+        9.774
+      ],
+      [
+        3.937,
+        4.567
+      ],
+      [
+        0.096,
+        0.87
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_CoffeeCase"
+    ]
+  },
+  {
+    "label": "F69_CoffeeTray",
+    "role": "interior",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.364,
+        9.646
+      ],
+      [
+        4.1,
+        4.382
+      ],
+      [
+        0.905,
+        1.1715
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_CoffeeTray"
+    ]
+  },
+  {
+    "label": "F69_OvenBody",
+    "role": "interior",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.714,
+        9.316
+      ],
+      [
+        4.072,
+        4.6495
+      ],
+      [
+        0.35,
+        0.9532
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_OvenBody"
+    ]
+  },
+  {
+    "label": "F69_MWBody",
+    "role": "interior",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.717,
+        9.313
+      ],
+      [
+        4.165,
+        4.58
+      ],
+      [
+        1.05,
+        1.45
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_MWBody"
+    ]
+  },
+  {
+    "label": "F69_ColdCase",
+    "role": "interior",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        7.949,
+        8.691
+      ],
+      [
+        3.932,
+        4.577
+      ],
+      [
+        0.001,
+        2.8761
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_ColdCase"
+    ]
+  },
+  {
+    "label": "F69_ColdLiner",
+    "role": "interior",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        7.967,
+        8.673
+      ],
+      [
+        3.967,
+        4.52
+      ],
+      [
+        0.11,
+        2.049
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_ColdLiner"
+    ]
+  },
+  {
+    "label": "F69_Store",
+    "role": "interior",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.524,
+        6.814
+      ],
+      [
+        6.06,
+        6.96
+      ],
+      [
+        0.001,
+        2.575
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Store"
+    ]
+  },
+  {
+    "label": "F69_Jars",
+    "role": "interior",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.63,
+        6.744
+      ],
+      [
+        6.092,
+        6.901
+      ],
+      [
+        0.46,
+        1.726
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Jars"
+    ]
+  },
+  {
+    "label": "F69_Media",
+    "role": "interior",
+    "group": "Living_Dining",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.635,
+        6.876
+      ],
+      [
+        8.825,
+        10.475
+      ],
+      [
+        0.219,
+        0.455
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Media"
+    ]
+  },
+  {
+    "label": "F69_Cap",
+    "role": "interior",
+    "group": "Living_Dining",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.632,
+        6.903
+      ],
+      [
+        8.823,
+        10.477
+      ],
+      [
+        0.455,
+        0.475
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Cap"
+    ]
+  },
+  {
+    "label": "F69_Media0",
+    "role": "moving_front",
+    "group": "Living_Dining",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.684,
+        6.901
+      ],
+      [
+        8.827,
+        9.373
+      ],
+      [
+        0.222,
+        0.452
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Media0"
+    ]
+  },
+  {
+    "label": "F69_Media1",
+    "role": "moving_front",
+    "group": "Living_Dining",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.684,
+        6.901
+      ],
+      [
+        9.377,
+        9.923
+      ],
+      [
+        0.222,
+        0.452
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Media1"
+    ]
+  },
+  {
+    "label": "F69_Media2",
+    "role": "moving_front",
+    "group": "Living_Dining",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.684,
+        6.901
+      ],
+      [
+        9.927,
+        10.473
+      ],
+      [
+        0.222,
+        0.452
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Media2"
+    ]
+  },
+  {
+    "label": "F69_Hills",
+    "role": "interior",
+    "group": "Living_Dining",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        10.36,
+        10.409
+      ],
+      [
+        9.364,
+        11.216
+      ],
+      [
+        1.214,
+        2.156
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Hills"
+    ]
+  },
+  {
+    "label": "F69_Accent",
+    "role": "interior",
+    "group": "Living_Dining",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        10.098,
+        10.342
+      ],
+      [
+        7.685,
+        8.148
+      ],
+      [
+        0.75,
+        1.139
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Accent"
+    ]
+  },
+  {
+    "label": "Door_L1_KITCHEN_DOOR",
+    "role": "hinged_door",
+    "group": "Entry",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.677,
+        7.706
+      ],
+      [
+        2.869,
+        3.928
+      ],
+      [
+        0.0,
+        2.113
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Door_L1_KITCHEN_DOOR_Frame",
+      "LIB_Door_L1_KITCHEN_DOOR_Leaf"
+    ]
+  },
+  {
+    "label": "Door_L1_LAUNDRY_DOOR",
+    "role": "hinged_door",
+    "group": "Entry",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        7.707,
+        8.469
+      ],
+      [
+        2.593,
+        3.327
+      ],
+      [
+        -0.0011,
+        2.1141
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Door_L1_LAUNDRY_DOOR_Frame",
+      "LIB_Door_L1_LAUNDRY_DOOR_Leaf"
+    ]
+  },
+  {
+    "label": "Door_L1_WC_DOOR",
+    "role": "hinged_door",
+    "group": "Entry",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.382,
+        7.141
+      ],
+      [
+        4.937,
+        5.666
+      ],
+      [
+        0.0,
+        2.113
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Door_L1_WC_DOOR_Frame",
+      "LIB_Door_L1_WC_DOOR_Leaf"
+    ]
+  },
+  {
+    "label": "Door_STORAGE",
+    "role": "hinged_door",
+    "group": "Entry",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.492,
+        7.251
+      ],
+      [
+        7.957,
+        8.686
+      ],
+      [
+        0.0,
+        2.113
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Door_STORAGE_Frame",
+      "LIB_Door_STORAGE_Leaf"
+    ]
+  },
+  {
+    "label": "F70_Niche",
+    "role": "interior",
+    "group": "Entry",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.502,
+        6.085
+      ],
+      [
+        1.475,
+        2.415
+      ],
+      [
+        0.0,
+        2.875
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_Niche"
+    ]
+  },
+  {
+    "label": "F70_Keys0",
+    "role": "moving_front",
+    "group": "Entry",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.66,
+        6.113
+      ],
+      [
+        1.478,
+        2.412
+      ],
+      [
+        0.082,
+        0.412
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_Keys0"
+    ]
+  },
+  {
+    "label": "F70_Keys1",
+    "role": "moving_front",
+    "group": "Entry",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.66,
+        6.113
+      ],
+      [
+        1.478,
+        2.412
+      ],
+      [
+        0.416,
+        0.746
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_Keys1"
+    ]
+  },
+  {
+    "label": "F70_Drape",
+    "role": "interior",
+    "group": "Living_Dining",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.97,
+        9.91
+      ],
+      [
+        11.616,
+        11.74
+      ],
+      [
+        0.015,
+        2.821
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_Drape"
+    ]
+  },
+  {
+    "label": "F70_CurtainRail",
+    "role": "interior",
+    "group": "Living_Dining",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.93,
+        9.93
+      ],
+      [
+        11.657,
+        11.687
+      ],
+      [
+        2.815,
+        2.876
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_CurtainRail"
+    ]
+  },
+  {
+    "label": "F70_WCcase",
+    "role": "interior",
+    "group": "WC",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.67,
+        6.21
+      ],
+      [
+        6.769,
+        7.022
+      ],
+      [
+        1.495,
+        2.105
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_WCcase"
+    ]
+  },
+  {
+    "label": "F70_WCfront",
+    "role": "moving_front",
+    "group": "WC",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.671,
+        6.209
+      ],
+      [
+        6.717,
+        6.768
+      ],
+      [
+        1.496,
+        2.104
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_WCfront"
+    ]
+  },
+  {
+    "label": "F70_WCtray",
+    "role": "interior",
+    "group": "WC",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.52,
+        6.36
+      ],
+      [
+        6.739,
+        7.002
+      ],
+      [
+        1.17,
+        1.3675
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_WCtray"
+    ]
+  },
+  {
+    "label": "F70_MirrorTrim",
+    "role": "interior",
+    "group": "WC",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.491,
+        5.508
+      ],
+      [
+        5.347,
+        5.813
+      ],
+      [
+        1.092,
+        1.868
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_MirrorTrim"
+    ]
+  },
+  {
+    "label": "F70_BathMat",
+    "role": "interior",
+    "group": "WC",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.61,
+        6.197
+      ],
+      [
+        4.9,
+        5.27
+      ],
+      [
+        0.001,
+        0.012
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_BathMat"
+    ]
+  },
+  {
+    "label": "F70_LinenCase",
+    "role": "interior",
+    "group": "Laundry",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.91,
+        10.368
+      ],
+      [
+        2.626,
+        3.1
+      ],
+      [
+        1.801,
+        2.619
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_LinenCase"
+    ]
+  },
+  {
+    "label": "F70_Care",
+    "role": "interior",
+    "group": "Laundry",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        10.03,
+        10.285
+      ],
+      [
+        2.71,
+        3.066
+      ],
+      [
+        0.905,
+        1.172
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_Care"
+    ]
+  },
+  {
+    "label": "F70_WashSupply",
+    "role": "interior",
+    "group": "Laundry",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.844,
+        10.098
+      ],
+      [
+        3.2935,
+        3.6805
+      ],
+      [
+        1.82,
+        2.083
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_WashSupply"
+    ]
+  },
+  {
+    "label": "F70_Baskets",
+    "role": "interior",
+    "group": "Understair",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.556,
+        5.818
+      ],
+      [
+        8.635,
+        9.001
+      ],
+      [
+        0.022,
+        1.235
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_Baskets"
+    ]
+  },
+  {
+    "label": "F69_HobCase",
+    "role": "interior",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.774,
+        10.375
+      ],
+      [
+        6.145,
+        6.83
+      ],
+      [
+        0.001,
+        0.87
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_HobCase"
+    ]
+  },
+  {
+    "label": "F69_Pan0",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.75,
+        10.226
+      ],
+      [
+        6.147,
+        6.828
+      ],
+      [
+        0.097,
+        0.397
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Pan0"
+    ]
+  },
+  {
+    "label": "F69_Pan1",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.75,
+        10.226
+      ],
+      [
+        6.147,
+        6.828
+      ],
+      [
+        0.401,
+        0.683
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Pan1"
+    ]
+  },
+  {
+    "label": "F69_Pan2",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.75,
+        10.154
+      ],
+      [
+        6.147,
+        6.828
+      ],
+      [
+        0.687,
+        0.866
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Pan2"
+    ]
+  },
+  {
+    "label": "F69_Waste",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.75,
+        10.21
+      ],
+      [
+        5.052,
+        5.693
+      ],
+      [
+        0.097,
+        0.656
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Waste"
+    ]
+  },
+  {
+    "label": "F69_Dishwasher",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.75,
+        9.813
+      ],
+      [
+        5.697,
+        6.143
+      ],
+      [
+        0.102,
+        0.866
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Dishwasher"
+    ]
+  },
+  {
+    "label": "F69_Bar00",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        7.924,
+        8.685
+      ],
+      [
+        6.895,
+        7.37
+      ],
+      [
+        0.097,
+        0.395
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Bar00"
+    ]
+  },
+  {
+    "label": "F69_Bar01",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        7.924,
+        8.685
+      ],
+      [
+        6.895,
+        7.37
+      ],
+      [
+        0.399,
+        0.687
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Bar01"
+    ]
+  },
+  {
+    "label": "F69_Bar02",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        7.924,
+        8.685
+      ],
+      [
+        6.895,
+        7.37
+      ],
+      [
+        0.691,
+        0.865
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Bar02"
+    ]
+  },
+  {
+    "label": "F69_Bar10",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.694,
+        9.455
+      ],
+      [
+        6.895,
+        7.37
+      ],
+      [
+        0.097,
+        0.395
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Bar10"
+    ]
+  },
+  {
+    "label": "F69_Bar11",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.694,
+        9.455
+      ],
+      [
+        6.895,
+        7.37
+      ],
+      [
+        0.399,
+        0.687
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Bar11"
+    ]
+  },
+  {
+    "label": "F69_Bar12",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.694,
+        9.455
+      ],
+      [
+        6.895,
+        7.37
+      ],
+      [
+        0.691,
+        0.865
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Bar12"
+    ]
+  },
+  {
+    "label": "F69_OvenBase",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.692,
+        9.338
+      ],
+      [
+        4.151,
+        4.61
+      ],
+      [
+        0.0979,
+        0.328
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_OvenBase"
+    ]
+  },
+  {
+    "label": "F69_Tall",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.693,
+        9.337
+      ],
+      [
+        4.585,
+        4.61
+      ],
+      [
+        1.459,
+        2.8741
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Tall"
+    ]
+  },
+  {
+    "label": "F69_Oven",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.714,
+        9.316
+      ],
+      [
+        4.579,
+        4.634
+      ],
+      [
+        0.3508,
+        0.8532
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Oven"
+    ]
+  },
+  {
+    "label": "F69_MW",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.714,
+        9.316
+      ],
+      [
+        4.579,
+        4.634
+      ],
+      [
+        1.0508,
+        1.4352
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_MW"
+    ]
+  },
+  {
+    "label": "F69_Cold0",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        7.95,
+        8.69
+      ],
+      [
+        4.489,
+        4.602
+      ],
+      [
+        0.0939,
+        0.791
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Cold0"
+    ]
+  },
+  {
+    "label": "F69_Cold1",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        7.95,
+        8.69
+      ],
+      [
+        4.489,
+        4.602
+      ],
+      [
+        0.793,
+        2.0541
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Cold1"
+    ]
+  },
+  {
+    "label": "F69_Cold2",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        7.95,
+        8.69
+      ],
+      [
+        4.577,
+        4.602
+      ],
+      [
+        2.055,
+        2.8741
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Cold2"
+    ]
+  },
+  {
+    "label": "F69_Store00",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.817,
+        6.838
+      ],
+      [
+        6.063,
+        6.507
+      ],
+      [
+        0.096,
+        1.95
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Store00"
+    ]
+  },
+  {
+    "label": "F69_Store01",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.817,
+        6.838
+      ],
+      [
+        6.063,
+        6.507
+      ],
+      [
+        1.956,
+        2.572
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Store01"
+    ]
+  },
+  {
+    "label": "F69_Store10",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.817,
+        6.838
+      ],
+      [
+        6.513,
+        6.957
+      ],
+      [
+        0.096,
+        1.95
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Store10"
+    ]
+  },
+  {
+    "label": "F69_Store11",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.817,
+        6.838
+      ],
+      [
+        6.513,
+        6.957
+      ],
+      [
+        1.956,
+        2.572
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Store11"
+    ]
+  },
+  {
+    "label": "F69_DrainCase",
+    "role": "interior",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.6765,
+        10.382
+      ],
+      [
+        3.937,
+        5.05
+      ],
+      [
+        0.001,
+        0.87
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_DrainCase"
+    ]
+  },
+  {
+    "label": "F69_BowlsTrack0",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.6786,
+        10.2853
+      ],
+      [
+        4.0883,
+        4.695
+      ],
+      [
+        0.121,
+        0.128
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_BowlsTrack0"
+    ]
+  },
+  {
+    "label": "F69_BowlsTrack1",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.6807,
+        10.2832
+      ],
+      [
+        4.0904,
+        4.6929
+      ],
+      [
+        0.128,
+        0.135
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_BowlsTrack1"
+    ]
+  },
+  {
+    "label": "F69_BowlsTrack2",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.6828,
+        10.281
+      ],
+      [
+        4.0925,
+        4.6907
+      ],
+      [
+        0.135,
+        0.142
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_BowlsTrack2"
+    ]
+  },
+  {
+    "label": "F69_Bowls",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.4424,
+        10.3369
+      ],
+      [
+        4.0437,
+        4.9966
+      ],
+      [
+        0.097,
+        0.423
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Bowls"
+    ]
+  },
+  {
+    "label": "F69_DrainerTrack0",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.6786,
+        10.2853
+      ],
+      [
+        4.0883,
+        4.695
+      ],
+      [
+        0.449,
+        0.456
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_DrainerTrack0"
+    ]
+  },
+  {
+    "label": "F69_DrainerTrack1",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.6807,
+        10.2832
+      ],
+      [
+        4.0904,
+        4.6929
+      ],
+      [
+        0.456,
+        0.463
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_DrainerTrack1"
+    ]
+  },
+  {
+    "label": "F69_DrainerTrack2",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.6828,
+        10.281
+      ],
+      [
+        4.0925,
+        4.6907
+      ],
+      [
+        0.463,
+        0.47
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_DrainerTrack2"
+    ]
+  },
+  {
+    "label": "F69_Drainer",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.4424,
+        10.3369
+      ],
+      [
+        4.0437,
+        4.9966
+      ],
+      [
+        0.428,
+        0.866
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Drainer"
+    ]
+  },
+  {
+    "label": "R15_Hood_Door_0",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        10.022,
+        10.043
+      ],
+      [
+        6.192,
+        6.634
+      ],
+      [
+        1.914,
+        2.875
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "R15_Hood_Door_0"
+    ]
+  },
+  {
+    "label": "R15_Hood_Door_1",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        10.022,
+        10.043
+      ],
+      [
+        6.646,
+        7.088
+      ],
+      [
+        1.914,
+        2.875
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "R15_Hood_Door_1"
+    ]
+  },
+  {
+    "label": "Kitchen_Hob",
+    "role": "gas_hob",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.81,
+        10.3
+      ],
+      [
+        6.195,
+        6.785
+      ],
+      [
+        0.87,
+        0.963
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Kitchen_Hob"
+    ]
+  },
+  {
+    "label": "F69_GasInlet",
+    "role": "interior",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        10.236,
+        10.278
+      ],
+      [
+        6.661,
+        6.703
+      ],
+      [
+        0.718,
+        0.8705
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_GasInlet"
+    ]
+  },
+  {
+    "label": "F70_WardrobeCase0",
+    "role": "interior",
+    "group": "Entry",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.501,
+        6.06
+      ],
+      [
+        0.27,
+        1.475
+      ],
+      [
+        0.002,
+        2.875
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_WardrobeCase0"
+    ]
+  },
+  {
+    "label": "F70_Loft00",
+    "role": "moving_front",
+    "group": "Entry",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.059,
+        6.08
+      ],
+      [
+        0.273,
+        0.8695
+      ],
+      [
+        2.162,
+        2.873
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_Loft00"
+    ]
+  },
+  {
+    "label": "F70_Loft01",
+    "role": "moving_front",
+    "group": "Entry",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.059,
+        6.08
+      ],
+      [
+        0.8755,
+        1.472
+      ],
+      [
+        2.162,
+        2.873
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_Loft01"
+    ]
+  },
+  {
+    "label": "F70_WardrobeCase1",
+    "role": "interior",
+    "group": "Entry",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.501,
+        6.06
+      ],
+      [
+        2.415,
+        3.665
+      ],
+      [
+        0.002,
+        2.875
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_WardrobeCase1"
+    ]
+  },
+  {
+    "label": "F70_Wardrobe10",
+    "role": "moving_front",
+    "group": "Entry",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.062,
+        6.082
+      ],
+      [
+        2.418,
+        2.8287
+      ],
+      [
+        0.084,
+        2.156
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_Wardrobe10"
+    ]
+  },
+  {
+    "label": "F70_Wardrobe11",
+    "role": "moving_front",
+    "group": "Entry",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.062,
+        6.082
+      ],
+      [
+        2.8347,
+        3.2453
+      ],
+      [
+        0.084,
+        2.156
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_Wardrobe11"
+    ]
+  },
+  {
+    "label": "F70_Wardrobe12",
+    "role": "moving_front",
+    "group": "Entry",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.062,
+        6.082
+      ],
+      [
+        3.2513,
+        3.662
+      ],
+      [
+        0.084,
+        2.156
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_Wardrobe12"
+    ]
+  },
+  {
+    "label": "F70_Loft10",
+    "role": "moving_front",
+    "group": "Entry",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.059,
+        6.08
+      ],
+      [
+        2.418,
+        3.037
+      ],
+      [
+        2.162,
+        2.873
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_Loft10"
+    ]
+  },
+  {
+    "label": "F70_Loft11",
+    "role": "moving_front",
+    "group": "Entry",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.059,
+        6.08
+      ],
+      [
+        3.043,
+        3.662
+      ],
+      [
+        2.162,
+        2.873
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_Loft11"
+    ]
+  },
+  {
+    "label": "Ground_Round_Vanity_Ceramic",
+    "role": "bathroom_basin",
+    "group": "WC",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.496,
+        5.79
+      ],
+      [
+        5.355,
+        5.805
+      ],
+      [
+        0.747,
+        0.86
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Ground_Round_Vanity_Ceramic"
+    ]
+  },
+  {
+    "label": "Ground_Round_Vanity_Tap",
+    "role": "interior",
+    "group": "WC",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.505,
+        5.648
+      ],
+      [
+        5.558,
+        5.602
+      ],
+      [
+        0.86,
+        1.033
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Ground_Round_Vanity_Tap"
+    ]
+  },
+  {
+    "label": "Ground_Round_Vanity_Base",
+    "role": "interior",
+    "group": "WC",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.492,
+        5.766
+      ],
+      [
+        5.378,
+        5.782
+      ],
+      [
+        0.396,
+        0.747
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Ground_Round_Vanity_Base"
+    ]
+  },
+  {
+    "label": "Ground_Round_Vanity_Drawer_1",
+    "role": "moving_front",
+    "group": "WC",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.494,
+        5.783
+      ],
+      [
+        5.3637,
+        5.7963
+      ],
+      [
+        0.4,
+        0.551
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Ground_Round_Vanity_Drawer_1"
+    ]
+  },
+  {
+    "label": "Ground_Round_Vanity_Drawer_2",
+    "role": "moving_front",
+    "group": "WC",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.494,
+        5.783
+      ],
+      [
+        5.3637,
+        5.7963
+      ],
+      [
+        0.57,
+        0.721
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Ground_Round_Vanity_Drawer_2"
+    ]
+  },
+  {
+    "label": "Ground_Shower",
+    "role": "shower",
+    "group": "WC",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.508,
+        6.078
+      ],
+      [
+        4.228,
+        4.573
+      ],
+      [
+        0.6171,
+        2.218
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Ground_Shower"
+    ]
+  },
+  {
+    "label": "F70_Ceramic",
+    "role": "interior",
+    "group": "WC",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.51,
+        6.368
+      ],
+      [
+        3.943,
+        3.956
+      ],
+      [
+        0.0309,
+        2.2111
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F70_Ceramic"
+    ]
   }
 ]

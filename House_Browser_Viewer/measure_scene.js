@@ -163,6 +163,7 @@
     if(frames.test(name)) {
       const m=openingAt(group,pos,name);
       if(m)return m;
+      if(node.userData.door_leaf)return {node,floor};
       return;
     }
     if(floors.test(name)) {

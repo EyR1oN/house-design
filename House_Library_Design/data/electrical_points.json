@@ -112,7 +112,7 @@
     "y_m": 6.449999809265137,
     "height_aff_m": 0.35,
     "face": "W",
-    "purpose": "Induction connection; final supply by appliance specification",
+    "purpose": "Proposed electrical point for gas hob ignition only, subject to appliance selection",
     "proposed_group": "HOB",
     "modules": 1,
     "status": "PROPOSED_NOT_AS_BUILT"

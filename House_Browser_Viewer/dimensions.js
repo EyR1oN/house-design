@@ -24,7 +24,7 @@
     }
   } catch { /* Storage disabled. Retain model defaults. */ }
   let wall = walls[0];
-  const symbols = {FAN_POINT:'Вентиляція',SCONCE:'Бра', SOCKET:'Розетка', SWITCH:'Вимикач', PANEL:'Щиток', HOB_CONNECTION:'Плита',
+  const symbols = {FAN_POINT:'Вентиляція',SCONCE:'Бра', SOCKET:'Розетка', SWITCH:'Вимикач', PANEL:'Щиток', HOB_CONNECTION:'Електропідпал',
     DOOR:'Двері', GLAZED_DOOR:'Скляні двері', WINDOW:'Вікно'};
   const reverse = w => 'NW'.includes(w.face);
   const number = n => (n > 0 ? '+' : n === 0 ? '±' : '−') + (Math.abs(n)/1000).toFixed(3).replace('.',',');

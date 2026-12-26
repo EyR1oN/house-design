@@ -65,6 +65,9 @@
     const item=dim.pick(e);
     if(!item)return;
     // Place settings move with the active table but do not count towards its dimensions.
+    if(item.node?.name==='LIB_F69_Accent'){
+      item.node=item.node.parent.getObjectByName('LIB_Dining_Console_Top') || item.node;
+    }
     if(item.node?.name.startsWith('LIB_Dining_Ceramics_')) {
       const table=window.HOUSE_TABLES.state==='guests'?'Console':'Leaf';
       item.node=item.node.parent.getObjectByName('LIB_Dining_'+table+'_Top') || item.node;
@@ -81,6 +84,15 @@
         item.lamp={floor:p.floor,x:Math.round(c.x*1000),y:Math.round(-c.z*1000),
           h:Math.round((c.y-(p.floor-1)*3.2)*1000),led:true};
       }
+    } else if(item.node?.userData.label_uk) {
+      const {cabinet_group:id,cabinet_motion:motion,label_uk}=item.node.userData;
+      item.members=id?item.node.parent.children.filter(n=>n.userData.cabinet_group===id):[item.node];
+      item.targets=item.members;
+      item.name=label_uk;
+      if(motion){
+        item.action='cabinet';
+        item.cabinet=id || item.node.name;
+      }
     } else if(item.node) {
       const group=family(item.node);
       item.members=group?item.node.parent.children.filter(n=>family(n)===group):[item.node];
@@ -92,6 +104,14 @@
       // A single exported wall or window mesh can span an entire floor.
       item.targets=item.part?.name.startsWith('LIB_Door_')?[item.part]:[];
     } else return;
+    if(item.part?.userData.door_leaf){
+      // Measure the actual wall opening even when the slab is swung out.
+      const {cabinet_group:id,label_uk}=item.part.userData;
+      item.name=label_uk;
+      item.action='cabinet';
+      item.cabinet=id || item.part.name;
+      if(id)item.targets=item.part.parent.children.filter(n=>n.userData.cabinet_group===id);
+    }
     return item;
   }
 
@@ -224,10 +244,17 @@
       });
       note=circuits.detail(p,index);
       if(keys[index]?.fan)note+='  Умовний стан вентилятора.';
+    } else if(kind==='cabinet') {
+      const key=current.cabinet;
+      const opened=window.HOUSE_CABINETS.open(key);
+      action(opened?'Закрити':'Відкрити',()=>{
+        window.HOUSE_CABINETS.toggle(key);
+        update();
+      }).className='i-primary';
     } else if(kind) {
       const boiler=kind==='boiler', opened=boiler?window.HOUSE_BOILER.open:window.HOUSE_TABLES.state===kind;
       const label=boiler?(opened?'Закрити шафу':'Відкрити шафу'):
-        opened?'Скласти':kind==='daily'?'Розкласти · 3 місця':'Розкласти · 6 місць';
+        opened?'Скласти':kind==='daily'?'Розкласти · 3 місця':'Розкласти · 4 стільці й диван';
       action(label,()=>{
         if(boiler)window.HOUSE_BOILER.toggle();
         else window.HOUSE_TABLES.toggle(kind);

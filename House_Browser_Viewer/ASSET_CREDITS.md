@@ -72,3 +72,15 @@
 
 Текстури wooden_floor_02, white_plaster_02, marble_01: Poly Haven, CC0. Посилання на карти — data/material_manifest.json.
 - Arlos Dining Table — Duy Ngo; BlenderKit, royalty_free. https://www.blenderkit.com/asset-gallery-detail/f30d21dc-529f-4fb9-b39a-0a5106eee9d0/ (редакція 5; стіл адаптовано до 1560 × 800 × 775 мм).
+
+## Interior F · r69
+
+Custom project geometry for the kitchen, media console and artwork. Sand oak and limestone maps, Carpathian landscape painting and illustrative garden panorama generated for this project with OpenAI ImageGen. Procedural weave. Existing sofa, seating, tables and fixtures retain their original credits.
+
+## Ground floor F · r70
+
+Original project geometry for the oak interior doors, wardrobe, hooks, drapery, bathroom ceramics and storage. Reuses the packed F finish textures from r69. Existing fixtures and appliances retain their original credits.
+
+## Ground floor F · r71
+
+Custom gas hob, cabinet profiles and corner baskets, entry storage, ceramic basin and shower hardware. The earlier induction hob and shower model remain in the source library only. Guest seating reuses the existing dining chair.

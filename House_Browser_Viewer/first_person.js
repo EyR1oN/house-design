@@ -191,6 +191,27 @@
     dining.clear();
     if (!floorModels.length) return;
     for (const part of api.models[1].children) {
+      // Follow the angled terrace pane in both positions. A single AABB fills
+      // the gap between the open leaf and the fixed glazing.
+      if (part.userData.cabinet_group==='TerraceDoor') {
+        const edges=new Map();
+        part.traverse(mesh=>{if(mesh.isMesh)wallSegments(mesh,edges);});
+        for(const line of edges.values()) {
+          const {ax,az,bx,bz,minY,maxY}=line;
+          const count=Math.ceil(Math.hypot(bx-ax,bz-az)/.04);
+          for(let i=0;i<=count;i++) {
+            const x=ax+(bx-ax)*i/count, z=az+(bz-az)*i/count;
+            addToGrid(dining,x,x,z,z,{minX:x,maxX:x,minZ:z,maxZ:z,minY,maxY});
+          }
+        }
+        continue;
+      }
+      if (part.userData.cabinet_motion || part.userData.boiler_hinge) {
+        const box=new api.Box3().setFromObject(part,true);
+        const item={minX:box.min.x,maxX:box.max.x,minZ:box.min.z,maxZ:box.max.z,minY:box.min.y,maxY:box.max.y};
+        addToGrid(dining,item.minX,item.maxX,item.minZ,item.maxZ,item);
+        continue;
+      }
       if (!part.name.startsWith('LIB_Dining_') || part.userData.diningHidden) continue;
       part.traverse(node=>{if (node.isMesh) addObstacleBox(node,dining);});
     }
@@ -221,10 +242,7 @@
         // seal the doors, so use their actual vertical faces as wall lines.
         // Individual fixed panes block walking. The adjacent glazed doors stay passable.
         const fixedGlass = mesh.material?.name === 'WEB_glass' && isPartOf(mesh, `PART_R_L${floor}_WINDOWS`);
-        // A box around the angled terrace leaf would fill the gap next to the new pane.
-        const terraceFrame = floor === 1 && isPartOf(mesh, 'PART_DESIGN_Entry')
-          && mesh.material?.name === 'WEB_R3 Exterior door leaf frame';
-        if (mesh.userData.viewer_walls || fixedGlass || terraceFrame || exterior === 'leaf'
+        if (mesh.userData.viewer_walls || fixedGlass || exterior === 'leaf'
             || (floor === 2 && isDesignPart(mesh))) {
           wallSegments(mesh, wallMap);
           return;
@@ -266,7 +284,7 @@
         // doorway as one giant furniture obstacle.
         if (mesh.userData.viewer_clip_with_walls) return;
         for (let node = mesh; node; node = node.parent) {
-          if (node.name.startsWith('LIB_Dining_') || node.userData?.diningHidden) return;
+          if (node.userData.cabinet_motion || node.userData.boiler_hinge || node.name.startsWith('LIB_Dining_') || node.userData?.diningHidden) return;
         }
         if (isPartOf(mesh, 'LIB_Living_Corner_Sofa')) return;
         addObstacleBox(mesh);
@@ -514,12 +532,17 @@
       api.setCut(false);
       api.setInternalMode('walk');
       active = true;
+      if (api.garden) {
+        api.garden.visible = !document.body.classList.contains('night');
+        scene.add(api.garden);
+      }
       previousTime = performance.now();
       button.textContent = 'Вийти';
       document.body.classList.add('walking');
       help.hidden=true;
       setLook(mouseWalk);
     } catch (error) {
+      api.garden?.removeFromParent();
       active = false;
       if (document.pointerLockElement === renderer.domElement) document.exitPointerLock();
       scene.remove(...floorModels.map(item => item.root));
@@ -552,6 +575,7 @@
     setLook(false);
     document.body.classList.remove('walking');
     if (document.pointerLockElement === renderer.domElement) document.exitPointerLock();
+    api.garden?.removeFromParent();
     scene.remove(...floorModels.map(item => item.root));
     const upper = api.models[2];
     if (upper) upper.position.y = 0;
