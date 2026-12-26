@@ -57,7 +57,7 @@ const root = path.resolve(target);
       return new a.Box3().setFromObject(a.models[1].getObjectByName(name),true).getCenter(new a.Vector3()).toArray();
     },name);
     const close=()=>click('#i-close');
-    const run=async()=>{
+    const run=async(selector='#i-actions .i-primary')=>{
       assert.equal(await page.locator('#i-actions .i-primary').count(),1,await title());
       await page.evaluate(()=>{
         window.poseDone=false;
@@ -65,7 +65,7 @@ const root = path.resolve(target);
           window.poseDone=true;
         })),{once:true});
       });
-      await click('#i-actions .i-primary');
+      await click(selector);
       await page.waitForFunction(()=>window.poseDone);
     };
     await wait(600);
@@ -188,6 +188,107 @@ const root = path.resolve(target);
     await click('#i-actions button:first-child');
     assert(!await page.evaluate(()=>HOUSE_LIGHTING.enabled('L1_052')));
     await close();
+    // Try a real pick and reversal on both touch and desktop, then cycle every
+    // movable module without rendering ~30 animations in the smoke test.
+    await aim([8.14,.72,-4.82],[9.75,.72,-4.82]);
+    assert.equal(await title(),'Сушка для тарілок');
+    const home=await center('LIB_F69_Drainer');
+    const lower=await center('LIB_F69_Bowls');
+    assert.equal(await page.locator('#i-actions button').count(),1);
+    await run();
+    const out=await center('LIB_F69_Drainer');
+    const offset=.78/Math.SQRT2;
+    assert(Math.abs(home[0]-out[0]-offset)<.001);
+    assert(Math.abs(home[2]-out[2]-offset)<.001);
+    assert.deepEqual(await center('LIB_F69_Bowls'),lower);
+    await shot('diagonal-drying');
+    await run();
+    assert.deepEqual(await center('LIB_F69_Drainer'),home);
+    await close();
+    await page.emulateMedia({reducedMotion:'reduce'});
+    const checked=await page.evaluate(()=>{
+      const root=VIEWER_TEST.models[1], checks=new Set();
+      const box=n=>new VIEWER_TEST.Box3().setFromObject(n,true);
+      for(const n of root.children){
+        if(!n.userData.cabinet_motion || n.userData.door_leaf || n.userData.revision===70 ||
+           !/^(LIB_F69_|R15_Hood_)/.test(n.name))continue;
+        const id=n.userData.cabinet_group || n.name;
+        const before=box(n), ctrl=HOUSE_CABINETS;
+        ctrl.toggle(id);
+        const after=box(n);
+        if(!ctrl.open(id) || before.equals(after) || after.min.x<6 || after.max.x>10.41 ||
+          after.min.y<0 || after.max.y>2.9 || after.max.z>-3.91 || after.min.z< -11.83)
+          throw Error('Invalid open pose '+n.name);
+        ctrl.toggle(id);
+        if(!box(n).equals(before) || ctrl.open(id))throw Error('Invalid return '+n.name);
+        checks.add(id);
+      }
+      const ctrl=HOUSE_CABINETS;
+      // Test the exposed return only. The perpendicular filler extends to
+      // the hob and would make an overall bounding box misleading here.
+      const corner=root.getObjectByName('LIB_Kitchen_Peninsula_BlindCorner');
+      const edge=box(root.getObjectByName('LIB_F69_Bar12')).max.z;
+      const point=new VIEWER_TEST.Vector3();
+      let front=-Infinity;
+      corner.traverse(n=>{
+        if(!n.isMesh)return;
+        const pos=n.geometry.attributes.position;
+        for(let i=0;i<pos.count;i++){
+          point.fromBufferAttribute(pos,i).applyMatrix4(n.matrixWorld);
+          if(point.x<9.745)front=Math.max(front,point.z);
+        }
+      });
+      if(Math.abs(edge-front)>.0005)throw Error('Peninsula alignment');
+      ctrl.toggle('LIB_F69_Bar10');
+      ctrl.toggle('LIB_F69_Pan0');
+      if(ctrl.open('LIB_F69_Bar10'))throw Error('Corner collision');
+      ctrl.toggle('LIB_F69_Pan0');
+      for(const [first,second] of [['Drainer','Oven'],['Waste','Oven'],['Bowls','OvenBase']]){
+        ctrl.toggle('LIB_F69_'+first);
+        ctrl.toggle('LIB_F69_'+second);
+        if(ctrl.open('LIB_F69_'+first))throw Error('Conflict '+first+' / '+second);
+        ctrl.toggle('LIB_F69_'+second);
+      }
+      const waste='LIB_F69_Waste';
+      for(const id of ['LIB_F69_Drainer','LIB_F69_Bowls']){
+        ctrl.toggle(waste);
+        ctrl.toggle(id);
+        if(ctrl.open(waste)||!ctrl.open(id))throw Error('Sink base did not retract');
+        ctrl.toggle(waste);
+        if(!ctrl.open(waste)||ctrl.open(id))throw Error('Corner did not retract');
+        ctrl.toggle(waste);
+      }
+      const ground=new Map();
+      for(const n of root.children){
+        if(!n.userData.cabinet_motion || /^(LIB_F69_|R15_Hood_)/.test(n.name))continue;
+        const id=n.userData.cabinet_group || n.name;
+        if(!ground.has(id))ground.set(id,[]);
+        ground.get(id).push(n);
+      }
+      for(const [id,group] of ground){
+        const home=group.map(box);
+        const door=!!group[0].userData.door_leaf;
+        assertPose(ctrl.open(id)===door,'Initial pose');
+        ctrl.toggle(id);
+        if(id.startsWith('LIB_Ground_Round_Vanity_Drawer_'))
+          assertPose(box(group[0]).min.x > home[0].min.x+.11,'Vanity must extend into the room');
+        assertPose(ctrl.open(id)!==door && group.every((n,i)=>!box(n).equals(home[i])),'Moving group');
+        ctrl.toggle(id);
+        assertPose(ctrl.open(id)===door && group.every((n,i)=>box(n).equals(home[i])),'Restored pose');
+        function assertPose(ok,what){if(!ok)throw Error(what+' '+id);}
+      }
+      if(ground.size!==25)throw Error('Missing movable assemblies: '+ground.size);
+      return checks.size;
+    });
+    assert.equal(checked,29);
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await aim([7.35,1.42,-5.47],[6.83,1.25,-5.018]);
+    assert.equal(await title(),'Двері душової');
+    await run();
+    assert(!await page.evaluate(()=>HOUSE_CABINETS.open('LIB_Door_L1_WC_DOOR_Leaf')));
+    await run();
+    assert(await page.evaluate(()=>HOUSE_CABINETS.open('LIB_Door_L1_WC_DOOR_Leaf')));
+    await close();
     await aim([9.7,1.6,-5.96],[9.808,1.62,-4.62]);
     await shot('boiler');
     assert.equal(await title(),'Шафа котла');
@@ -213,6 +314,13 @@ const root = path.resolve(target);
       await shot(part);
       await run();
       assert.equal(await page.evaluate(()=>HOUSE_TABLES.state),layout);
+      if(layout==='guests')await page.evaluate(()=>{
+        const root=VIEWER_TEST.models[1];
+        const chairs=root.children.filter(n=>n.name.startsWith('LIB_Dining_Chair_')&&n.visible);
+        if(chairs.length!==4)throw Error('Check guest seats');
+        const leaf=new VIEWER_TEST.Box3().setFromObject(root.getObjectByName('LIB_Dining_Console_WingL'),true);
+        if(leaf.min.z< -9.43 || leaf.min.x<8.46 || leaf.max.x>9.29)throw Error('Check console rotation');
+      });
       assert.notDeepEqual(await center('LIB_Dining_'+part+'_Top'),pt);
       await close();
     }

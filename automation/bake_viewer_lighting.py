@@ -38,9 +38,11 @@ def geometry(level, accents, night_accents):
     def visit(index, parent):
         node = doc['nodes'][index]
         name = node.get('name', '')
-        # Both dining layouts share the same baked light.
+        # Do not bake a permanent floor shadow for movable passage doors.
+        if node.get('extras', {}).get('door_leaf'):
+            return
         data = node.get('extras', {})
-        if 'dining_guest' in data or data.get('dining_stow') or (level == 2 and name == 'PART_R_STAIRS'):
+        if name == 'Walk_Garden' or 'dining_guest' in data or data.get('dining_stow') or (level == 2 and name == 'PART_R_STAIRS'):
             return
         if 'matrix' in node:
             local = np.reshape(node['matrix'], (4, 4)).T

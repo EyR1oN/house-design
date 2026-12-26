@@ -27,6 +27,7 @@
       scene.background = daytime.background;
       daytime = null;
     }
+    if (api.garden) api.garden.visible = !night;
     window.HOUSE_LIGHTING.setNight(night);
     button.setAttribute('aria-pressed', String(night));
     document.body.classList.toggle('night', night);

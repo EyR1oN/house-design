@@ -4008,6 +4008,16 @@ async function loadFloor(i) {
   await new Promise(resolve => setTimeout(resolve, 30));
   const root = await new Promise((resolve, reject) => s0.parse(o0(Gu.models[i]), "", gltf => resolve(gltf.scene), reject));
   root.position.y = i === 2 ? FLOOR_OFFSET : 0;
+  // Daytime panorama is scenery only, never part of bounds, picking or collisions.
+  const garden = i === 1 && root.getObjectByName('Walk_Garden');
+  if (garden) {
+    garden.removeFromParent();
+    garden.scale.set(28,35,28);
+    garden.position.set(8,3,-7);
+    garden.material = new pn({map:garden.material.map,side:Vt,toneMapped:false});
+    garden.renderOrder = 10;
+    window.VIEWER_TEST.garden = garden;
+  }
   root.traverse(mesh => {
     if (!mesh.isMesh) return;
     // Both window groups export the top of the 25 mm sills exactly flush
@@ -4017,6 +4027,7 @@ async function loadFloor(i) {
       mesh.position.y += .004;
     }
     mesh.frustumCulled = true;
+    if (mesh.parent?.userData.viewer_walls) mesh.userData.viewer_walls = true;
     if (mesh.parent?.userData.viewer_clip_with_walls) mesh.userData.viewer_clip_with_walls = true;
     if (clipsWithHeight(i, mesh)) {
       mesh.material = Array.isArray(mesh.material)
@@ -4202,13 +4213,16 @@ ju();El(1);window.VIEWER_TEST={Box3:Zt,Ray:Vn,Mesh:ot,Geometry:Kt,Attribute:_t,H
         continue;
       }
       const t = wing ? ease(amount/.58) : ease((amount-.58)/.42);
-      node.quaternion.copy(daily.rotation).slerp(extended.rotation, t);
+      // Turn the folded console as a whole. Interpolate hinges in its local
+      // frame, then map the shared daily pivot into the new table frame.
+      node.quaternion.copy(daily.rotation).premultiply(turn).slerp(extended.rotation,t);
       node.position.copy(daily.position).sub(pivot).applyQuaternion(inverse)
-        .applyQuaternion(node.quaternion).add(pivot).add(offset);
+        .applyQuaternion(node.quaternion).add(pivot.clone().applyQuaternion(turn)).add(offset);
       node.updateMatrix();
     }
   }
-  const offset = new api.Vector3(-1.77, 0, -1.10);
+  const turn = api.camera.quaternion.clone().setFromAxisAngle(new api.Vector3(0,1,0),Math.PI/2);
+  const offset = new api.Vector3(8.87,0,-9.56).sub(new api.Vector3(10.22,0,-8).applyQuaternion(turn));
 
   function finish() {
     cancelAnimationFrame(animation);

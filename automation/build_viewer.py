@@ -127,9 +127,11 @@ def build(output):
             extras = [document['nodes'][i].get('extras', {}) for i in active]
             dining_nodes = sum('dining_guest' in data for data in extras)
             if (dining_nodes != 58 or sum('dining_pivot' in data for data in extras) != 7
-                    or sum('dining_extra' in data for data in extras) != 3
+                    or sum('dining_extra' in data for data in extras) != 1
                     or sum('gateleg_pivot' in data for data in extras) != 18
-                    or sum(bool(data.get('dining_stow')) for data in extras) != 2
+                    or {document['nodes'][i]['name'] for i in active
+                        if document['nodes'][i].get('extras', {}).get('dining_stow')} !=
+                        {'LIB_Living_Vase', 'LIB_Living_Coffee_Table', 'LIB_F69_Accent'}
                     or any(data.get('pantry_role') == 'pivot' for data in extras)):
                 raise ValueError('Check dining layout metadata and retired pantry nodes on floor 1.')
         elif floor == 2:

@@ -1,0 +1,1306 @@
+{
+  "assemblies": [
+    {
+      "label": "Door_L1_KITCHEN_DOOR_Frame",
+      "name": "Коробка · Двері кухні",
+      "bounds": [
+        [
+          6.694,
+          7.706
+        ],
+        [
+          3.79,
+          3.928
+        ],
+        [
+          0.0,
+          2.113
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "label": "Door_L1_KITCHEN_DOOR_Leaf",
+      "name": "Двері кухні",
+      "bounds": [
+        [
+          6.677,
+          6.828
+        ],
+        [
+          2.869,
+          3.804
+        ],
+        [
+          0.01,
+          2.074
+        ]
+      ],
+      "motion": [
+        6.733,
+        3.799,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.5707963267948966
+      ]
+    },
+    {
+      "label": "Door_L1_LAUNDRY_DOOR_Frame",
+      "name": "Коробка · Двері пральні",
+      "bounds": [
+        [
+          8.329,
+          8.469
+        ],
+        [
+          2.593,
+          3.307
+        ],
+        [
+          -0.0011,
+          2.1141
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "label": "Door_L1_LAUNDRY_DOOR_Leaf",
+      "name": "Двері пральні",
+      "bounds": [
+        [
+          7.707,
+          8.344
+        ],
+        [
+          3.168,
+          3.327
+        ],
+        [
+          0.0079,
+          2.0761
+        ]
+      ],
+      "motion": [
+        8.339,
+        3.267,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.5707963267948966
+      ]
+    },
+    {
+      "label": "Door_L1_WC_DOOR_Frame",
+      "name": "Коробка · Двері душової",
+      "bounds": [
+        [
+          6.382,
+          6.52
+        ],
+        [
+          4.954,
+          5.666
+        ],
+        [
+          0.0,
+          2.113
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "label": "Door_L1_WC_DOOR_Leaf",
+      "name": "Двері душової",
+      "bounds": [
+        [
+          6.506,
+          7.141
+        ],
+        [
+          4.937,
+          5.088
+        ],
+        [
+          0.01,
+          2.074
+        ]
+      ],
+      "motion": [
+        6.511,
+        4.993,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.5707963267948966
+      ]
+    },
+    {
+      "label": "Door_STORAGE_Frame",
+      "name": "Коробка · Двері комори",
+      "bounds": [
+        [
+          6.492,
+          6.63
+        ],
+        [
+          7.974,
+          8.686
+        ],
+        [
+          0.0,
+          2.113
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "label": "Door_STORAGE_Leaf",
+      "name": "Двері комори",
+      "bounds": [
+        [
+          6.616,
+          7.251
+        ],
+        [
+          7.957,
+          8.108
+        ],
+        [
+          0.01,
+          2.074
+        ]
+      ],
+      "motion": [
+        6.621,
+        8.013,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.5707963267948966
+      ]
+    },
+    {
+      "label": "F70_Niche",
+      "name": "Дзеркало і полиця",
+      "bounds": [
+        [
+          5.502,
+          6.085
+        ],
+        [
+          1.475,
+          2.415
+        ],
+        [
+          0.0,
+          2.875
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "label": "F70_Keys0",
+      "name": "Шухляда передпокою",
+      "bounds": [
+        [
+          5.66,
+          6.113
+        ],
+        [
+          1.478,
+          2.412
+        ],
+        [
+          0.082,
+          0.412
+        ]
+      ],
+      "motion": [
+        0.35600000619888306,
+        -0.0,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "label": "F70_Keys1",
+      "name": "Шухляда передпокою",
+      "bounds": [
+        [
+          5.66,
+          6.113
+        ],
+        [
+          1.478,
+          2.412
+        ],
+        [
+          0.416,
+          0.746
+        ]
+      ],
+      "motion": [
+        0.35600000619888306,
+        -0.0,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "label": "F70_Drape",
+      "name": "Лляна штора",
+      "bounds": [
+        [
+          8.97,
+          9.91
+        ],
+        [
+          11.616,
+          11.74
+        ],
+        [
+          0.015,
+          2.821
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "label": "F70_CurtainRail",
+      "name": "Карниз",
+      "bounds": [
+        [
+          8.93,
+          9.93
+        ],
+        [
+          11.657,
+          11.687
+        ],
+        [
+          2.815,
+          2.876
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "label": "F70_WCcase",
+      "name": "Шафа над інсталяцією",
+      "bounds": [
+        [
+          5.67,
+          6.21
+        ],
+        [
+          6.769,
+          7.022
+        ],
+        [
+          1.495,
+          2.105
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "label": "F70_WCfront",
+      "name": "Шафа над унітазом",
+      "bounds": [
+        [
+          5.671,
+          6.209
+        ],
+        [
+          6.717,
+          6.768
+        ],
+        [
+          1.496,
+          2.104
+        ]
+      ],
+      "motion": [
+        5.672000408172607,
+        6.750000476837158,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -1.53588974175501
+      ]
+    },
+    {
+      "label": "F70_WCtray",
+      "name": "Полиця над інсталяцією",
+      "bounds": [
+        [
+          5.52,
+          6.36
+        ],
+        [
+          6.739,
+          7.002
+        ],
+        [
+          1.17,
+          1.3675
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "label": "F70_MirrorTrim",
+      "name": "Обрамлення дзеркала",
+      "bounds": [
+        [
+          5.491,
+          5.508
+        ],
+        [
+          5.347,
+          5.813
+        ],
+        [
+          1.092,
+          1.868
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "label": "F70_BathMat",
+      "name": "Килимок",
+      "bounds": [
+        [
+          5.61,
+          6.197
+        ],
+        [
+          4.9,
+          5.27
+        ],
+        [
+          0.001,
+          0.012
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "label": "F70_LinenCase",
+      "name": "Шафа для рушників",
+      "bounds": [
+        [
+          9.91,
+          10.368
+        ],
+        [
+          2.626,
+          3.1
+        ],
+        [
+          1.801,
+          2.619
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "label": "F70_Care",
+      "name": "Засоби для прання",
+      "bounds": [
+        [
+          10.03,
+          10.285
+        ],
+        [
+          2.71,
+          3.066
+        ],
+        [
+          0.905,
+          1.172
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "label": "F70_WashSupply",
+      "name": "Запас текстилю",
+      "bounds": [
+        [
+          9.844,
+          10.098
+        ],
+        [
+          3.2935,
+          3.6805
+        ],
+        [
+          1.82,
+          2.083
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "label": "F70_Baskets",
+      "name": "Органайзери комори",
+      "bounds": [
+        [
+          5.556,
+          5.818
+        ],
+        [
+          8.635,
+          9.001
+        ],
+        [
+          0.022,
+          1.235
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "label": "F70_WardrobeCase0",
+      "name": "Ніша для верхнього одягу та взуття",
+      "bounds": [
+        [
+          5.501,
+          6.06
+        ],
+        [
+          0.27,
+          1.475
+        ],
+        [
+          0.002,
+          2.875
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "label": "F70_Loft00",
+      "name": "Антресоль",
+      "bounds": [
+        [
+          6.059,
+          6.08
+        ],
+        [
+          0.273,
+          0.8695
+        ],
+        [
+          2.162,
+          2.873
+        ]
+      ],
+      "motion": [
+        6.080000400543213,
+        0.27300000190734863,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -1.5184364492350666
+      ]
+    },
+    {
+      "label": "F70_Loft01",
+      "name": "Антресоль",
+      "bounds": [
+        [
+          6.059,
+          6.08
+        ],
+        [
+          0.8755,
+          1.472
+        ],
+        [
+          2.162,
+          2.873
+        ]
+      ],
+      "motion": [
+        6.080000400543213,
+        1.4720001220703125,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.5184364492350666
+      ]
+    },
+    {
+      "label": "F70_WardrobeCase1",
+      "name": "Шафа для одягу",
+      "bounds": [
+        [
+          5.501,
+          6.06
+        ],
+        [
+          2.415,
+          3.665
+        ],
+        [
+          0.002,
+          2.875
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "label": "F70_Wardrobe10",
+      "name": "Полиці",
+      "bounds": [
+        [
+          6.062,
+          6.082
+        ],
+        [
+          2.418,
+          2.8287
+        ],
+        [
+          0.084,
+          2.156
+        ]
+      ],
+      "motion": [
+        6.080000400543213,
+        2.4180002212524414,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -1.5184364492350666
+      ]
+    },
+    {
+      "label": "F70_Wardrobe11",
+      "name": "Шафа для одягу",
+      "bounds": [
+        [
+          6.062,
+          6.082
+        ],
+        [
+          2.8347,
+          3.2453
+        ],
+        [
+          0.084,
+          2.156
+        ]
+      ],
+      "motion": [
+        6.080000400543213,
+        2.8346669673919678,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -1.5184364492350666
+      ]
+    },
+    {
+      "label": "F70_Wardrobe12",
+      "name": "Шафа для одягу",
+      "bounds": [
+        [
+          6.062,
+          6.082
+        ],
+        [
+          3.2513,
+          3.662
+        ],
+        [
+          0.084,
+          2.156
+        ]
+      ],
+      "motion": [
+        6.080000400543213,
+        3.6620001792907715,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.5184364492350666
+      ]
+    },
+    {
+      "label": "F70_Loft10",
+      "name": "Доступ до мережевої шафи",
+      "bounds": [
+        [
+          6.059,
+          6.08
+        ],
+        [
+          2.418,
+          3.037
+        ],
+        [
+          2.162,
+          2.873
+        ]
+      ],
+      "motion": [
+        6.080000400543213,
+        2.4180002212524414,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -1.5184364492350666
+      ]
+    },
+    {
+      "label": "F70_Loft11",
+      "name": "Антресоль",
+      "bounds": [
+        [
+          6.059,
+          6.08
+        ],
+        [
+          3.043,
+          3.662
+        ],
+        [
+          2.162,
+          2.873
+        ]
+      ],
+      "motion": [
+        6.080000400543213,
+        3.6620001792907715,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.5184364492350666
+      ]
+    },
+    {
+      "label": "Ground_Round_Vanity_Ceramic",
+      "name": "Керамічний умивальник",
+      "bounds": [
+        [
+          5.496,
+          5.79
+        ],
+        [
+          5.355,
+          5.805
+        ],
+        [
+          0.747,
+          0.86
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "label": "Ground_Round_Vanity_Tap",
+      "name": "Змішувач",
+      "bounds": [
+        [
+          5.505,
+          5.648
+        ],
+        [
+          5.558,
+          5.602
+        ],
+        [
+          0.86,
+          1.033
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "label": "Ground_Round_Vanity_Base",
+      "name": "Тумба під умивальником",
+      "bounds": [
+        [
+          5.492,
+          5.766
+        ],
+        [
+          5.378,
+          5.782
+        ],
+        [
+          0.396,
+          0.747
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "label": "Ground_Round_Vanity_Drawer_1",
+      "name": "Шухляда умивальника",
+      "bounds": [
+        [
+          5.494,
+          5.783
+        ],
+        [
+          5.3637,
+          5.7963
+        ],
+        [
+          0.4,
+          0.551
+        ]
+      ],
+      "motion": [
+        0.11400000005960464,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "label": "Ground_Round_Vanity_Drawer_2",
+      "name": "Шухляда умивальника",
+      "bounds": [
+        [
+          5.494,
+          5.783
+        ],
+        [
+          5.3637,
+          5.7963
+        ],
+        [
+          0.57,
+          0.721
+        ]
+      ],
+      "motion": [
+        0.11400000005960464,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "label": "Ground_Shower",
+      "name": "Душова система",
+      "bounds": [
+        [
+          5.508,
+          6.078
+        ],
+        [
+          4.228,
+          4.573
+        ],
+        [
+          0.6171,
+          2.218
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "label": "F70_Ceramic",
+      "name": "Оливкова кераміка",
+      "bounds": [
+        [
+          5.51,
+          6.368
+        ],
+        [
+          3.943,
+          3.956
+        ],
+        [
+          0.0309,
+          2.2111
+        ]
+      ],
+      "motion": null
+    }
+  ],
+  "groups": {
+    "TerraceDoor": {
+      "label": "Двері на терасу",
+      "motion": [
+        6.953,
+        12.02,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.1344640137963142
+      ],
+      "initially_open": true,
+      "objects": [
+        "LIB_Door_L1_TERRACE_DOOR_Rails",
+        "LIB_Door_L1_TERRACE_DOOR_Leaf"
+      ]
+    },
+    "WashTop": {
+      "label": "Шафа над сушаркою",
+      "motion": [
+        9.687,
+        3.755,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -1.5184364492350666
+      ],
+      "initially_open": false,
+      "objects": [
+        "R9_Tower_Upper_Front",
+        "R9_Tower_Upper_Pull"
+      ]
+    },
+    "Pantry0": {
+      "label": "Розсувна шафа",
+      "motion": [
+        0.258,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initially_open": false,
+      "objects": [
+        "R11_Side_Pantry_Sliding_Front_0",
+        "R11_Side_Pantry_Sliding_Pull_0"
+      ]
+    },
+    "Pantry1": {
+      "label": "Розсувна шафа",
+      "motion": [
+        -0.258,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initially_open": false,
+      "objects": [
+        "R11_Side_Pantry_Sliding_Front_1",
+        "R11_Side_Pantry_Sliding_Pull_1"
+      ]
+    },
+    "Basket0": {
+      "label": "Висувний кошик",
+      "motion": [
+        0,
+        -0.19,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initially_open": false,
+      "objects": [
+        "R11_Side_Vegetable_Base_0",
+        "R11_Side_Vegetable_Side_0_8.515",
+        "R11_Side_Vegetable_Side_0_9.105",
+        "R11_Side_Vegetable_Back_0",
+        "R11_Side_Vegetable_Vent_0_0",
+        "R11_Side_Vegetable_Vent_0_1",
+        "R11_Side_Vegetable_Vent_0_2",
+        "R11_Side_Vegetable_Vent_0_3",
+        "R11_Side_Vegetable_Vent_0_4",
+        "R11_Side_Vegetable_Vent_0_5",
+        "R11_Side_Vegetable_Pull_0"
+      ]
+    },
+    "Basket1": {
+      "label": "Висувний кошик",
+      "motion": [
+        0,
+        -0.19,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initially_open": false,
+      "objects": [
+        "R11_Side_Vegetable_Base_1",
+        "R11_Side_Vegetable_Side_1_8.515",
+        "R11_Side_Vegetable_Side_1_9.105",
+        "R11_Side_Vegetable_Back_1",
+        "R11_Side_Vegetable_Vent_1_0",
+        "R11_Side_Vegetable_Vent_1_1",
+        "R11_Side_Vegetable_Vent_1_2",
+        "R11_Side_Vegetable_Vent_1_3",
+        "R11_Side_Vegetable_Pull_1"
+      ]
+    },
+    "WashBin": {
+      "label": "Кошик для білизни",
+      "motion": [
+        -0.37,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initially_open": false,
+      "objects": [
+        "LIB_Laundry_Linen_Bin_Base",
+        "LIB_Laundry_Linen_Bin_Back",
+        "LIB_Laundry_Linen_Bin_Wall0",
+        "LIB_Laundry_Linen_Bin_Wall1",
+        "LIB_Laundry_Linen_Slat0",
+        "LIB_Laundry_Linen_Slat1",
+        "LIB_Laundry_Linen_Slat2",
+        "LIB_Laundry_Linen_Slat3",
+        "LIB_Laundry_Linen_Slat4",
+        "LIB_Laundry_Linen_Slat5",
+        "LIB_Laundry_Linen_Slat6",
+        "LIB_Laundry_Linen_Slat7",
+        "LIB_Laundry_Linen_Slat8",
+        "LIB_Laundry_Linen_Handle"
+      ]
+    },
+    "WashLinen": {
+      "label": "Шафа для рушників",
+      "motion": [
+        9.891,
+        2.635,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.5184364492350666
+      ],
+      "initially_open": false,
+      "objects": [
+        "LIB_Laundry_Linen_Upper_Door",
+        "LIB_Laundry_Linen_Upper_Pull"
+      ]
+    },
+    "FrontDoor": {
+      "label": "Вхідні двері",
+      "motion": [
+        8.701,
+        1.898,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -1.5707963267948966
+      ],
+      "initially_open": true,
+      "objects": [
+        "LIB_Door_L1_ENTRY_DOOR_Latch_PREPARED",
+        "LIB_Door_L1_ENTRY_DOOR_Latch.001_PREPARED",
+        "LIB_Door_L1_ENTRY_DOOR_Hinge Pin.002_PREPARED",
+        "LIB_Door_L1_ENTRY_DOOR_Hinge Door Side.002_PREPARED",
+        "LIB_Door_L1_ENTRY_DOOR_Handle_PREPARED",
+        "LIB_Door_L1_ENTRY_DOOR_Handle Base_PREPARED",
+        "LIB_Door_L1_ENTRY_DOOR_SteelLeaf",
+        "LIB_Door_L1_ENTRY_DOOR_Lines0",
+        "LIB_Door_L1_ENTRY_DOOR_Kick0",
+        "LIB_Door_L1_ENTRY_DOOR_Lock0",
+        "LIB_Door_L1_ENTRY_DOOR_Key0",
+        "LIB_Door_L1_ENTRY_DOOR_Lines1",
+        "LIB_Door_L1_ENTRY_DOOR_Kick1",
+        "LIB_Door_L1_ENTRY_DOOR_Lock1",
+        "LIB_Door_L1_ENTRY_DOOR_Key1"
+      ]
+    },
+    "LIB_Door_L1_KITCHEN_DOOR_Leaf": {
+      "label": "Двері кухні",
+      "motion": [
+        6.733,
+        3.799,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.5707963267948966
+      ],
+      "initially_open": true,
+      "objects": [
+        "LIB_Door_L1_KITCHEN_DOOR_Leaf"
+      ]
+    },
+    "LIB_Door_L1_LAUNDRY_DOOR_Leaf": {
+      "label": "Двері пральні",
+      "motion": [
+        8.339,
+        3.267,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.5707963267948966
+      ],
+      "initially_open": true,
+      "objects": [
+        "LIB_Door_L1_LAUNDRY_DOOR_Leaf"
+      ]
+    },
+    "LIB_Door_L1_WC_DOOR_Leaf": {
+      "label": "Двері душової",
+      "motion": [
+        6.511,
+        4.993,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.5707963267948966
+      ],
+      "initially_open": true,
+      "objects": [
+        "LIB_Door_L1_WC_DOOR_Leaf"
+      ]
+    },
+    "LIB_Door_STORAGE_Leaf": {
+      "label": "Двері комори",
+      "motion": [
+        6.621,
+        8.013,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.5707963267948966
+      ],
+      "initially_open": true,
+      "objects": [
+        "LIB_Door_STORAGE_Leaf"
+      ]
+    },
+    "LIB_F70_Keys0": {
+      "label": "Шухляда передпокою",
+      "motion": [
+        0.35600000619888306,
+        -0.0,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initially_open": false,
+      "objects": [
+        "LIB_F70_Keys0"
+      ]
+    },
+    "LIB_F70_Keys1": {
+      "label": "Шухляда передпокою",
+      "motion": [
+        0.35600000619888306,
+        -0.0,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initially_open": false,
+      "objects": [
+        "LIB_F70_Keys1"
+      ]
+    },
+    "LIB_F70_WCfront": {
+      "label": "Шафа над унітазом",
+      "motion": [
+        5.672000408172607,
+        6.750000476837158,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -1.53588974175501
+      ],
+      "initially_open": false,
+      "objects": [
+        "LIB_F70_WCfront"
+      ]
+    },
+    "LIB_F70_Loft00": {
+      "label": "Антресоль",
+      "motion": [
+        6.080000400543213,
+        0.27300000190734863,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -1.5184364492350666
+      ],
+      "initially_open": false,
+      "objects": [
+        "LIB_F70_Loft00"
+      ]
+    },
+    "LIB_F70_Loft01": {
+      "label": "Антресоль",
+      "motion": [
+        6.080000400543213,
+        1.4720001220703125,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.5184364492350666
+      ],
+      "initially_open": false,
+      "objects": [
+        "LIB_F70_Loft01"
+      ]
+    },
+    "LIB_F70_Wardrobe10": {
+      "label": "Полиці",
+      "motion": [
+        6.080000400543213,
+        2.4180002212524414,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -1.5184364492350666
+      ],
+      "initially_open": false,
+      "objects": [
+        "LIB_F70_Wardrobe10"
+      ]
+    },
+    "LIB_F70_Wardrobe11": {
+      "label": "Шафа для одягу",
+      "motion": [
+        6.080000400543213,
+        2.8346669673919678,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -1.5184364492350666
+      ],
+      "initially_open": false,
+      "objects": [
+        "LIB_F70_Wardrobe11"
+      ]
+    },
+    "LIB_F70_Wardrobe12": {
+      "label": "Шафа для одягу",
+      "motion": [
+        6.080000400543213,
+        3.6620001792907715,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.5184364492350666
+      ],
+      "initially_open": false,
+      "objects": [
+        "LIB_F70_Wardrobe12"
+      ]
+    },
+    "LIB_F70_Loft10": {
+      "label": "Доступ до мережевої шафи",
+      "motion": [
+        6.080000400543213,
+        2.4180002212524414,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -1.5184364492350666
+      ],
+      "initially_open": false,
+      "objects": [
+        "LIB_F70_Loft10"
+      ]
+    },
+    "LIB_F70_Loft11": {
+      "label": "Антресоль",
+      "motion": [
+        6.080000400543213,
+        3.6620001792907715,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.5184364492350666
+      ],
+      "initially_open": false,
+      "objects": [
+        "LIB_F70_Loft11"
+      ]
+    },
+    "LIB_Ground_Round_Vanity_Drawer_1": {
+      "label": "Шухляда умивальника",
+      "motion": [
+        0.11400000005960464,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initially_open": false,
+      "objects": [
+        "LIB_Ground_Round_Vanity_Drawer_1"
+      ]
+    },
+    "LIB_Ground_Round_Vanity_Drawer_2": {
+      "label": "Шухляда умивальника",
+      "motion": [
+        0.11400000005960464,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initially_open": false,
+      "objects": [
+        "LIB_Ground_Round_Vanity_Drawer_2"
+      ]
+    }
+  }
+}

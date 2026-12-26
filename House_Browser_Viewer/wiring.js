@@ -9,7 +9,7 @@
   const power=p=>p.kind==='SOCKET'||p.kind==='HOB_CONNECTION';
   const names={
     GROUND_GENERAL:'Загальні розетки',FRIDGE:'Холодильник',OVEN:'Духовка',MICROWAVE:'Мікрохвильовка',
-    DISHWASHER:'Посудомийка',HOB:'Варильна поверхня',HOOD:'Витяжка',MEDIA:'Медіатехніка',
+    DISHWASHER:'Посудомийка',HOB:'Електропідпал газової поверхні',HOOD:'Витяжка',MEDIA:'Медіатехніка',
     WASHER:'Пральна машина',DRYER:'Сушарка',WET_ROOM_REVIEW:'Волога зона · уточнити',
     BEDROOM_GENERAL:'Розетки спальні',BEDROOM_MEDIA:'Медіатехніка спальні',OFFICE_1:'Робочі місця',
     PRINTER:'3D-принтер',OFFICE_GENERAL:'Розетки кабінету',WARDROBE_GENERAL:'Гардеробна',

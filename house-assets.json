@@ -20,15 +20,15 @@
     },
     "House_Browser_Viewer/House_Floor_1.glb": {
       "archive": "house_floor_1-01.zip",
-      "sha256": "1d58f3f43487d433b75bdfd61f47d4be8b9468cf768c17baab56802c7a403ee3",
-      "size": 135325484,
-      "tag": "house-assets-r68"
+      "sha256": "c45d41ea98d756f49907bc38f61e29030d2f05044f26ad55eeee532e46a1f4a4",
+      "size": 75890680,
+      "tag": "house-assets-r73"
     },
     "House_Browser_Viewer/House_Floor_2.glb": {
       "archive": "house_floor_2-01.zip",
-      "sha256": "b27796329c25e48943c75d2de0af2a9f82e9e92079b2efdad4ff02a5a355bce4",
-      "size": 100514404,
-      "tag": "house-assets-r68"
+      "sha256": "5d85a46543a7f7306530449e3b0322efd13065ff550c11a6a4f9f1ac3e8607c4",
+      "size": 100761308,
+      "tag": "house-assets-r73"
     },
     "House_Browser_Viewer/House_Floor_3.glb": {
       "archive": "house_floor_3-01.zip",
@@ -68,9 +68,9 @@
     },
     "House_Library_Design/House_Library_Design.blend": {
       "archive": "blender-01.zip",
-      "sha256": "4b67bfb44fecb3230f26e80d2f0f2d6bd84fc6d1e172b8551c1fc1231134c8d7",
-      "size": 383682372,
-      "tag": "house-assets-r68"
+      "sha256": "4746dfc982afa0e5059620a030af997e6011ede2203c208d1f62e93cbfebec21",
+      "size": 413348539,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/Ready_Furniture_Library.blend": {
       "archive": "furniture-01.zip",
@@ -1039,16 +1039,16 @@
       "tag": "house-view-r64"
     },
     "House_Library_Design/previews/Entry.png": {
-      "archive": "gallery-01.zip",
-      "sha256": "27ff0a6ae92ac837c33f8fd7006e4acbb37fce6df9d619f43546bfce66a3dd10",
-      "size": 1711215,
-      "tag": "house-view-r64"
+      "archive": "previews-01.zip",
+      "sha256": "d9ab9dfc7aa5847f25046eaa141b022ecc1806b69348e3a26d357ca1342c548c",
+      "size": 730008,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Entry_Reverse.png": {
-      "archive": "gallery-01.zip",
-      "sha256": "866946ae3b8d9b27f498dd348a0d1904a42a3bb2dc1c5a54cdb9431e5885d662",
-      "size": 1703227,
-      "tag": "house-view-r64"
+      "archive": "previews-01.zip",
+      "sha256": "588924ce4ce0ccc624ba18b197b223e997c42bf3824ab1e89f4888230ce23ea1",
+      "size": 662363,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Exterior_Balcony.png": {
       "archive": "gallery-01.zip",
@@ -1075,112 +1075,112 @@
       "tag": "house-view-r64"
     },
     "House_Library_Design/previews/Ground_Hall.png": {
-      "archive": "gallery-01.zip",
-      "sha256": "4408d807d1b39b79375110e1f0d9e133a238a2f102e3cd3b6ddf8a6c09eeecbc",
-      "size": 1634669,
-      "tag": "house-view-r64"
+      "archive": "previews-01.zip",
+      "sha256": "1cad6c4b6ae496d1bcb332efc47d5fcb2c3e3e8aa6cb9834c5fea25907ab90e6",
+      "size": 832162,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Ground_Hall_Reverse.png": {
-      "archive": "gallery-01.zip",
-      "sha256": "c48217c78caff54c88d45bc09ffa23a789da65f0ecac302bec7372a92f0bfe4e",
-      "size": 1525509,
-      "tag": "house-view-r64"
+      "archive": "previews-01.zip",
+      "sha256": "693738ebdbe256fa0999714a454b79b9f8612e53401975dc007ec91dd03bfb90",
+      "size": 444368,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Ground_Plan.png": {
-      "archive": "gallery-01.zip",
-      "sha256": "a2d90de72038eab6cb1d6351b28144f3507ccedb81bfae94dbfef5151be29565",
-      "size": 1518716,
-      "tag": "house-view-r64"
+      "archive": "previews-01.zip",
+      "sha256": "26eed9d139b47451093c44a843a91b5675df7e596b1d3e249b52918616fe73ff",
+      "size": 560040,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Ground_Shower.png": {
-      "archive": "gallery-01.zip",
-      "sha256": "07f49a9f9d3058d8f20a35a22b8c4d43cb78c80b24badabf4fd9ab714b2deddc",
-      "size": 1595736,
-      "tag": "house-view-r64"
+      "archive": "previews-01.zip",
+      "sha256": "140e1c7326f01de767498d42218b0dce7b79bf054cb21ac68992546d8ba1ae2d",
+      "size": 530639,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Ground_Shower_Reverse.png": {
-      "archive": "gallery-01.zip",
-      "sha256": "4a52ce7342dbece49640552c05b4ecaa439b307b1bff87b58059363693a85569",
-      "size": 1769571,
-      "tag": "house-view-r64"
+      "archive": "previews-01.zip",
+      "sha256": "86a7384922c1580a4fe93318f7d1f10f3f2ffabfee6b9c2119eaf8007a2d1802",
+      "size": 413091,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Kitchen.png": {
-      "archive": "gallery-01.zip",
-      "sha256": "b14eb217906f45adf39fa9eaf4f33907a1611168700866fd1ba0a81f1f6e2b7f",
-      "size": 1788489,
-      "tag": "house-view-r64"
+      "archive": "previews-01.zip",
+      "sha256": "cdba3f4d792e92922b77c29b29ad93be86745724c17a73f914f5f2777a295965",
+      "size": 651690,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Kitchen_Hood.png": {
-      "archive": "gallery-01.zip",
-      "sha256": "c43e46b941999f3f19402b5ede50b108d5c7e9a64b0d584b588e1d8e6669d81a",
-      "size": 1597614,
-      "tag": "house-view-r64"
+      "archive": "previews-01.zip",
+      "sha256": "1e96ae99f987c7d727b096d51e71de92460e008e9bee2e7f2417c8c834de86f5",
+      "size": 626939,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Kitchen_Hood_Storage.png": {
-      "archive": "gallery-01.zip",
-      "sha256": "c51277c15107cba596c17f245361c253e2e2cbe68c2db5e33a1c389367535268",
-      "size": 1639598,
-      "tag": "house-view-r64"
+      "archive": "previews-01.zip",
+      "sha256": "57a9763ab0981cc20584cfa0961a89d5cdb0bb326339f6eb357c5be5ea655552",
+      "size": 562527,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Kitchen_Pantry_Open.png": {
-      "archive": "legacy-renders-01.zip",
-      "sha256": "582a7af786573f444053872e0780a32a0d4b8e84e8ca93358a6045cf09d97e13",
-      "size": 1783245,
-      "tag": "house-assets-r64"
+      "archive": "previews-01.zip",
+      "sha256": "4e58981de20d2894d31fdae0c836fc2283783af2a8d2439af39c9ccee969056f",
+      "size": 619106,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Kitchen_Reverse.png": {
-      "archive": "gallery-01.zip",
-      "sha256": "779dd58a283419fe44ddfe9e0c70571ab2db7c13986c9b374daf5213feeb1a03",
-      "size": 1646186,
-      "tag": "house-view-r64"
+      "archive": "previews-01.zip",
+      "sha256": "bc47d311b94fc5f78fde460072367b836ef67d1a305e14d30abb599d97df7f22",
+      "size": 611098,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Laundry.png": {
-      "archive": "gallery-01.zip",
-      "sha256": "02d89bdc41a1f05282fc5e90755c3e5f1b89f7549ea6bc8514daad3d9671026f",
-      "size": 1686088,
-      "tag": "house-view-r64"
+      "archive": "previews-01.zip",
+      "sha256": "7b1ac13ceeb4e3679ed539164af733328ef24069240d304a313a5978d4ecb93a",
+      "size": 724819,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Laundry_Reverse.png": {
-      "archive": "gallery-01.zip",
-      "sha256": "1138da37e70e55daa139feeca92156735e26c88be25c1e6817fee35f9da80de2",
-      "size": 1639884,
-      "tag": "house-view-r64"
+      "archive": "previews-01.zip",
+      "sha256": "734bb6ff766bfe74416f68b5c177d2d8991c9b1621de7c47e6d5e75aaa5492dd",
+      "size": 617656,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Laundry_Storage.png": {
-      "archive": "gallery-01.zip",
-      "sha256": "910658dee663246a25140dc756dbb9a1d031a81098b69a0e9cccbdd7b6a19208",
-      "size": 1162138,
-      "tag": "house-view-r64"
+      "archive": "previews-01.zip",
+      "sha256": "e09ae7b478de2ed63c8a639d54955dae7847d4c0825e15608f436e60d3874f43",
+      "size": 609336,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Living.png": {
-      "archive": "gallery-01.zip",
-      "sha256": "5de07ce611d93d30d86ec265118edf22f251f5d4a8bd2bdd34f186a3fa7b76d0",
-      "size": 1990047,
-      "tag": "house-view-r64"
+      "archive": "previews-01.zip",
+      "sha256": "e1644c240e0ac7a675f8b0bc4e3d596fbfecf0b534e94accf2977ac669857713",
+      "size": 868842,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Living_Dining.png": {
-      "archive": "gallery-01.zip",
-      "sha256": "38c40c12ac4aaa53c0caafabaca61ef5abef08eb91c6c356a6577aef04ddcb30",
-      "size": 1880859,
-      "tag": "house-view-r64"
+      "archive": "previews-01.zip",
+      "sha256": "8a56080b300a28cdf5e9b91940b0385dc551dfd286f69b947f6e582b277ef979",
+      "size": 771938,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Living_Folded.png": {
-      "archive": "gallery-01.zip",
-      "sha256": "caee440d1081e616570d61ca9ffa09b9d4c1b260608ef3bce075ee5256f73ec5",
-      "size": 1869732,
-      "tag": "house-view-r64"
+      "archive": "previews-01.zip",
+      "sha256": "8f8ca3179b7e5042b4e47d39cd841548eacd68cfb1c91634df9d812039f8af0d",
+      "size": 769045,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Living_Guests.png": {
-      "archive": "gallery-01.zip",
-      "sha256": "4d5604b290904930668ae79e6c427d59c43ebbbec3c8d53beb1aae65f2826d3f",
-      "size": 1884073,
-      "tag": "house-view-r64"
+      "archive": "previews-01.zip",
+      "sha256": "2536f000e5d835b00c520a77755d99cb710f9fde320c198ed364fae86675a0b0",
+      "size": 876914,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Living_TV.png": {
-      "archive": "gallery-01.zip",
-      "sha256": "5b3e21d5bb25400cf512a0bb3467a4a3a51319bfc9159aca4155ef3fa703fcec",
-      "size": 1632128,
-      "tag": "house-view-r64"
+      "archive": "previews-01.zip",
+      "sha256": "624bb9b83d23a56999959afe79807de3a7173cf052ee5d63f54b6cd5c510be09",
+      "size": 829625,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Office.png": {
       "archive": "gallery-01.zip",
@@ -1195,22 +1195,22 @@
       "tag": "house-view-r64"
     },
     "House_Library_Design/previews/Stair_Entry.png": {
-      "archive": "gallery-01.zip",
-      "sha256": "efefa54cb391edae6e212877cd13bf7d5c4e8292c0a4fec11a377689d244fd6a",
-      "size": 1656121,
-      "tag": "house-view-r64"
+      "archive": "previews-01.zip",
+      "sha256": "03d16997549eeeb056c4375cc685c169327087ffb437e4578fa2bbbdf9a5e574",
+      "size": 721392,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Stair_Storage.png": {
-      "archive": "gallery-01.zip",
-      "sha256": "1c20ea759b71f3cc3ffb2b7a2a4cff05d3ef6ece24b5289ac6a0ea86ba37bee0",
-      "size": 1700410,
-      "tag": "house-view-r64"
+      "archive": "previews-01.zip",
+      "sha256": "9e3b23ccb7b2ef04814eb6a444fe14af970dc5df715bdf16a3b7ef2727752d3d",
+      "size": 913994,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Stair_Top.png": {
-      "archive": "gallery-01.zip",
-      "sha256": "f1eafef9daaaa8b94792d3dbbefa51bac0d3b3b02bd5a26f06a49c0190b818e1",
-      "size": 1590058,
-      "tag": "house-view-r64"
+      "archive": "previews-01.zip",
+      "sha256": "ec51c119035e53af0ce1a0ca1460a34217263b56d6aeef14209704f568c2e03e",
+      "size": 204783,
+      "tag": "house-assets-r73"
     },
     "House_Library_Design/previews/Upper_Bath.png": {
       "archive": "gallery-01.zip",
