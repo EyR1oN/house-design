@@ -24,7 +24,7 @@ STEP = .0625
 UPPER = 3.2
 
 
-def geometry(level, accents, night_accents):
+def geometry(level, accents, night_accents, layout=None):
     doc, buf = read_glb((VIEWER / f'House_Floor_{level}.glb').read_bytes())
 
     def values(index, width):
@@ -42,8 +42,22 @@ def geometry(level, accents, night_accents):
         if node.get('extras', {}).get('door_leaf'):
             return
         data = node.get('extras', {})
-        if name == 'Walk_Garden' or 'dining_guest' in data or data.get('dining_stow') or (level == 2 and name == 'PART_R_STAIRS'):
+        if name == 'Walk_Garden' or (level == 2 and name == 'PART_R_STAIRS'):
             return
+        # Movable tables only enter the high-resolution pass for a specific layout.
+        if data.get('dining_stow') and layout in (None, 'guests'):
+            return
+        if 'dining_guest' in data:
+            if layout is None:
+                return
+            console = name.startswith('LIB_Dining_Console_')
+            if data.get('dining_pivot'):
+                if layout != 'daily':
+                    return
+            elif layout == 'guests':
+                node = dict(node, **data['dining_guest'])
+            elif layout == 'folded' and not console:
+                return
         if 'matrix' in node:
             local = np.reshape(node['matrix'], (4, 4)).T
         else:
@@ -168,9 +182,14 @@ def bake():
             sky += (d > 20)
         if i % 8 == 7:
             print('Ambient samples:', i + 1, flush=True)
-    openness = np.clip(1.16 - blur(ao / samples, .63) * 1.38, .18, 1)
-    sun = blur((trace([.84, .53, -.64]) > 20).astype('f'), 1.32)
-    daylight = np.clip(blur(sky, 2.8) * .06 + .68 * sun, 0, 1)
+    openness = np.clip(1.15 - blur(ao / samples, .55) * 1.45, .16, 1)
+    # Keep diffuse window light below the sun band in G. Four close directions
+    # soften window bars at distance without blurring all of the contact edges.
+    sun = np.zeros_like(ao)
+    for dx, dz in ((-.014, 0), (.014, 0), (0, -.014), (0, .014)):
+        sun += .25 * (trace([.41 + dx, .52 + dz, -.88]) > 20)
+    diffuse = np.minimum(blur(sky, 2.3) * .051, .34)
+    daylight = diffuse + .66 * blur(sun, .68)
     warm = np.zeros_like(ao)
     night = np.zeros_like(ao)
 

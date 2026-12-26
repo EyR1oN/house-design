@@ -1,4 +1,4 @@
-// One world-space light lookup per surface. All rooms share one WebGL2 texture.
+// A shared world-space light volume. Only floors and rugs sample a second, finer map.
 (() => {
   const api = window.VIEWER_TEST;
   const night = { value: 0 };
@@ -133,6 +133,30 @@
     return texture;
   }
 
+  const contacts = {value:null};
+  const layout = {value:new api.Vector3(1,0,0)};
+  addEventListener('housepose', ()=>{
+    const state = window.HOUSE_TABLES.state;
+    layout.value.set(Number(state==='daily'), Number(state==='folded'), Number(state==='guests'));
+  });
+
+  async function loadContacts() {
+    const response = await fetch('__FLOOR_CONTACTS__');
+    if (!response.ok) throw Error('Missing floor map');
+    const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
+    const data = await new Response(stream).arrayBuffer();
+    const [w,d] = new Uint32Array(data,0,2);
+    if (!w || !d || data.byteLength !== 8+4*w*d) throw Error('Invalid floor map');
+    const texture = new api.Data3DTexture(new Uint8Array(data,8),w,d,1);
+    texture.magFilter = texture.minFilter = 1006;
+    texture.needsUpdate = true;
+    return texture;
+  }
+  const floorMap = loadContacts().catch(error=>{
+    console.warn('Floor shadows unavailable',error);
+    return null;
+  });
+
   // Begin decoding while the models load. Keep the original renderer as a fallback.
   const pending = load().catch(error => {
     console.warn('Room lighting unavailable', error);
@@ -152,22 +176,30 @@
     vec3 edge = min(coord, 1.0 - coord);
     float inside = smoothstep(0.0, .035, min(edge.x, min(edge.y, edge.z)));
     float furnished = inside * (1.0 - electricalMode);
-    float ambient = mix(1.0, .14 + .86 * field.r * (.68 + .32 * field.r), furnished);
-    vec3 sky = vec3(.85, .92, 1.02) + field.g * vec3(2.35, 2.09, 1.78);
-    vec3 lamp = field.b * vec3(1.32, .95, .59);
+    // One packed sample covers cool window fill, warm sun and both lamp groups.
+    // Keep the direction in sync with bake_viewer_lighting.py.
+    float ambient = mix(1.0, .125 + .875 * field.r * (.54 + .46 * field.r), furnished);
+    float sun = smoothstep(.345, .95, field.g);
+    float facing = max(dot(roomNormal, normalize(vec3(.41, .52, -.88))), 0.0);
+    float up = clamp(.5 + .5 * roomNormal.y, 0.0, 1.0);
+    vec3 sky = vec3(.735, .795, .89) + min(field.g, .34) * vec3(2.34, 2.48, 2.68);
+    sky += sun * (.16 + 3.8 * facing) * vec3(1.0, .82, .59);
+    // Soft bounce from the floor on downward-facing surfaces.
+    sky += (1.0 - up) * field.r * vec3(.16, .104, .06);
+    vec3 lamp = field.b * vec3(1.45, 1.06, .68) * (.75 + .50 * up);
     lamp += field.a * customMode * vec3(1.3, .8, .4);
     vec3 day = mix(vec3(1.05) + lamp * electricalMode * .30, sky + lamp, furnished);
-    // Blue stores ceiling lights, living-room strips and the hood. Alpha
-    // stores the extra lamps used at night, including wall sconces and task lights.
     float ceilingLight = field.b * inside;
     float localLight = field.a * smoothstep(0.0, .015, min(edge.x, min(edge.y, edge.z)));
-    vec3 moon = vec3(.104, .15, .25);
-    vec3 artificial = ceilingLight * vec3(3.3, 2.42, 1.65) + localLight * vec3(2.6, 1.55, .72);
-    vec3 evening = moon + artificial + inside * vec3(.16, .13, .105);
+    vec3 moon = vec3(.085, .127, .215);
+    vec3 artificial = ceilingLight * vec3(3.48, 2.6, 1.79) * (.66 + .68 * up)
+                    + localLight * vec3(3.05, 1.96, 1.04);
+    vec3 evening = moon + artificial + inside * vec3(.146, .119, .097);
     // Neutral fill keeps sockets readable without shadows from hidden furniture.
     evening = mix(evening, moon + inside * vec3(.6, .48, .34) + artificial * .38, electricalMode);
     vec3 lit = totalDiffuse * mix(day, evening, nightMode) * ambient;
-    lit += totalSpecular * mix(vec3(1.0), .2 + evening * .54, nightMode) * (.28 + .72 * ambient);
+    vec3 daylightReflection = mix(vec3(1.0), .50 + day * .54, furnished);
+    lit += totalSpecular * mix(daylightReflection, .18 + evening * .52, nightMode) * (.22 + .78 * ambient);
     vec3 emission = totalEmissiveRadiance + vec3(2.9, 2.4, 1.72) * fixture;
     vec3 outgoingLight = lit + emission;
   `;
@@ -187,6 +219,16 @@
     shader.fragmentShader = uniforms + shader.fragmentShader.replace(
       'vec3 outgoingLight = totalDiffuse + totalSpecular + totalEmissiveRadiance;', lighting
     );
+    if (this.userData.floorShadow) {
+      shader.uniforms.floorContacts = contacts;
+      shader.uniforms.diningLayout = layout;
+      shader.fragmentShader = 'uniform highp sampler3D floorContacts; uniform vec3 diningLayout;\n' +
+        shader.fragmentShader.replace('vec3 lit = totalDiffuse', `
+          vec4 shade = texture(floorContacts, vec3(coord.xz, .5));
+          float contact = mix(dot(shade.rgb,diningLayout), shade.a, step(2.0,roomPosition.y));
+          ambient *= 1.0 - .87 * furnished * max(roomNormal.y,0.0) * contact;
+          vec3 lit = totalDiffuse`);
+    }
     if (this.userData.deskHead) {
       // The shade, arm and base use one material. Light only the underside of the head.
       shader.fragmentShader = shader.fragmentShader.replace('vec3 outgoingLight = lit + emission;', `
@@ -202,7 +244,7 @@
   }
 
   async function prepare(...roots) {
-    volume.value = await pending;
+    [volume.value, contacts.value] = await Promise.all([pending, floorMap]);
     const materials = new Set();
     let ground, oak;
     for (const root of roots) {
@@ -212,6 +254,10 @@
         let node = mesh;
         while (node.parent && node.parent !== root) node = node.parent;
         const id = window.HOUSE_DIMENSIONS.fixture(node,mesh);
+        if (contacts.value && (/^PART_R_L[12]_FLOOR$/.test(node.name) || /_Rug$/.test(node.name))) {
+          mesh.material = mesh.material.clone();
+          mesh.material.userData.floorShadow = true;
+        }
         const mat = mesh.material;
         if (id && (ceiling.test(mat.name) || bulb.test(mat.name) || mat.transmission)) {
           mesh.material = mat.clone();
@@ -260,6 +306,7 @@
       for (let i = 0; i < uv.count; i++) uv.setXY(i, -position.getZ(i) / 2, 1 - position.getX(i) / 2);
       uv.needsUpdate = true;
       ground.material = oak.clone();
+      ground.material.userData.floorShadow = !!contacts.value;
       materials.add(ground.material);
     }
     for (const material of materials) {
@@ -280,7 +327,7 @@
         material.onBeforeCompile = shade;
         const key = material.name === 'WEB_LIBRARY_PBR_Oak_Floor' ? 'room-oak'
           : material.userData.deskHead ? 'room-desk' : 'room-field';
-        material.customProgramCacheKey = () => key;
+        material.customProgramCacheKey = () => key + (material.userData.floorShadow ? '-floor' : '');
       }
       // The library's reading sconces use a very high emission intended for Blender.
       if (material.name === 'Emmision.001') material.emissiveIntensity = 0;

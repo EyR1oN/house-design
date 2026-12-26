@@ -20,15 +20,15 @@
     },
     "House_Browser_Viewer/House_Floor_1.glb": {
       "archive": "house_floor_1-01.zip",
-      "sha256": "c45d41ea98d756f49907bc38f61e29030d2f05044f26ad55eeee532e46a1f4a4",
-      "size": 75890680,
-      "tag": "house-assets-r73"
+      "sha256": "8dab98ba9145992a0119d1a18f84cb9bbff06e6b25cb6c52dfdf79885b624466",
+      "size": 70228440,
+      "tag": "house-assets-r75"
     },
     "House_Browser_Viewer/House_Floor_2.glb": {
       "archive": "house_floor_2-01.zip",
-      "sha256": "c39b5b28af287d7e7c83ee79089e69ac16b107cea3ff3c63486573073db38b57",
-      "size": 64154684,
-      "tag": "house-assets-r74"
+      "sha256": "bb1d0c18e88f94e513fe986aa09bb447739e2ecf4949a7a491883b63c53c3448",
+      "size": 58730696,
+      "tag": "house-assets-r75"
     },
     "House_Browser_Viewer/House_Floor_3.glb": {
       "archive": "house_floor_3-01.zip",
