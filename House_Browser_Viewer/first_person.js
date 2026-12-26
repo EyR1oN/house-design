@@ -190,10 +190,10 @@
   function refreshDining() {
     dining.clear();
     if (!floorModels.length) return;
-    for (const part of api.models[1].children) {
-      // Follow the angled terrace pane in both positions. A single AABB fills
+    for (const {root} of floorModels) for (const part of root.children) {
+      // Follow the angled terrace and balcony panes in both positions. A single AABB fills
       // the gap between the open leaf and the fixed glazing.
-      if (part.userData.cabinet_group==='TerraceDoor') {
+      if (part.userData.cabinet_group==='TerraceDoor' || part.userData.cabinet_group?.startsWith('Balcony')) {
         const edges=new Map();
         part.traverse(mesh=>{if(mesh.isMesh)wallSegments(mesh,edges);});
         for(const line of edges.values()) {

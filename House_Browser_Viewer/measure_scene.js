@@ -212,18 +212,18 @@
     const root=api.models[w.floor];
     const choices=[];
     for(const n of root.children) {
-      if(!/^LIB_(?:Kitchen_(?:Base_|Peninsula_Top)|Office_Desk_\d$|Child_Desk$|(?:Bedroom|Child)_Nightstand)/.test(n.name))continue;
+      if(!/^LIB_(?:Kitchen_(?:Base_|Peninsula_Top)|Office_Desk_\d$|Child_Desk$|F74_(?:Night[AB]|ChildNight)$)/.test(n.name))continue;
       const box=new api.Box3().setFromObject(n,true);
       if(box.isEmpty())continue;
       const h=Math.round(box.max.y*1000)-base(w.floor);
       if(t.h<=h || t.h-h>600)continue;
       const anchor=V(w,t.u,h);
-      // Nightstands stand 170 mm off the wall. The centre must still fall
+      // Allow space behind the nightstand. The centre must still fall
       // within the actual width of the top when seen from the room.
       const axis=alongY(w)?'z':'x';
       if(anchor[axis]<box.min[axis] || anchor[axis]>box.max[axis] ||
           box.distanceToPoint(anchor)>.25)continue;
-      const title=/Desk/.test(n.name)?'столом':/Nightstand/.test(n.name)?'тумбою':'стільницею';
+      const title=/Desk/.test(n.name)?'столом':/Night/.test(n.name)?'тумбою':'стільницею';
       choices.push({h,title});
     }
     return choices.sort((a,b)=>b.h-a.h)[0];

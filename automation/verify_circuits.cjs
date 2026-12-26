@@ -151,7 +151,10 @@ const root = path.resolve(target);
       at(bounds(1,'LIB_Laundry_Washer_Top_PREPARED').max.y,kit.min.y);
       at(bounds(1,'LIB_Laundry_Dryer_Back_PREPARED').min.y,kit.max.y);
       const top=models[2].position.y;
-      at(bounds(2,'LIB_Upper_Bath_Tub').min.y,top);
+      const bath=bounds(2,'LIB_Upper_Bath_Tub');
+      at(bath.min.y,top);
+      at(bath.min.z,-7.37);at(bath.max.z,-5.5);
+      at(bath.max.x,bounds(2,'LIB_F74_Glaze').min.x);
       const infill=bounds(2,'R_L2_STAIR_INFILL');
       at(infill.min.y,top-.3);at(infill.max.y,top);at(infill.min.z,-7.41018);
     });
@@ -281,6 +284,62 @@ const root = path.resolve(target);
       return checks.size;
     });
     assert.equal(checked,29);
+    const upper=await page.evaluate(()=>{
+      const {models,Box3}=VIEWER_TEST, ctrl=HOUSE_CABINETS;
+      const ids=new Set(), doors=new Set();
+      const bounds=node=>new Box3().setFromObject(node,true);
+      const find=id=>models[2].getObjectByName(id);
+      const center=id=>bounds(find(id)).getCenter(new VIEWER_TEST.Vector3());
+      const panel=center('LIB_F74_Screen'), tv=center('LIB_Bedroom_TV');
+      if(Math.hypot(panel.y-tv.y,panel.z-tv.z)>.001)throw Error('Misaligned TV panel');
+      for(const [id,y] of [['NightA',8.78],['NightB',11.32],['ChildNight',.425]]){
+        if(Math.abs(center('LIB_F74_'+id).z+y)>.001)throw Error('Misaligned nightstand '+id);
+      }
+      const face=id=>{
+        let largest=0,material;
+        find(id).traverse(n=>{
+          if(!n.isMesh)return;
+          const size=bounds(n).getSize(new VIEWER_TEST.Vector3());
+          if(size.x*size.y>largest){largest=size.x*size.y;material=n.material;}
+        });
+        return material;
+      };
+      if(face('LIB_F74_Junior0')!==face('LIB_F74_Junior1'))throw Error('Different child wardrobe finishes');
+      for(const id of ['LIB_Office_Task_Lamp_1','LIB_Office_Task_Lamp_2','LIB_Child_Task_Lamp']){
+        const lamp=find(id), mat=lamp.material;
+        if(!mat.userData.taskOn || !bounds(lamp).containsPoint(mat.userData.deskHead) ||
+           mat.userData.fixtureId!==id)throw Error('Check task lamp '+id);
+      }
+      for(const n of models[2].children){
+        if(!n.userData.cabinet_motion)continue;
+        const id=n.userData.cabinet_group || n.name;
+        if(ids.has(id))continue;
+        ids.add(id);
+        const door=!!n.userData.door_leaf;
+        if(door)doors.add(id);
+        const members=models[2].children.filter(p=>(p.userData.cabinet_group||p.name)===id);
+        const initial=members.map(bounds);
+        if(ctrl.open(id)!==door)throw Error('Unexpected upper state '+id);
+        ctrl.toggle(id);
+        if(ctrl.open(id)===door || members.some((p,i)=>bounds(p).equals(initial[i])))
+          throw Error('Stationary upper component '+id);
+        if(id.startsWith('Balcony')){
+          const pane=bounds(n).getSize(new VIEWER_TEST.Vector3());
+          if(Math.min(pane.x,pane.z)>.05)throw Error('Misaligned balcony '+id);
+        }
+        ctrl.toggle(id);
+        if(ctrl.open(id)!==door || members.some((p,i)=>!bounds(p).equals(initial[i])))
+          throw Error('Upper assembly failed to return '+id);
+      }
+      for(const [first,next] of [['Suite0','Suite1'],['Suite2','Suite3'],['Junior0','Junior1'],['West0','Closet00']]){
+        const a='LIB_F74_'+first,b='LIB_F74_'+next;
+        ctrl.toggle(a);ctrl.toggle(b);
+        if(ctrl.open(a) || !ctrl.open(b))throw Error('Conflicting fronts '+a+' '+b);
+        ctrl.toggle(b);
+      }
+      return [ids.size,doors.size];
+    });
+    assert.deepEqual(upper,[38,7]);
     await page.emulateMedia({reducedMotion:'no-preference'});
     await aim([7.35,1.42,-5.47],[6.83,1.25,-5.018]);
     assert.equal(await title(),'Двері душової');
@@ -365,6 +424,19 @@ const root = path.resolve(target);
     assert.match(await page.innerText('#tape-msg'),/мм/);
     await close();
     await page.evaluate(()=>VIEWER_TEST.showFloor(2));
+    const toggleFurniture=()=>page.evaluate(()=>document.querySelector('#electrical-toggle').click());
+    assert(await pressed('electrical-toggle'));
+    await toggleFurniture();
+    await aim([10.95,4.54,-9.11],[10.95,4.44,-8.05]);
+    assert.match(await title(),/Розсувні дверцята/);
+    await run();
+    assert(await page.evaluate(()=>HOUSE_CABINETS.open('LIB_F74_Suite0')));
+    await run();
+    await close();
+    await toggleFurniture();
+    await aim([10.62,4.03,-11.32],[11.39,3.88,-11.32]);
+    assert.match(await page.innerText('#tape-msg'),/над тумбою 200/);
+    await close();
     await aim([7.7,4.45,-5.4],[7.0355,4.1,-6.04]);
     assert.equal(await title(),'Гардеробна');
     {

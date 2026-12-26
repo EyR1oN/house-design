@@ -187,7 +187,7 @@
     shader.fragmentShader = uniforms + shader.fragmentShader.replace(
       'vec3 outgoingLight = totalDiffuse + totalSpecular + totalEmissiveRadiance;', lighting
     );
-    if (this.name === 'WEB_lamp_mat.004') {
+    if (this.userData.deskHead) {
       // The shade, arm and base use one material. Light only the underside of the head.
       shader.fragmentShader = shader.fragmentShader.replace('vec3 outgoingLight = lit + emission;', `
         vec3 head = roomPosition - deskHead;
@@ -232,13 +232,10 @@
           mesh.material.userData.fixtureId = id;
           mesh.material.userData.taskOn = {value:Number(enabled(id))};
           tasks.set(id,mesh.material.userData.taskOn);
-          mesh.geometry.computeBoundingBox();
-          // Identify the shade in lamp space before turning it with the desk.
-          const bounds = mesh.geometry.boundingBox;
-          const head = bounds.getCenter(new api.Vector3());
-          head.x = bounds.min.x + .064;
-          head.y = bounds.max.y - .074;
-          mesh.material.userData.deskHead = head.applyMatrix4(mesh.matrixWorld);
+          // Track the real bulb in floor-local Blender coordinates, even
+          // when the shade, arm and base share the same finish.
+          const [x,y,z] = node.userData.task_lens;
+          mesh.material.userData.deskHead = new api.Vector3(x,z,-y).applyMatrix4(node.matrixWorld);
         }
         for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
           if (!material.isMeshStandardMaterial) continue;

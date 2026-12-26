@@ -133,9 +133,16 @@
     }
     window.addEventListener('housefloor',index);
     window.addEventListener('housevisibility',contents);
+    const indexed=new WeakSet();
     function index(){
-      if(units.size || !api.models[1])return;
-      for(const node of api.models[1].children){
+      for(const root of [api.models[1],api.models[2]]){
+        if(!root || indexed.has(root))continue;
+        indexed.add(root);
+        indexModel(root);
+      }
+    }
+    function indexModel(root){
+      for(const node of root.children){
         const {cabinet_motion:m,cabinet_group,boiler_hinge:h}=node.userData;
         if(!m && !h)continue;
         const id=h?'boiler':cabinet_group || node.name;
@@ -148,7 +155,7 @@
           delta,
           axis:h?new api.Vector3(0,1,0):new api.Vector3(m[3],m[4],m[5])});
       }
-      registerContents(api.models[1]);
+      registerContents(root);
       contents();
     }
     function pose(unit,value){
@@ -189,6 +196,8 @@
     }
     // Adjacent drawers opening across the same internal corner must clear first.
     const corners=[
+      ['LIB_F74_Suite0','LIB_F74_Suite1'],['LIB_F74_Suite2','LIB_F74_Suite3'],
+      ['LIB_F74_Junior0','LIB_F74_Junior1'],['LIB_F74_West','LIB_F74_Closet'],
       ['LIB_F69_Pan','LIB_F69_Bar1'],['LIB_F69_MW','boiler'],['Pantry0','Pantry1'],['LIB_F69_Oven','LIB_F69_Waste'],
       ...['Oven','Waste'].flatMap(id=>['Drainer','Bowls'].map(other=>['LIB_F69_'+id,'LIB_F69_'+other]))
     ];
