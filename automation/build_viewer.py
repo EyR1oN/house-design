@@ -75,8 +75,9 @@ def reachable_node_indices(document):
 
 def lighting_script(site=None):
     folder = ROOT / 'House_Browser_Viewer'
-    script = (folder / 'lighting.js').read_text(encoding='utf-8')
-    for name, marker in [('lighting', '__LIGHT_VOLUME__'), ('circuits', '__CIRCUIT_VOLUME__')]:
+    script = (folder / 'lighting.js').read_text(encoding='utf-8') + '\n' + (folder / 'occlusion.js').read_text(encoding='utf-8')
+    for name, marker in [('lighting', '__LIGHT_VOLUME__'), ('circuits', '__CIRCUIT_VOLUME__'),
+                         ('contacts', '__FLOOR_CONTACTS__')]:
         payload = read_asset(folder / (name + '.bin.gz'))
         if site is None:
             url = 'data:application/octet-stream;base64,' + base64.b64encode(payload).decode('ascii')

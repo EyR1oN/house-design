@@ -51,6 +51,15 @@ def verify(root):
     for index in range(4):
         plane = raw[28 + index * count:28 + (index + 1) * count]
         assert max(plane) > min(plane), f'Empty lighting channel {index}'
+    floor = re.search(r"fetch\('(contacts-([0-9a-f]{12})\.bin)'\)", page)
+    assert floor and '__FLOOR_CONTACTS__' not in page
+    packed = (root / floor[1]).read_bytes()
+    assert hashlib.sha256(packed).hexdigest()[:12] == floor[2]
+    data = gzip.decompress(packed)
+    assert struct.unpack_from('<2I', data) == (w*4, d*4)
+    assert len(data) == 8 + 64*w*d
+    planes = [data[8+i::4] for i in range(4)]
+    assert len(set(planes)) == 4 and all(min(p) < max(p) for p in planes)
     assert 'window.HOUSE_CIRCUITS' in page and '__DEVICES__' not in page
     maps = re.search(r"fetch\('(circuits-([0-9a-f]{12})\.bin)'\)", page)
     assert maps and '__CIRCUIT_VOLUME__' not in page
