@@ -58,6 +58,7 @@
     if (open) $('settings').scrollTop = 0;
     $(open ? 'dismiss' : 'settings-toggle').focus({preventScroll:true});
   }
+  window.addEventListener('wiretoggle',()=>sheet(false));
   $('veil').onclick = $('dismiss').onclick = () => sheet(false);
   $('settings-toggle').onclick = () => sheet(true);
   $('fold').onclick = () => body.classList.add('folded');
@@ -155,8 +156,8 @@
   });
   function tips() {
     $('tips').textContent = body.classList.contains('walk-mode')
-      ? body.classList.contains('looking') ? 'WASD · рух　 Q / E · поворот　 Esc · курсор' : 'Оберіть предмет　 F · огляд'
-      : 'Клік · вибрати　 Перетягування · обертати　 Коліщатко · масштаб';
+      ? body.classList.contains('looking') ? 'WASD · рух　 R · розміри й траса　 Пробіл · дія　 Esc · курсор　 H · клавіші' : 'Оберіть предмет　 F · огляд　 H · клавіші'
+      : 'Клік · вибрати　 Перетягування · обертати　 Коліщатко · масштаб　 H · клавіші';
   }
   new MutationObserver(tips).observe(body,{attributes:true,attributeFilter:['class']});
   tips();

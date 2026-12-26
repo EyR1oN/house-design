@@ -142,7 +142,7 @@ def schedule():
             raise ValueError('No wall for ' + o['id'])
 
     for p in read('electrical_points'):
-        if p['type'] not in {'SOCKET', 'SWITCH', 'PANEL', 'HOB_CONNECTION'}:
+        if p['type'] not in {'SOCKET', 'SWITCH', 'PANEL', 'HOB_CONNECTION', 'FAN_POINT'}:
             continue
         u, depth = mm(p['x_m']), mm(p['y_m'])
         if p['face'] in 'EW':
@@ -179,6 +179,8 @@ def add_dimensions(template):
     js += '\n' + (viewer / 'circuits.js').read_text(encoding='utf8').replace('__DEVICES__', catalogue())
     js = js.replace('/*__MEASURE_SCENE__*/', (viewer / 'measure_scene.js').read_text(encoding='utf8'))
     js = js.replace('__LIGHT_POINTS__', json.dumps(light_points(), separators=(',', ':')))
+    css += '\n' + (viewer / 'wiring.css').read_text(encoding='utf8')
+    js += '\n' + (viewer / 'wiring.js').read_text(encoding='utf8')
     js += '\n' + (viewer / 'object_menu.js').read_text(encoding='utf8')
     data = json.dumps(schedule(), ensure_ascii=False, separators=(',', ':'))
     if template.count('__DIMENSIONS__') != 1:

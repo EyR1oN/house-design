@@ -11,8 +11,8 @@
   },
   {
     "path": "House_Library_Design.blend",
-    "bytes": 383690253,
-    "sha256": "d17087e46615cae7171476d268b92dadac7e6ebdf238f8f1d19f386e62816b78"
+    "bytes": 383682372,
+    "sha256": "4b67bfb44fecb3230f26e80d2f0f2d6bd84fc6d1e172b8551c1fc1231134c8d7"
   },
   {
     "path": "Open_Library_Design.ps1",
@@ -746,8 +746,8 @@
   },
   {
     "path": "data/electrical_points.json",
-    "bytes": 35378,
-    "sha256": "8406cbbf7e403ed24c0f5efcf1d6527afb75b57f98b1a25969831bd12b7e7ef7"
+    "bytes": 34989,
+    "sha256": "7bf6841611a25050636a056c645575382200971fe613ed81a5859c14ceb433c8"
   },
   {
     "path": "data/extracted_walls.json",
@@ -791,8 +791,8 @@
   },
   {
     "path": "data/placements.json",
-    "bytes": 160582,
-    "sha256": "5455cd80f591403d510b6b09e996e4e44f122c71ac20cc70827314299bf9d681"
+    "bytes": 160295,
+    "sha256": "74ebb3e6d5c9197f4a5eeab0c7144e39250f5a9327fa30766751773a0b9e5dfb"
   },
   {
     "path": "data/plumbing_fixture_points.json",
@@ -1206,13 +1206,13 @@
   },
   {
     "path": "exports/Electrical_Points_Floor_1.svg",
-    "bytes": 25336,
-    "sha256": "03cde13b12339aeea9becacc769cf4f0aee91dce6d81a20d9819e30979241ce8"
+    "bytes": 25175,
+    "sha256": "ad0daeff042f8bb1ca7770e57747f19fac51b40055af8225fbdbdcb1a5d66cd4"
   },
   {
     "path": "exports/Electrical_Points_Floor_2.svg",
-    "bytes": 29380,
-    "sha256": "d16b0ae2c9f9ce1058a5c1d059dc8adb8583d51d2cce36a43a56cbff77d578a0"
+    "bytes": 29336,
+    "sha256": "5ba3e7758c6cc404afc0e02130b9f6d7ca56cf5565d37445e54fa38d4937b4c8"
   },
   {
     "path": "exports/revision10_replacements.glb",

@@ -4,19 +4,27 @@
   const api = window.VIEWER_TEST;
   const $ = id => document.getElementById(id);
   const canvas = api.renderer.domElement;
-  const defaults = () => ({floor:120, wall:5, ceiling:60, mark:1000});
-  const key = 'house.dimensions.1';
+  // Build-up from the top of the concrete to the finished floor, in mm.
+  const defaults = floor => ({floor, wall:5, ceiling:60, mark:1000});
+  const key = 'house.dimensions.2';
   const limits = {floor:500, wall:50, ceiling:500, mark:2000};
-  const params = {1:defaults(), 2:defaults()};
+  const params = {1:defaults(140), 2:defaults(85)};
   const valid = p => p && Object.entries(limits).every(([k,max]) =>
     Number.isInteger(p[k]) && p[k] >= (k === 'mark' ? 100 : 0) && p[k] <= max);
 
   try {
-    const saved = JSON.parse(localStorage.getItem(key));
-    for (const n of [1,2]) if (valid(saved?.[n])) params[n] = saved[n];
+    const stored = localStorage.getItem(key);
+    const saved = JSON.parse(stored ?? localStorage.getItem('house.dimensions.1'));
+    // The old form saved both floors even when only one was edited.
+    const example = defaults(120);
+    for (const n of [1,2]) {
+      if (!valid(saved?.[n])) continue;
+      if (stored === null && Object.keys(example).every(k => saved[n][k] === example[k])) continue;
+      params[n] = saved[n];
+    }
   } catch { /* Storage disabled. Retain model defaults. */ }
   let wall = walls[0];
-  const symbols = {SCONCE:'Бра', SOCKET:'Розетка', SWITCH:'Вимикач', PANEL:'Щиток', HOB_CONNECTION:'Плита',
+  const symbols = {FAN_POINT:'Вентиляція',SCONCE:'Бра', SOCKET:'Розетка', SWITCH:'Вимикач', PANEL:'Щиток', HOB_CONNECTION:'Плита',
     DOOR:'Двері', GLAZED_DOOR:'Скляні двері', WINDOW:'Вікно'};
   const reverse = w => 'NW'.includes(w.face);
   const number = n => (n > 0 ? '+' : n === 0 ? '±' : '−') + (Math.abs(n)/1000).toFixed(3).replace('.',',');
@@ -143,6 +151,7 @@
     return true;
   }
   window.HOUSE_DIMENSIONS={render,fixture,clear,measure,tape,params,save,
+    walls,
     setSnap(value){snap=value;},
     pick(event,ruler=false) {
       mode=ruler?'tape':'auto';

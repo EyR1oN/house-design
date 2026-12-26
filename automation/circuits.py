@@ -6,17 +6,16 @@ from pathlib import Path
 # Each tuple is one key as seen from the room, left to right.
 SWITCHES = {
     3: ('Передпокій', (51,), (103,)),
-    4: ('Вхід на кухню', (52,), (54,)),
-    19: ('Біля входу на кухню', (54,), ('Living_LED',)),
+    4: ('Вхід на кухню', (54,), (52,)),
     20: ('Комора', (59,)),
     24: ('Пральня', (58,)),
     25: ('Вхід у душову', (57,), (70,)),
-    27: ('Вхід у спальню', (60,), ('Bedroom_LED',)),
+    27: ('Вхід у спальню', (60,)),
     30: ('Ліва тумба', (61,), (60,)),
     31: ('Права тумба', (62,), (60,)),
     37: ('Кабінет', (63,), (153,)),
     45: ('Вхід у ванну', (66,), (71,)),
-    47: ('Гардеробна', (68, 114)),
+    47: ('Гардеробна', (68,)),
     50: ('Вгорі сходів', (97, 96), (69,)),
     83: ('Дитяча', (113,)),
     92: ('Біля телевізора', (52,), (54,)),
@@ -71,4 +70,9 @@ def catalogue():
         else:
             row['name'] = PURPOSE[n]
         rows.append(row)
+    by_id = {p['id']: p for p in rows}
+    for p in rows:
+        for key in p.get('keys', []):
+            if any(by_id[i]['kind'] not in ('LIGHT_POINT', 'FAN_POINT') or i == 'L2_114' for i in key):
+                raise ValueError('Check controller ' + p['id'])
     return json.dumps(rows, ensure_ascii=False, separators=(',', ':'))

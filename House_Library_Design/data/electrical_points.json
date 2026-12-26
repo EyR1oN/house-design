@@ -36,10 +36,12 @@
     "y_m": 4.2,
     "height_aff_m": 0.9,
     "face": "W",
-    "purpose": "Kitchen and living ceiling lights, keys 1 and 2",
-    "proposed_group": "KITCHEN_CEILING + LIVING_CEILING",
+    "purpose": "Living and kitchen ceiling lights, left and right",
+    "proposed_group": "LIVING_CEILING + KITCHEN_CEILING",
     "modules": 2,
-    "status": "PROPOSED_NOT_AS_BUILT"
+    "status": "PROPOSED_NOT_AS_BUILT",
+    "control_pair_with": "E1_092_SWITCH",
+    "control_type": "PROPOSED_MULTI_WAY_SECOND_LOCATION"
   },
   {
     "id": "E1_007_SOCKET",
@@ -158,22 +160,6 @@
     "status": "PROPOSED_NOT_AS_BUILT"
   },
   {
-    "id": "E1_019_SWITCH",
-    "room": "Living",
-    "level": 1,
-    "type": "SWITCH",
-    "x_m": 7.8245,
-    "y_m": 4.38,
-    "height_aff_m": 0.9,
-    "face": "W",
-    "purpose": "Living ceiling and LED strips",
-    "proposed_group": "LIVING_CEILING + LIVING_LED",
-    "modules": 2,
-    "status": "PROPOSED_NOT_AS_BUILT",
-    "control_pair_with": "E1_092_SWITCH",
-    "control_type": "PROPOSED_MULTI_WAY_SECOND_LOCATION"
-  },
-  {
     "id": "E1_020_SWITCH",
     "room": "Stair_storage",
     "level": 1,
@@ -283,9 +269,9 @@
     "y_m": 8.525365829467773,
     "height_aff_m": 0.9,
     "face": "N",
-    "purpose": "Bedroom ceiling light and LED strip dimmer; ceiling control shared with both bedsides",
-    "proposed_group": "BEDROOM_CEILING + BEDROOM_LED",
-    "modules": 2,
+    "purpose": "Bedroom ceiling light shared with both bedsides",
+    "proposed_group": "BEDROOM_CEILING",
+    "modules": 1,
     "status": "PROPOSED_NOT_AS_BUILT",
     "ceiling_controls": [
       "E2_030_SWITCH",
@@ -823,7 +809,7 @@
     "proposed_group": "KITCHEN_CEILING + LIVING_CEILING",
     "modules": 2,
     "status": "PROPOSED_NOT_AS_BUILT",
-    "control_pair_with": "E1_019_SWITCH",
+    "control_pair_with": "E1_004_SWITCH",
     "control_type": "PROPOSED_MULTI_WAY_SECOND_LOCATION"
   },
   {
@@ -1050,8 +1036,8 @@
     "x_m": 6.045,
     "y_m": 5.665,
     "height_aff_m": 2.59,
-    "purpose": "Shelf LED supply with ceiling light",
-    "proposed_group": "WARDROBE_LIGHT",
+    "purpose": "Shelf LED supply, remote only",
+    "proposed_group": "WARDROBE_LED",
     "face": "CEILING_OR_FIXTURE",
     "modules": 1,
     "status": "PROPOSED_NOT_AS_BUILT"
