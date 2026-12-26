@@ -201,136 +201,6 @@
     ]
   },
   {
-    "label": "Bedroom_Wardrobe_9.205",
-    "role": "wardrobe",
-    "group": "Bedroom",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/e5ed3e5f-f06c-4bf5-ae4c-28b65c00d65d/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        8.479999542236328,
-        9.930000305175781
-      ],
-      [
-        7.510000705718994,
-        8.020401000976562
-      ],
-      [
-        3.200000047683716,
-        5.875
-      ]
-    ],
-    "scale": [
-      0.7178217042323424,
-      0.9354827845642607,
-      1.1630433818117736
-    ],
-    "objects": [
-      "LIB_Bedroom_Wardrobe_9.205_Modern Wardrobe_PREPARED"
-    ]
-  },
-  {
-    "label": "Bedroom_Wardrobe_10.655",
-    "role": "wardrobe",
-    "group": "Bedroom",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/e5ed3e5f-f06c-4bf5-ae4c-28b65c00d65d/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        9.929999351501465,
-        11.380000114440918
-      ],
-      [
-        7.510000705718994,
-        8.020401000976562
-      ],
-      [
-        3.200000047683716,
-        5.875
-      ]
-    ],
-    "scale": [
-      0.7178217042323424,
-      0.9354827845642607,
-      1.1630433818117736
-    ],
-    "objects": [
-      "LIB_Bedroom_Wardrobe_10.655_Modern Wardrobe_PREPARED"
-    ]
-  },
-  {
-    "label": "Bedroom_Nightstand_8.78",
-    "role": "bedside_table",
-    "group": "Bedroom",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/c124e7cf-442b-4c3e-9fa5-bf2cb54ef9e2/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        10.869999885559082,
-        11.229999542236328
-      ],
-      [
-        8.604999542236328,
-        8.954999923706055
-      ],
-      [
-        3.200000047683716,
-        3.680000066757202
-      ]
-    ],
-    "scale": [
-      1.0080485121231488,
-      0.7399316945971707,
-      0.8638458309658124
-    ],
-    "objects": [
-      "LIB_Bedroom_Nightstand_8.78_Sm_Right_PREPARED",
-      "LIB_Bedroom_Nightstand_8.78_SM_Lower_PREPARED",
-      "LIB_Bedroom_Nightstand_8.78_SM_Left_PREPARED",
-      "LIB_Bedroom_Nightstand_8.78_SM_Front_PREPARED",
-      "LIB_Bedroom_Nightstand_8.78_SM_Base_PREPARED",
-      "LIB_Bedroom_Nightstand_8.78_SM_Back_PREPARED"
-    ]
-  },
-  {
-    "label": "Bedroom_Nightstand_11.32",
-    "role": "bedside_table",
-    "group": "Bedroom",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/c124e7cf-442b-4c3e-9fa5-bf2cb54ef9e2/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        10.869999885559082,
-        11.229999542236328
-      ],
-      [
-        11.144999504089355,
-        11.494999885559082
-      ],
-      [
-        3.200000047683716,
-        3.680000066757202
-      ]
-    ],
-    "scale": [
-      1.0080485121231488,
-      0.7399316945971707,
-      0.8638458309658124
-    ],
-    "objects": [
-      "LIB_Bedroom_Nightstand_11.32_Sm_Right_PREPARED",
-      "LIB_Bedroom_Nightstand_11.32_SM_Lower_PREPARED",
-      "LIB_Bedroom_Nightstand_11.32_SM_Left_PREPARED",
-      "LIB_Bedroom_Nightstand_11.32_SM_Front_PREPARED",
-      "LIB_Bedroom_Nightstand_11.32_SM_Base_PREPARED",
-      "LIB_Bedroom_Nightstand_11.32_SM_Back_PREPARED"
-    ]
-  },
-  {
     "label": "Bedroom_TV",
     "role": "television",
     "group": "Bedroom",
@@ -388,42 +258,6 @@
     ],
     "objects": [
       "LIB_Bedroom_Rug_Tapis 7.001_PREPARED"
-    ]
-  },
-  {
-    "label": "Bedroom_Art",
-    "role": "wall_art",
-    "group": "Bedroom",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/41236cc9-007d-4750-90f3-e4563842ae27/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        11.34749984741211,
-        11.372499465942383
-      ],
-      [
-        9.475000381469727,
-        10.725000381469727
-      ],
-      [
-        4.699999809265137,
-        5.439999580383301
-      ]
-    ],
-    "scale": [
-      0.9827382907797345,
-      1.7573740884963525,
-      0.7047618567538132
-    ],
-    "objects": [
-      "LIB_Bedroom_Art_Image_PREPARED",
-      "LIB_Bedroom_Art_Glass_PREPARED",
-      "LIB_Bedroom_Art_Cube_PREPARED",
-      "LIB_Bedroom_Art_Cube.003_PREPARED",
-      "LIB_Bedroom_Art_Cube.002_PREPARED",
-      "LIB_Bedroom_Art_Cube.001_PREPARED",
-      "LIB_Bedroom_Art_Back Board_PREPARED"
     ]
   },
   {
@@ -819,16 +653,16 @@
     "license": "royalty_free",
     "bounds": [
       [
-        8.477485656738281,
-        8.586515426635742
+        8.488,
+        8.62
       ],
       [
-        0.4099869132041931,
-        0.8100135326385498
+        0.45,
+        0.85
       ],
       [
-        4.000999927520752,
-        4.47623348236084
+        4.001,
+        4.3902
       ]
     ],
     "scale": [
@@ -837,34 +671,7 @@
       0.65
     ],
     "objects": [
-      "LIB_Office_Task_Lamp_1_vise_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_upper_pin_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_upper_pin.004_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_upper_pin.003_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_upper_pin.002_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_upper_pin.001_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_upper_arm_stopper_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_upper_arm_stopper.001_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_upper_arm_spring_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_upper_arm_plate_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_upper_arm_bar_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_upper_arm_bar.001_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_shade_holder_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_pivot_hook_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_pivot_bar_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_lower_pin.004_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_lower_pin.003_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_lower_arm_stopper_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_lower_arm_spring_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_lower_arm_plate_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_lower_arm_bar.002_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_lower_arm_bar.001_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_knob_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_clamp_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_cable_mount_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_cable_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_bulb_mount_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_1_bulb_low.004_PREPARED"
+      "LIB_Office_Task_Lamp_1"
     ]
   },
   {
@@ -876,16 +683,16 @@
     "license": "royalty_free",
     "bounds": [
       [
-        10.789986610412598,
-        11.19001293182373
+        10.755,
+        11.155
       ],
       [
-        4.100484848022461,
-        4.209514617919922
+        4.107,
+        4.239
       ],
       [
-        4.000999927520752,
-        4.47623348236084
+        4.001,
+        4.3902
       ]
     ],
     "scale": [
@@ -894,34 +701,7 @@
       0.65
     ],
     "objects": [
-      "LIB_Office_Task_Lamp_2_vise_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_upper_pin_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_upper_pin.004_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_upper_pin.003_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_upper_pin.002_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_upper_pin.001_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_upper_arm_stopper_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_upper_arm_stopper.001_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_upper_arm_spring_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_upper_arm_plate_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_upper_arm_bar_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_upper_arm_bar.001_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_shade_holder_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_pivot_hook_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_pivot_bar_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_lower_pin.004_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_lower_pin.003_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_lower_arm_stopper_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_lower_arm_spring_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_lower_arm_plate_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_lower_arm_bar.002_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_lower_arm_bar.001_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_knob_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_clamp_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_cable_mount_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_cable_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_bulb_mount_low.004_PREPARED",
-      "LIB_Office_Task_Lamp_2_bulb_low.004_PREPARED"
+      "LIB_Office_Task_Lamp_2"
     ]
   },
   {
@@ -1026,161 +806,6 @@
       "LIB_Office_3D_Printer_Bolt.002_PREPARED",
       "LIB_Office_3D_Printer_Bolt.001_PREPARED",
       "LIB_Office_3D_Printer_220v cable_PREPARED"
-    ]
-  },
-  {
-    "label": "Closet_West_4.768333",
-    "role": "open_wardrobe",
-    "group": "Wardrobe",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/910bb738-d3b6-4e60-8f80-9b4c6468a8a8/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        5.489999771118164,
-        6.039999961853027
-      ],
-      [
-        4.319999694824219,
-        5.2166666984558105
-      ],
-      [
-        3.200000047683716,
-        5.875
-      ]
-    ],
-    "scale": [
-      1.0999994754793763,
-      0.9962964951131815,
-      1.5373562080870615
-    ],
-    "objects": [
-      "LIB_Closet_West_4.768333_ClosetDoor_PREPARED",
-      "LIB_Closet_West_4.768333_Closet open cabinets Nordic W&N_PREPAR"
-    ]
-  },
-  {
-    "label": "Closet_West_5.665",
-    "role": "open_wardrobe",
-    "group": "Wardrobe",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/910bb738-d3b6-4e60-8f80-9b4c6468a8a8/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        5.489999771118164,
-        6.039999961853027
-      ],
-      [
-        5.2166666984558105,
-        6.113333702087402
-      ],
-      [
-        3.200000047683716,
-        5.875
-      ]
-    ],
-    "scale": [
-      1.0999994754793763,
-      0.9962964951131815,
-      1.5373562080870615
-    ],
-    "objects": [
-      "LIB_Closet_West_5.665_ClosetDoor_PREPARED",
-      "LIB_Closet_West_5.665_Closet open cabinets Nordic W&N_PREPARED"
-    ]
-  },
-  {
-    "label": "Closet_West_6.561667",
-    "role": "open_wardrobe",
-    "group": "Wardrobe",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/910bb738-d3b6-4e60-8f80-9b4c6468a8a8/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        5.489999771118164,
-        6.039999961853027
-      ],
-      [
-        6.113333702087402,
-        7.010000705718994
-      ],
-      [
-        3.200000047683716,
-        5.875
-      ]
-    ],
-    "scale": [
-      1.0999994754793763,
-      0.9962964951131815,
-      1.5373562080870615
-    ],
-    "objects": [
-      "LIB_Closet_West_6.561667_ClosetDoor_PREPARED",
-      "LIB_Closet_West_6.561667_Closet open cabinets Nordic W&N_PREPAR"
-    ]
-  },
-  {
-    "label": "Closet_North",
-    "role": "open_wardrobe",
-    "group": "Wardrobe",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/910bb738-d3b6-4e60-8f80-9b4c6468a8a8/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        6.039999961853027,
-        6.909999847412109
-      ],
-      [
-        6.460000038146973,
-        7.010000228881836
-      ],
-      [
-        3.200000047683716,
-        5.875
-      ]
-    ],
-    "scale": [
-      0.9666665642349916,
-      1.0999996066094853,
-      1.5373562080870615
-    ],
-    "objects": [
-      "LIB_Closet_North_ClosetDoor_PREPARED",
-      "LIB_Closet_North_Closet open cabinets Nordic W&N_PREPARED"
-    ]
-  },
-  {
-    "label": "Closet_South",
-    "role": "open_wardrobe",
-    "group": "Wardrobe",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/910bb738-d3b6-4e60-8f80-9b4c6468a8a8/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        6.039999961853027,
-        6.909999847412109
-      ],
-      [
-        4.319999694824219,
-        4.869999885559082
-      ],
-      [
-        3.200000047683716,
-        5.875
-      ]
-    ],
-    "scale": [
-      0.9666665002152058,
-      1.0999994754793763,
-      1.5373562080870615
-    ],
-    "objects": [
-      "LIB_Closet_South_ClosetDoor_PREPARED",
-      "LIB_Closet_South_Closet open cabinets Nordic W&N_PREPARED"
     ]
   },
   {
@@ -1362,50 +987,6 @@
     ]
   },
   {
-    "label": "Upper_Bath_Tub",
-    "role": "bathtub",
-    "group": "Upper_Bath",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/395ae88d-796d-4720-a963-8960c20f43f1/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        10.580000877380371,
-        11.360000610351562
-      ],
-      [
-        5.574999809265137,
-        7.275000095367432
-      ],
-      [
-        3.2,
-        4.03072
-      ]
-    ],
-    "scale": [
-      0.8860896630433054,
-      1.0631452724585704,
-      0.9998623756798324
-    ],
-    "objects": [
-      "LIB_Upper_Bath_Tub_WineGlass_PREPARED",
-      "LIB_Upper_Bath_Tub_Vidro_PREPARED",
-      "LIB_Upper_Bath_Tub_Vidro.001_PREPARED",
-      "LIB_Upper_Bath_Tub_Tub Faucet _PREPARED",
-      "LIB_Upper_Bath_Tub_Toalha_PREPARED",
-      "LIB_Upper_Bath_Tub_Tampa_pote_PREPARED",
-      "LIB_Upper_Bath_Tub_Sabonete_PREPARED",
-      "LIB_Upper_Bath_Tub_Pote_PREPARED",
-      "LIB_Upper_Bath_Tub_Pote.001_PREPARED",
-      "LIB_Upper_Bath_Tub_Porta_sabonete_PREPARED",
-      "LIB_Upper_Bath_Tub_Plane_PREPARED",
-      "LIB_Upper_Bath_Tub_Cylinder_PREPARED",
-      "LIB_Upper_Bath_Tub_Cube.020_PREPARED",
-      "LIB_Upper_Bath_Tub_Circle.003_PREPARED",
-      "LIB_Upper_Bath_Tub_Bathtub + set_PREPARED"
-    ]
-  },
-  {
     "label": "Upper_Bath_Vanity",
     "role": "bathroom_basin",
     "group": "Upper_Bath",
@@ -1422,7 +1003,7 @@
         6.025000095367432
       ],
       [
-        3.5399999618530273,
+        3.898,
         4.099999904632568
       ]
     ],
@@ -1893,76 +1474,6 @@
     ],
     "objects": [
       "LIB_Curtain_Bedroom_10.31_Plane02_PREPARED"
-    ]
-  },
-  {
-    "label": "Office_Printer_Sideboard",
-    "role": "printer_sideboard",
-    "group": "Office",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/f96683ba-bfd0-473c-b3df-7461201594b3/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        10.800000190734863,
-        11.380000114440918
-      ],
-      [
-        2.6399998664855957,
-        4.019999980926514
-      ],
-      [
-        3.200000047683716,
-        4.074999809265137
-      ]
-    ],
-    "scale": [
-      1.1710248155393643,
-      1.064313328276986,
-      1.1187515877927925
-    ],
-    "objects": [
-      "LIB_Office_Printer_Sideboard_walnutparts_PREPARED",
-      "LIB_Office_Printer_Sideboard_rightwing_PREPARED",
-      "LIB_Office_Printer_Sideboard_middlewing_PREPARED",
-      "LIB_Office_Printer_Sideboard_legs_PREPARED",
-      "LIB_Office_Printer_Sideboard_leftwing_PREPARED",
-      "LIB_Office_Printer_Sideboard_caps_PREPARED"
-    ]
-  },
-  {
-    "label": "Office_Weight_Cabinet",
-    "role": "printer_sideboard",
-    "group": "Office",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/f96683ba-bfd0-473c-b3df-7461201594b3/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        8.5,
-        8.860000610351562
-      ],
-      [
-        2.7899997234344482,
-        3.9499998092651367
-      ],
-      [
-        3.200000047683716,
-        3.9000000953674316
-      ]
-    ],
-    "scale": [
-      0.7268429889554675,
-      0.8946401889864521,
-      0.8950012702342338
-    ],
-    "objects": [
-      "LIB_Office_Weight_Cabinet_walnutparts_PREPARED",
-      "LIB_Office_Weight_Cabinet_rightwing_PREPARED",
-      "LIB_Office_Weight_Cabinet_middlewing_PREPARED",
-      "LIB_Office_Weight_Cabinet_legs_PREPARED",
-      "LIB_Office_Weight_Cabinet_leftwing_PREPARED",
-      "LIB_Office_Weight_Cabinet_caps_PREPARED"
     ]
   },
   {
@@ -2961,208 +2472,6 @@
     ]
   },
   {
-    "label": "Door_L2_REAR_BEDROOM_DOOR",
-    "role": "hinged_door",
-    "group": "Upper_Hall",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/5b017692-720c-4d46-942a-3e69bb30d817/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        6.699188232421875,
-        7.639999866485596
-      ],
-      [
-        8.41594409942627,
-        9.30183219909668
-      ],
-      [
-        3.2060000896453857,
-        5.300000190734863
-      ]
-    ],
-    "scale": [
-      1.0325713590537002,
-      1.0007832906856433,
-      1.0156161870268794
-    ],
-    "objects": [
-      "LIB_Door_L2_REAR_BEDROOM_DOOR_Latch_PREPARED",
-      "LIB_Door_L2_REAR_BEDROOM_DOOR_Latch.001_PREPARED",
-      "LIB_Door_L2_REAR_BEDROOM_DOOR_Hinge Pin.002_PREPARED",
-      "LIB_Door_L2_REAR_BEDROOM_DOOR_Hinge Door Side.002_PREPARED",
-      "LIB_Door_L2_REAR_BEDROOM_DOOR_Handle_PREPARED",
-      "LIB_Door_L2_REAR_BEDROOM_DOOR_Handle Base_PREPARED",
-      "LIB_Door_L2_REAR_BEDROOM_DOOR_Door.001_PREPARED",
-      "LIB_Door_L2_REAR_BEDROOM_DOOR_Door Frame_PREPARED",
-      "LIB_Door_L2_REAR_BEDROOM_DOOR_Cube_PREPARED"
-    ]
-  },
-  {
-    "label": "Door_L2_BATHROOM_DOOR",
-    "role": "hinged_door",
-    "group": "Upper_Hall",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/5b017692-720c-4d46-942a-3e69bb30d817/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        8.317499160766602,
-        9.075459480285645
-      ],
-      [
-        5.691861152648926,
-        6.440000057220459
-      ],
-      [
-        3.2060000896453857,
-        5.300000190734863
-      ]
-    ],
-    "scale": [
-      1.0007829062664853,
-      0.8037994379478037,
-      1.0156161870268794
-    ],
-    "objects": [
-      "LIB_Door_L2_BATHROOM_DOOR_Latch_PREPARED",
-      "LIB_Door_L2_BATHROOM_DOOR_Latch.001_PREPARED",
-      "LIB_Door_L2_BATHROOM_DOOR_Hinge Pin.002_PREPARED",
-      "LIB_Door_L2_BATHROOM_DOOR_Hinge Door Side.002_PREPARED",
-      "LIB_Door_L2_BATHROOM_DOOR_Handle_PREPARED",
-      "LIB_Door_L2_BATHROOM_DOOR_Handle Base_PREPARED",
-      "LIB_Door_L2_BATHROOM_DOOR_Door.001_PREPARED",
-      "LIB_Door_L2_BATHROOM_DOOR_Door Frame_PREPARED",
-      "LIB_Door_L2_BATHROOM_DOOR_Cube_PREPARED"
-    ]
-  },
-  {
-    "label": "Door_L2_WARDROBE_DOOR",
-    "role": "hinged_door",
-    "group": "Upper_Hall",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/5b017692-720c-4d46-942a-3e69bb30d817/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        6.887499809265137,
-        7.644891738891602
-      ],
-      [
-        5.152440547943115,
-        5.900000095367432
-      ],
-      [
-        3.2060000896453857,
-        5.300000190734863
-      ]
-    ],
-    "scale": [
-      1.0007829062664853,
-      0.8031110570417674,
-      1.0156161870268794
-    ],
-    "objects": [
-      "LIB_Door_L2_WARDROBE_DOOR_Latch_PREPARED",
-      "LIB_Door_L2_WARDROBE_DOOR_Latch.001_PREPARED",
-      "LIB_Door_L2_WARDROBE_DOOR_Hinge Pin.002_PREPARED",
-      "LIB_Door_L2_WARDROBE_DOOR_Hinge Door Side.002_PREPARED",
-      "LIB_Door_L2_WARDROBE_DOOR_Handle_PREPARED",
-      "LIB_Door_L2_WARDROBE_DOOR_Handle Base_PREPARED",
-      "LIB_Door_L2_WARDROBE_DOOR_Door.001_PREPARED",
-      "LIB_Door_L2_WARDROBE_DOOR_Door Frame_PREPARED",
-      "LIB_Door_L2_WARDROBE_DOOR_Cube_PREPARED"
-    ]
-  },
-  {
-    "label": "Door_L2_FRONT_BEDROOM_DOOR",
-    "role": "hinged_door",
-    "group": "Upper_Hall",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/5b017692-720c-4d46-942a-3e69bb30d817/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        7.309999942779541,
-        8.250812530517578
-      ],
-      [
-        3.3755178451538086,
-        4.261404514312744
-      ],
-      [
-        3.2060000896453857,
-        5.300000190734863
-      ]
-    ],
-    "scale": [
-      1.0325713590537022,
-      1.0007832906856433,
-      1.0156161870268794
-    ],
-    "objects": [
-      "LIB_Door_L2_FRONT_BEDROOM_DOOR_Latch_PREPARED",
-      "LIB_Door_L2_FRONT_BEDROOM_DOOR_Latch.001_PREPARED",
-      "LIB_Door_L2_FRONT_BEDROOM_DOOR_Hinge Pin.002_PREPARED",
-      "LIB_Door_L2_FRONT_BEDROOM_DOOR_Hinge Door Side.002_PREPARED",
-      "LIB_Door_L2_FRONT_BEDROOM_DOOR_Handle_PREPARED",
-      "LIB_Door_L2_FRONT_BEDROOM_DOOR_Handle Base_PREPARED",
-      "LIB_Door_L2_FRONT_BEDROOM_DOOR_Door.001_PREPARED",
-      "LIB_Door_L2_FRONT_BEDROOM_DOOR_Door Frame_PREPARED",
-      "LIB_Door_L2_FRONT_BEDROOM_DOOR_Cube_PREPARED"
-    ],
-    "door_hinge": [
-      8.17963695526123,
-      4.228674411773682,
-      3.200000047683716
-    ],
-    "door_open_angle_deg": 90
-  },
-  {
-    "label": "Door_L2_SIDE_BEDROOM_DOOR",
-    "role": "hinged_door",
-    "group": "Upper_Hall",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/5b017692-720c-4d46-942a-3e69bb30d817/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        8.378593444824219,
-        9.264481544494629
-      ],
-      [
-        4.300000190734863,
-        5.240811347961426
-      ],
-      [
-        3.2060000896453857,
-        5.300000190734863
-      ]
-    ],
-    "scale": [
-      1.0007829062664853,
-      1.0325713590537011,
-      1.0156161870268794
-    ],
-    "objects": [
-      "LIB_Door_L2_SIDE_BEDROOM_DOOR_Latch_PREPARED",
-      "LIB_Door_L2_SIDE_BEDROOM_DOOR_Latch.001_PREPARED",
-      "LIB_Door_L2_SIDE_BEDROOM_DOOR_Hinge Pin.002_PREPARED",
-      "LIB_Door_L2_SIDE_BEDROOM_DOOR_Hinge Door Side.002_PREPARED",
-      "LIB_Door_L2_SIDE_BEDROOM_DOOR_Handle_PREPARED",
-      "LIB_Door_L2_SIDE_BEDROOM_DOOR_Handle Base_PREPARED",
-      "LIB_Door_L2_SIDE_BEDROOM_DOOR_Door.001_PREPARED",
-      "LIB_Door_L2_SIDE_BEDROOM_DOOR_Door Frame_PREPARED",
-      "LIB_Door_L2_SIDE_BEDROOM_DOOR_Cube_PREPARED"
-    ],
-    "door_hinge": [
-      8.411324501037598,
-      5.169637203216553,
-      3.200000047683716
-    ],
-    "door_open_angle_deg": 90
-  },
-  {
     "label": "Bedroom_Makeup_Vanity",
     "role": "makeup_vanity",
     "group": "Bedroom",
@@ -3415,36 +2724,6 @@
     ]
   },
   {
-    "label": "Child_Wardrobe",
-    "role": "wardrobe",
-    "group": "Child_Room",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/e5ed3e5f-f06c-4bf5-ae4c-28b65c00d65d/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        5.549999713897705,
-        7.150000095367432
-      ],
-      [
-        3.5799996852874756,
-        4.159999847412109
-      ],
-      [
-        3.200000047683716,
-        5.875
-      ]
-    ],
-    "scale": [
-      0.9354829644322125,
-      0.603960330457557,
-      1.1630433818117736
-    ],
-    "objects": [
-      "LIB_Child_Wardrobe_Modern Wardrobe_PREPARED"
-    ]
-  },
-  {
     "label": "Child_Play_Rug",
     "role": "rug",
     "group": "Child_Room",
@@ -3570,42 +2849,6 @@
     ],
     "objects": [
       "LIB_Child_Pencil_Cup_Delphine Tumbler White_PREPARED"
-    ]
-  },
-  {
-    "label": "Child_Art",
-    "role": "wall_art",
-    "group": "Child_Room",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/41236cc9-007d-4750-90f3-e4563842ae27/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        5.498500347137451,
-        5.523500442504883
-      ],
-      [
-        1.0999996662139893,
-        1.999999761581421
-      ],
-      [
-        4.440000057220459,
-        5.059999942779541
-      ]
-    ],
-    "scale": [
-      0.9827374530331392,
-      1.2653093437173737,
-      0.5904761502531949
-    ],
-    "objects": [
-      "LIB_Child_Art_Image_PREPARED",
-      "LIB_Child_Art_Glass_PREPARED",
-      "LIB_Child_Art_Cube_PREPARED",
-      "LIB_Child_Art_Cube.003_PREPARED",
-      "LIB_Child_Art_Cube.002_PREPARED",
-      "LIB_Child_Art_Cube.001_PREPARED",
-      "LIB_Child_Art_Back Board_PREPARED"
     ]
   },
   {
@@ -4303,46 +3546,6 @@
     ],
     "license": "royalty_free",
     "source_url": "https://www.blenderkit.com/asset-gallery-detail/31efb392-2e16-4b9c-8046-8bf1f5f1f56c/"
-  },
-  {
-    "label": "Bedroom_Sliding_Facades",
-    "group": "Bedroom",
-    "level": 2,
-    "role": "sliding_fronts",
-    "bounds": [
-      [
-        8.480000495910645,
-        11.380000114440918
-      ],
-      [
-        8.019499778747559,
-        8.088500022888184
-      ],
-      [
-        3.2074999809265137,
-        5.866499900817871
-      ]
-    ],
-    "objects": [
-      "Wardrobe_Slider_0",
-      "Slider_Profile_0_0",
-      "Slider_Profile_0_1",
-      "Slider_Pull_0",
-      "Wardrobe_Slider_1",
-      "Slider_Profile_1_0",
-      "Slider_Profile_1_1",
-      "Slider_Pull_1",
-      "Wardrobe_Slider_2",
-      "Slider_Profile_2_0",
-      "Slider_Profile_2_1",
-      "Slider_Pull_2",
-      "Wardrobe_Slider_3",
-      "Slider_Profile_3_0",
-      "Slider_Profile_3_1",
-      "Slider_Pull_3",
-      "Slider_Track_0",
-      "Slider_Track_1"
-    ]
   },
   {
     "label": "Closet_LED",
@@ -5505,41 +4708,6 @@
     ]
   },
   {
-    "label": "Child_Nightstand",
-    "role": "bedside_table",
-    "group": "Child_Room",
-    "level": 2,
-    "source_url": "https://www.blenderkit.com/asset-gallery-detail/c124e7cf-442b-4c3e-9fa5-bf2cb54ef9e2/",
-    "license": "royalty_free",
-    "bounds": [
-      [
-        5.519999027252197,
-        5.879999160766602
-      ],
-      [
-        0.2500002086162567,
-        0.6000002026557922
-      ],
-      [
-        3.200000047683716,
-        3.680000066757202
-      ]
-    ],
-    "scale": [
-      0.7399317026138306,
-      1.0080485343933105,
-      0.8638458251953125
-    ],
-    "objects": [
-      "LIB_Child_Nightstand_0",
-      "LIB_Child_Nightstand_1",
-      "LIB_Child_Nightstand_2",
-      "LIB_Child_Nightstand_3",
-      "LIB_Child_Nightstand_4",
-      "LIB_Child_Nightstand_5"
-    ]
-  },
-  {
     "label": "Child_Task_Lamp",
     "role": "desk_lamp",
     "group": "Child_Room",
@@ -5548,16 +4716,16 @@
     "license": "royalty_free",
     "bounds": [
       [
-        5.734749794006348,
-        5.813251495361328
+        5.639,
+        5.749
       ],
       [
-        0.2809906005859375,
-        0.5690097808837891
+        0.297,
+        0.585
       ],
       [
-        3.680999994277954,
-        4.023168087005615
+        3.68,
+        3.9692
       ]
     ],
     "scale": [
@@ -5566,34 +4734,7 @@
       0.46799999475479126
     ],
     "objects": [
-      "LIB_Child_Task_Lamp_0",
-      "LIB_Child_Task_Lamp_1",
-      "LIB_Child_Task_Lamp_2",
-      "LIB_Child_Task_Lamp_3",
-      "LIB_Child_Task_Lamp_4",
-      "LIB_Child_Task_Lamp_5",
-      "LIB_Child_Task_Lamp_6",
-      "LIB_Child_Task_Lamp_7",
-      "LIB_Child_Task_Lamp_8",
-      "LIB_Child_Task_Lamp_9",
-      "LIB_Child_Task_Lamp_10",
-      "LIB_Child_Task_Lamp_11",
-      "LIB_Child_Task_Lamp_12",
-      "LIB_Child_Task_Lamp_13",
-      "LIB_Child_Task_Lamp_14",
-      "LIB_Child_Task_Lamp_15",
-      "LIB_Child_Task_Lamp_16",
-      "LIB_Child_Task_Lamp_17",
-      "LIB_Child_Task_Lamp_18",
-      "LIB_Child_Task_Lamp_19",
-      "LIB_Child_Task_Lamp_20",
-      "LIB_Child_Task_Lamp_21",
-      "LIB_Child_Task_Lamp_22",
-      "LIB_Child_Task_Lamp_23",
-      "LIB_Child_Task_Lamp_24",
-      "LIB_Child_Task_Lamp_25",
-      "LIB_Child_Task_Lamp_26",
-      "LIB_Child_Task_Lamp_27"
+      "LIB_Child_Task_Lamp"
     ]
   },
   {
@@ -8301,6 +7442,1776 @@
     ],
     "objects": [
       "LIB_F70_Ceramic"
+    ]
+  },
+  {
+    "label": "Door_L2_REAR_BEDROOM_DOOR_Frame",
+    "role": "interior",
+    "group": "Upper_Hall",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.734,
+        7.646
+      ],
+      [
+        8.391,
+        8.529
+      ],
+      [
+        3.2,
+        5.313
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Door_L2_REAR_BEDROOM_DOOR_Frame"
+    ]
+  },
+  {
+    "label": "Door_L2_REAR_BEDROOM_DOOR_Leaf",
+    "role": "hinged_door",
+    "group": "Upper_Hall",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.717,
+        6.868
+      ],
+      [
+        8.515,
+        9.35
+      ],
+      [
+        3.21,
+        5.274
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Door_L2_REAR_BEDROOM_DOOR_Leaf"
+    ]
+  },
+  {
+    "label": "Door_L2_FRONT_BEDROOM_DOOR_Frame",
+    "role": "interior",
+    "group": "Upper_Hall",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        7.304,
+        8.216
+      ],
+      [
+        4.171,
+        4.309
+      ],
+      [
+        3.2,
+        5.313
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Door_L2_FRONT_BEDROOM_DOOR_Frame"
+    ]
+  },
+  {
+    "label": "Door_L2_FRONT_BEDROOM_DOOR_Leaf",
+    "role": "hinged_door",
+    "group": "Upper_Hall",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.082,
+        8.233
+      ],
+      [
+        3.35,
+        4.185
+      ],
+      [
+        3.21,
+        5.274
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Door_L2_FRONT_BEDROOM_DOOR_Leaf"
+    ]
+  },
+  {
+    "label": "Door_L2_SIDE_BEDROOM_DOOR_Frame",
+    "role": "interior",
+    "group": "Upper_Hall",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.331,
+        8.469
+      ],
+      [
+        4.294,
+        5.206
+      ],
+      [
+        3.2,
+        5.313
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Door_L2_SIDE_BEDROOM_DOOR_Frame"
+    ]
+  },
+  {
+    "label": "Door_L2_SIDE_BEDROOM_DOOR_Leaf",
+    "role": "hinged_door",
+    "group": "Upper_Hall",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.455,
+        9.29
+      ],
+      [
+        5.072,
+        5.223
+      ],
+      [
+        3.21,
+        5.274
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Door_L2_SIDE_BEDROOM_DOOR_Leaf"
+    ]
+  },
+  {
+    "label": "Door_L2_BATHROOM_DOOR_Frame",
+    "role": "interior",
+    "group": "Upper_Hall",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.331,
+        8.469
+      ],
+      [
+        5.734,
+        6.446
+      ],
+      [
+        3.2,
+        5.313
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Door_L2_BATHROOM_DOOR_Frame"
+    ]
+  },
+  {
+    "label": "Door_L2_BATHROOM_DOOR_Leaf",
+    "role": "hinged_door",
+    "group": "Upper_Hall",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.455,
+        9.09
+      ],
+      [
+        5.717,
+        5.868
+      ],
+      [
+        3.21,
+        5.274
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Door_L2_BATHROOM_DOOR_Leaf"
+    ]
+  },
+  {
+    "label": "Door_L2_WARDROBE_DOOR_Frame",
+    "role": "interior",
+    "group": "Upper_Hall",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.901,
+        7.039
+      ],
+      [
+        5.194,
+        5.906
+      ],
+      [
+        3.2,
+        5.313
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Door_L2_WARDROBE_DOOR_Frame"
+    ]
+  },
+  {
+    "label": "Door_L2_WARDROBE_DOOR_Leaf",
+    "role": "hinged_door",
+    "group": "Upper_Hall",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        7.025,
+        7.66
+      ],
+      [
+        5.177,
+        5.328
+      ],
+      [
+        3.21,
+        5.274
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Door_L2_WARDROBE_DOOR_Leaf"
+    ]
+  },
+  {
+    "label": "F74_NightA",
+    "role": "interior",
+    "group": "Bedroom",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        11.024,
+        11.384
+      ],
+      [
+        8.625,
+        8.935
+      ],
+      [
+        3.2,
+        3.68
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_NightA"
+    ]
+  },
+  {
+    "label": "F74_NightABox",
+    "role": "moving_front",
+    "group": "Bedroom",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        11.0025,
+        11.336
+      ],
+      [
+        8.649,
+        8.911
+      ],
+      [
+        3.492,
+        3.651
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_NightABox"
+    ]
+  },
+  {
+    "label": "F74_NightB",
+    "role": "interior",
+    "group": "Bedroom",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        11.024,
+        11.384
+      ],
+      [
+        11.165,
+        11.475
+      ],
+      [
+        3.2,
+        3.68
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_NightB"
+    ]
+  },
+  {
+    "label": "F74_NightBBox",
+    "role": "moving_front",
+    "group": "Bedroom",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        11.0025,
+        11.336
+      ],
+      [
+        11.189,
+        11.451
+      ],
+      [
+        3.492,
+        3.651
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_NightBBox"
+    ]
+  },
+  {
+    "label": "F74_SuiteCase",
+    "role": "interior",
+    "group": "Bedroom",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.48,
+        11.38
+      ],
+      [
+        7.51,
+        8.088
+      ],
+      [
+        3.201,
+        5.875
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_SuiteCase"
+    ]
+  },
+  {
+    "label": "F74_Suite0",
+    "role": "moving_front",
+    "group": "Bedroom",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        10.643,
+        11.378
+      ],
+      [
+        8.029,
+        8.058
+      ],
+      [
+        3.283,
+        5.842
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Suite0"
+    ]
+  },
+  {
+    "label": "F74_Suite1",
+    "role": "moving_front",
+    "group": "Bedroom",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.932,
+        10.667
+      ],
+      [
+        8.062,
+        8.091
+      ],
+      [
+        3.283,
+        5.842
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Suite1"
+    ]
+  },
+  {
+    "label": "F74_Suite2",
+    "role": "moving_front",
+    "group": "Bedroom",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.193,
+        9.928
+      ],
+      [
+        8.062,
+        8.091
+      ],
+      [
+        3.283,
+        5.842
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Suite2"
+    ]
+  },
+  {
+    "label": "F74_Suite3",
+    "role": "moving_front",
+    "group": "Bedroom",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.482,
+        9.217
+      ],
+      [
+        8.029,
+        8.058
+      ],
+      [
+        3.283,
+        5.842
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Suite3"
+    ]
+  },
+  {
+    "label": "F74_Headwall",
+    "role": "interior",
+    "group": "Bedroom",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        11.364,
+        11.399
+      ],
+      [
+        8.99,
+        11.11
+      ],
+      [
+        3.295,
+        5.896
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Headwall"
+    ]
+  },
+  {
+    "label": "F74_Valley",
+    "role": "interior",
+    "group": "Bedroom",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        11.339,
+        11.373
+      ],
+      [
+        9.44,
+        10.66
+      ],
+      [
+        4.675,
+        5.373
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Valley"
+    ]
+  },
+  {
+    "label": "F74_Screen",
+    "role": "interior",
+    "group": "Bedroom",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.61,
+        6.648
+      ],
+      [
+        9.264,
+        10.776
+      ],
+      [
+        4.304,
+        5.226
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Screen"
+    ]
+  },
+  {
+    "label": "F74_ChildNight",
+    "role": "interior",
+    "group": "Child_Room",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.52,
+        5.88
+      ],
+      [
+        0.25,
+        0.6
+      ],
+      [
+        3.2,
+        3.68
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_ChildNight"
+    ]
+  },
+  {
+    "label": "F74_ChildNightBox",
+    "role": "moving_front",
+    "group": "Child_Room",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.568,
+        5.9015
+      ],
+      [
+        0.274,
+        0.576
+      ],
+      [
+        3.492,
+        3.651
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_ChildNightBox"
+    ]
+  },
+  {
+    "label": "F74_JuniorCase",
+    "role": "interior",
+    "group": "Child_Room",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.55,
+        7.15
+      ],
+      [
+        3.58,
+        4.16
+      ],
+      [
+        3.201,
+        5.875
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_JuniorCase"
+    ]
+  },
+  {
+    "label": "F74_Junior0",
+    "role": "moving_front",
+    "group": "Child_Room",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.552,
+        6.362
+      ],
+      [
+        3.609,
+        3.639
+      ],
+      [
+        3.283,
+        5.842
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Junior0"
+    ]
+  },
+  {
+    "label": "F74_Junior1",
+    "role": "moving_front",
+    "group": "Child_Room",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.338,
+        7.148
+      ],
+      [
+        3.576,
+        3.606
+      ],
+      [
+        3.283,
+        5.842
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Junior1"
+    ]
+  },
+  {
+    "label": "F74_Rainbow",
+    "role": "interior",
+    "group": "Child_Room",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.492,
+        5.526
+      ],
+      [
+        1.09,
+        2.029
+      ],
+      [
+        4.45,
+        5.13
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Rainbow"
+    ]
+  },
+  {
+    "label": "F74_Cove",
+    "role": "interior",
+    "group": "Child_Room",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.49,
+        5.502
+      ],
+      [
+        0.702,
+        2.714
+      ],
+      [
+        3.26,
+        4.309
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Cove"
+    ]
+  },
+  {
+    "label": "F74_Study",
+    "role": "interior",
+    "group": "Child_Room",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.157,
+        8.335
+      ],
+      [
+        0.845,
+        1.925
+      ],
+      [
+        4.168,
+        4.886
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Study"
+    ]
+  },
+  {
+    "label": "F74_Leaves",
+    "role": "interior",
+    "group": "Child_Room",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.303,
+        8.339
+      ],
+      [
+        2.367,
+        3.03
+      ],
+      [
+        4.46,
+        4.88
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Leaves"
+    ]
+  },
+  {
+    "label": "F74_Print",
+    "role": "interior",
+    "group": "Office",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        10.798,
+        11.38
+      ],
+      [
+        2.64,
+        4.02
+      ],
+      [
+        3.2,
+        4.075
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Print"
+    ]
+  },
+  {
+    "label": "F74_Print00",
+    "role": "moving_front",
+    "group": "Office",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        10.775,
+        11.344
+      ],
+      [
+        3.333,
+        4.017
+      ],
+      [
+        3.323,
+        3.6805
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Print00"
+    ]
+  },
+  {
+    "label": "F74_Print01",
+    "role": "moving_front",
+    "group": "Office",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        10.775,
+        11.344
+      ],
+      [
+        3.333,
+        4.017
+      ],
+      [
+        3.6865,
+        4.044
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Print01"
+    ]
+  },
+  {
+    "label": "F74_Print10",
+    "role": "moving_front",
+    "group": "Office",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        10.775,
+        11.344
+      ],
+      [
+        2.643,
+        3.327
+      ],
+      [
+        3.323,
+        3.6805
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Print10"
+    ]
+  },
+  {
+    "label": "F74_Print11",
+    "role": "moving_front",
+    "group": "Office",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        10.775,
+        11.344
+      ],
+      [
+        2.643,
+        3.327
+      ],
+      [
+        3.6865,
+        4.044
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Print11"
+    ]
+  },
+  {
+    "label": "F74_Gym",
+    "role": "interior",
+    "group": "Office",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.5,
+        8.862
+      ],
+      [
+        2.79,
+        3.95
+      ],
+      [
+        3.2,
+        3.9
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Gym"
+    ]
+  },
+  {
+    "label": "F74_Gym00",
+    "role": "moving_front",
+    "group": "Office",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.536,
+        8.885
+      ],
+      [
+        2.793,
+        3.367
+      ],
+      [
+        3.323,
+        3.593
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Gym00"
+    ]
+  },
+  {
+    "label": "F74_Gym01",
+    "role": "moving_front",
+    "group": "Office",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.536,
+        8.885
+      ],
+      [
+        2.793,
+        3.367
+      ],
+      [
+        3.599,
+        3.869
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Gym01"
+    ]
+  },
+  {
+    "label": "F74_Gym10",
+    "role": "moving_front",
+    "group": "Office",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.536,
+        8.885
+      ],
+      [
+        3.373,
+        3.947
+      ],
+      [
+        3.323,
+        3.593
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Gym10"
+    ]
+  },
+  {
+    "label": "F74_Gym11",
+    "role": "moving_front",
+    "group": "Office",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.536,
+        8.885
+      ],
+      [
+        3.373,
+        3.947
+      ],
+      [
+        3.599,
+        3.869
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Gym11"
+    ]
+  },
+  {
+    "label": "F74_Felt",
+    "role": "interior",
+    "group": "Office",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        11.351,
+        11.393
+      ],
+      [
+        2.671,
+        4.96
+      ],
+      [
+        4.1,
+        5.41
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Felt"
+    ]
+  },
+  {
+    "label": "F74_Work",
+    "role": "interior",
+    "group": "Office",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.5,
+        9.58
+      ],
+      [
+        0.201,
+        0.228
+      ],
+      [
+        4.176,
+        5.63
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Work"
+    ]
+  },
+  {
+    "label": "F74_West",
+    "role": "interior",
+    "group": "Closet",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.49,
+        6.038
+      ],
+      [
+        4.32,
+        7.01
+      ],
+      [
+        3.2,
+        5.875
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_West"
+    ]
+  },
+  {
+    "label": "F74_West0",
+    "role": "moving_front",
+    "group": "Closet",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.554,
+        6.063
+      ],
+      [
+        5.224,
+        6.094
+      ],
+      [
+        3.274,
+        3.531
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_West0"
+    ]
+  },
+  {
+    "label": "F74_West1",
+    "role": "moving_front",
+    "group": "Closet",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        5.554,
+        6.063
+      ],
+      [
+        5.224,
+        6.094
+      ],
+      [
+        3.536,
+        3.793
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_West1"
+    ]
+  },
+  {
+    "label": "F74_Closet0",
+    "role": "interior",
+    "group": "Closet",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.04,
+        6.91
+      ],
+      [
+        4.32,
+        4.87
+      ],
+      [
+        3.244,
+        5.875
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Closet0"
+    ]
+  },
+  {
+    "label": "F74_Closet00",
+    "role": "moving_front",
+    "group": "Closet",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.06,
+        6.89
+      ],
+      [
+        4.412,
+        4.895
+      ],
+      [
+        3.268,
+        3.521
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Closet00"
+    ]
+  },
+  {
+    "label": "F74_Closet01",
+    "role": "moving_front",
+    "group": "Closet",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.06,
+        6.89
+      ],
+      [
+        4.412,
+        4.895
+      ],
+      [
+        3.526,
+        3.779
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Closet01"
+    ]
+  },
+  {
+    "label": "F74_Closet1",
+    "role": "interior",
+    "group": "Closet",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.04,
+        6.91
+      ],
+      [
+        6.46,
+        7.01
+      ],
+      [
+        3.244,
+        5.875
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Closet1"
+    ]
+  },
+  {
+    "label": "F74_Closet10",
+    "role": "moving_front",
+    "group": "Closet",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.06,
+        6.89
+      ],
+      [
+        6.435,
+        6.918
+      ],
+      [
+        3.268,
+        3.521
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Closet10"
+    ]
+  },
+  {
+    "label": "F74_Closet11",
+    "role": "moving_front",
+    "group": "Closet",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        6.06,
+        6.89
+      ],
+      [
+        6.435,
+        6.918
+      ],
+      [
+        3.526,
+        3.779
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Closet11"
+    ]
+  },
+  {
+    "label": "Upper_Bath_Tub",
+    "role": "bathtub",
+    "group": "Upper_Bath",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        10.576,
+        11.366
+      ],
+      [
+        5.5,
+        7.37
+      ],
+      [
+        3.2,
+        3.923
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_Upper_Bath_Tub"
+    ]
+  },
+  {
+    "label": "F74_Basin",
+    "role": "interior",
+    "group": "Upper_Bath",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.361,
+        10.139
+      ],
+      [
+        5.525,
+        5.984
+      ],
+      [
+        3.54,
+        3.897
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Basin"
+    ]
+  },
+  {
+    "label": "F74_Basin0",
+    "role": "moving_front",
+    "group": "Upper_Bath",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.363,
+        10.137
+      ],
+      [
+        5.581,
+        6.031
+      ],
+      [
+        3.544,
+        3.717
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Basin0"
+    ]
+  },
+  {
+    "label": "F74_Basin1",
+    "role": "moving_front",
+    "group": "Upper_Bath",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.363,
+        10.137
+      ],
+      [
+        5.581,
+        6.031
+      ],
+      [
+        3.721,
+        3.894
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Basin1"
+    ]
+  },
+  {
+    "label": "F74_MirrorTrim",
+    "role": "interior",
+    "group": "Upper_Bath",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.335,
+        10.165
+      ],
+      [
+        5.505,
+        5.532
+      ],
+      [
+        4.306,
+        5.184
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_MirrorTrim"
+    ]
+  },
+  {
+    "label": "F74_Glaze",
+    "role": "interior",
+    "group": "Upper_Bath",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        11.366,
+        11.372
+      ],
+      [
+        5.491,
+        7.359
+      ],
+      [
+        3.201,
+        5.889
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Glaze"
+    ]
+  },
+  {
+    "label": "F74_Horizon",
+    "role": "interior",
+    "group": "Upper_Hall",
+    "level": 2,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        8.302,
+        8.336
+      ],
+      [
+        6.734,
+        7.16
+      ],
+      [
+        4.47,
+        5.134
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F74_Horizon"
     ]
   }
 ]

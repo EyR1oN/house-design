@@ -25,8 +25,6 @@
     ['LIB_Laundry_Dryer_', 'Сушарка'],
     ['LIB_Bedroom_Makeup_Vanity_', 'Туалетний столик'],
     ['LIB_Entry_Wardrobe_', 'Шафа передпокою'],
-    ['LIB_Bedroom_Wardrobe_', 'Шафа спальні'],
-    ['LIB_Closet_West_', 'Секція гардеробної'],
     ['LIB_PortablePower_', 'Зарядна станція'],
     ['LIB_Robot_1_', 'Робот-пилосос'],['LIB_Robot_2_', 'Робот-пилосос'],
     ['LIB_Ground_Round_Vanity_', 'Умивальник з тумбою'],
