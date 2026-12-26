@@ -43,6 +43,11 @@ def verify(root):
     assert 'window.HOUSE_GRAPHICS' in page and 'window.HOUSE_REFLECTIONS' in page
     for preset in ('base', 'high'):
         assert f'data-quality="{preset}"' in page
+    for preset in ('day', 'night'):
+        atlas = re.search(rf'mirrors-{preset}-([0-9a-f]{{12}})\.webp', page)
+        assert atlas and '__MIRRORS_' not in page
+        raw = (root / atlas[0]).read_bytes()
+        assert raw[8:12] == b'WEBP' and hashlib.sha256(raw).hexdigest()[:12] == atlas[1]
     volume = re.search(r"fetch\('(lighting-([0-9a-f]{12})\.bin)'\)", page)
     assert volume and '__LIGHT_VOLUME__' not in page, 'Expected a light volume URL'
     compressed = (root / volume[1]).read_bytes()

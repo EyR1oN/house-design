@@ -41,7 +41,7 @@ const path = require('node:path');
     await page.screenshot({path:'.local-preview/quality-'+process.argv[2]+'.png'});
     if(mobile)await press('#dismiss');
     await press('#walk-toggle');
-    await page.waitForFunction(()=>HOUSE_WALK.active);
+    await page.waitForFunction(()=>HOUSE_WALK.active && HOUSE_REFLECTIONS.ready);
     const data=await page.evaluate(async()=>{
       const {renderer:r,scene,camera}=VIEWER_TEST;
       const original=r.render;
@@ -74,6 +74,13 @@ const path = require('node:path');
           if(label==='bath'){
             camera.rotateY(.08);
             frame('rotation');
+            // Repeated translation must not trigger a second draw or a
+            // delayed frame at rest, even on a fast GPU.
+            for(let i=0;i<4;i++){
+              await new Promise(resolve=>setTimeout(resolve,75));
+              camera.position.x+=.035;
+              frame('step'+i);
+            }
           }
         }
       } finally {r.render=original;}
@@ -81,13 +88,14 @@ const path = require('node:path');
     });
     console.log(data);
     for(const [name,passes,triangles,error] of data){
-      assert.equal(passes,['rotation','kitchen'].includes(name)?0:1,name);
+      assert.equal(passes,0,name);
       assert(triangles>0 && !error,name);
     }
     if(!mobile)await page.keyboard.press('f');
     if(mobile)await page.setViewportSize({width:844,height:390});
     await press('#settings-toggle');
     await set('base');
+    assert.equal(await page.evaluate(()=>HOUSE_REFLECTIONS.ready),false);
     await page.screenshot({path:'.local-preview/quality-walk-'+process.argv[2]+'.png'});
     assert.equal(await page.evaluate(()=>localStorage.getItem('house.graphics.v1')),'base');
     const glOK=async()=>assert.equal(await page.evaluate(()=>VIEWER_TEST.renderer.getContext().getError()),0);
@@ -100,7 +108,7 @@ const path = require('node:path');
     await set('high');
     await press('#dismiss');
     await page.waitForTimeout(700);
-    await page.waitForFunction(()=>document.body.classList.contains('night') && VIEWER_TEST.garden.visible,null,{timeout:15000});
+    await page.waitForFunction(()=>document.body.classList.contains('night') && VIEWER_TEST.garden.visible && HOUSE_REFLECTIONS.ready,null,{timeout:30000});
     const final=await page.evaluate(()=>[HOUSE_GRAPHICS.quality,document.body.classList.contains('night'),VIEWER_TEST.garden.visible,VIEWER_TEST.renderer.getContext().getError()]);
     console.log('Night',final);
     assert.deepEqual(final,['high',true,true,0]);

@@ -254,7 +254,7 @@
         const m=mesh.material;
         if (mirrors.has(mesh)) return;
         if (mirrorNames.test(m.name)) {
-          const faces=window.HOUSE_REFLECTIONS.register(mesh,node,root);
+          const faces=window.HOUSE_REFLECTIONS.register(mesh,node);
           if (!faces) return;
           const silver=mesh.material;
           for (const part of faces) {
@@ -300,7 +300,7 @@
       landscape.scale.y=high ? 18 : 35;
       landscape.position.y=high ? 1.45 : 3;
     }
-    if (high && walk) window.HOUSE_REFLECTIONS.update();
+    if (high && walk) window.HOUSE_REFLECTIONS.update(night.value);
     else window.HOUSE_REFLECTIONS.release();
   }
   buttons.forEach(button=>button.addEventListener('click',()=>{

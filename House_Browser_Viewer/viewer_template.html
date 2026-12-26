@@ -4124,7 +4124,7 @@ function ju() {
     Bi = false;
   }
 }
-ju();El(1);window.VIEWER_TEST={RenderTarget:bn,DataTexture:Js,Box3:Zt,Ray:Vn,Mesh:ot,Geometry:Kt,Attribute:_t,HighlightMaterial:pn,PointLight:wi,Data3DTexture:eo,renderer:$t,scene:Ln,camera:xn,controls:rn,showFloor:El,loadAllFloors,fit:Cs,models:ya,Vector3:P,setInternalMode(m){Ma=m;updateDepthRange()},setCut(v){Ku=v;Ju()},markDirty(){Bi=!0}};})();
+ju();El(1);window.VIEWER_TEST={Texture:bt,DataTexture:Js,Box3:Zt,Ray:Vn,Mesh:ot,Geometry:Kt,Attribute:_t,HighlightMaterial:pn,PointLight:wi,Data3DTexture:eo,renderer:$t,scene:Ln,camera:xn,controls:rn,showFloor:El,loadAllFloors,fit:Cs,models:ya,Vector3:P,setInternalMode(m){Ma=m;updateDepthRange()},setCut(v){Ku=v;Ju()},markDirty(){Bi=!0}};})();
 /**
  * @license
  * Copyright 2010-2025 Three.js Authors
@@ -4271,7 +4271,6 @@ ju();El(1);window.VIEWER_TEST={RenderTarget:bn,DataTexture:Js,Box3:Zt,Ray:Vn,Mes
       const stage = Math.floor(progress);
       if (stage >= stages.length) return finish();
       stages[stage](progress-stage);
-      window.HOUSE_REFLECTIONS?.invalidate();
       api.markDirty();
       animation = requestAnimationFrame(frame);
     }

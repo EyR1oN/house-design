@@ -86,6 +86,14 @@ def lighting_script(site=None):
             url = name + '-' + hashlib.sha256(payload).hexdigest()[:12] + '.bin'
             (site / url).write_bytes(payload)
         script = script.replace(marker, url)
+    for preset in ('day', 'night'):
+        payload = read_asset(folder / f'mirrors-{preset}.webp')
+        if site is None:
+            url = 'data:image/webp;base64,' + base64.b64encode(payload).decode('ascii')
+        else:
+            url = f'mirrors-{preset}-{hashlib.sha256(payload).hexdigest()[:12]}.webp'
+            (site / url).write_bytes(payload)
+        script = script.replace(f'__MIRRORS_{preset.upper()}__', url)
     return script
 
 

@@ -88,7 +88,6 @@
       if (shadeGlass) material.opacity = on ? .62 : opacity;
     }
     compose();
-    window.HOUSE_REFLECTIONS?.invalidate();
     api.markDirty();
   }
 
