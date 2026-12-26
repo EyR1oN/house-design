@@ -102,6 +102,8 @@
     windows(root,level,solid);
     curtains(root,level,solid,mats);
     trim(root,solid);
+    window.HOUSE_YARD.prepare(root,level,Batch,solid);
+    window.HOUSE_WORK.prepare(root,level,Batch);
     root.updateMatrixWorld(true);
   }
 

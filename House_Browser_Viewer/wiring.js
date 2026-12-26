@@ -243,5 +243,16 @@
     const group=power(p)?'Група · '+names[p.group]+' · ':'';
     return group+'Щиток '+p.floor+' поверху';
   }
-  window.HOUSE_WIRING={select,sync,toggle,detail,route,get active(){return active;}};
+  function breakdown(p,i){
+    if(!p.xyz || p.kind==='PANEL')return detail(p,i);
+    let horizontal=0,vertical=0;
+    const path=route(p,i);
+    for(let j=1;j<path.length;j++){
+      const [x,y,z]=path[j],a=path[j-1];
+      horizontal+=Math.hypot(x-a[0],z-a[2]);vertical+=Math.abs(y-a[1]);
+    }
+    return p.id+' · до щитка за ескізом · горизонталь '+Math.round(horizontal*1000)+
+      ' мм · вертикаль '+Math.round(vertical*1000)+' мм · без запасу й спільних відгалужень';
+  }
+  window.HOUSE_WIRING={breakdown,select,sync,toggle,detail,route,get active(){return active;}};
 })();

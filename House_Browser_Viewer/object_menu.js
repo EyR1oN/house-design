@@ -106,6 +106,9 @@
       ({LIB_F69_OvenBody:'LIB_F69_Oven',LIB_F69_DishBody:'LIB_F69_Dishwasher',
         LIB_F69_MWBody:'LIB_F69_MW'})[item.node?.name];
     if(appliance){item.action='cabinet';item.cabinet=appliance;}
+    if(item.part?.userData.install){
+      item.targets=[item.part];item.name=item.t.caption;
+    }
     if(item.part?.userData.sash){
       item.action='cabinet';
       item.name=item.part.userData.label_uk;
@@ -205,16 +208,21 @@
         <label>Стеля<input name="ceiling" type="number" required min="0" max="500"></label>
         <label>Контроль<input name="mark" type="number" required min="100" max="2000"></label>
         <button type="submit">Застосувати · мм</button></form>
+      <div id="work-info" hidden></div>
       <div id="survey" hidden>
         <div id="survey-result"></div>
         <button id="i-survey">Внести фактичний замір</button>
         <form id="survey-form" hidden>
-          <label>Від чистої підлоги, мм<input name="height" type="number" min="0" max="5000" required></label>
-          <label>Від лівого краю стіни, мм<input name="left" type="number" min="0" max="20000"></label>
-          <p>До центра блоку. Зберігається тільки в цьому браузері.</p>
+          <section id="survey-inputs"></section>
+          <p>Укажіть фактичні розміри після оздоблення. Для точки міряйте до центра. Сірі числа — проєкт. Збереження в цьому браузері.</p>
           <div><button type="submit">Зберегти</button><button type="button" id="survey-clear">Стерти замір</button></div>
         </form>
       </div>
+      <details id="survey-files" hidden><summary>Перенести заміри</summary>
+        <div><button id="survey-out">Зберегти JSON</button><button id="survey-in">Додати з файлу</button></div>
+        <input type="file" hidden id="survey-file" accept=".json,application/json">
+        <p id="survey-status" role="status">Лише фактичні заміри. Наявні записи не замінюються.</p>
+      </details>
     </section>`);
   const panel=$('inspect'), actions=$('i-actions'), ruler=$('measure-toggle');
   let current,hover,down,ruling=false,measuring=false,rough=false,snap=true,resume=false;
@@ -278,8 +286,7 @@
     $('wire-note').hidden=!p?.xyz;
     $('wire-note').textContent=p?wiring.detail(p,index)+(wiring.active && p.xyz?' · Ескіз, не для монтажу':''):'';
     $('i-note').textContent=note.trim();
-    $('survey').hidden=!(measuring && current.t && p?.xyz);
-    if(!$('survey').hidden)showSurvey();
+
     $('i-tools').hidden=!(node || w || current.lamp || p?.xyz);
     $('i-measure').hidden=!(node || w || current.lamp);
     $('i-measure').setAttribute('aria-pressed',String(measuring));
@@ -293,6 +300,16 @@
         'Підлога ±0,000 · контроль +'+dim.params[floor()].mark+' мм';
     }
     if(measuring)dim.measure(current,rough);else dim.clear();
+    $('survey').hidden=!(measuring && (work.active || current.t && p?.xyz));
+    if(!$('survey').hidden)showSurvey();
+    $('survey-files').hidden=!work.active;
+    const info=$('work-info');
+    info.hidden=!work.active;
+    if(work.active){
+      info.textContent=current.t?.zone?'Зона котла за 3D-моделлю. Точки підключення визначає проєктант.':
+        current.t?.kind==='SERVICE'?current.t.id+' · орієнтир підключення, без траси труб':
+        p?.xyz?wiring.breakdown(p,index):'Розмітка · усі розміри за моделлю, у мм';
+    }
     highlight();
   }
   function show(){
@@ -305,6 +322,9 @@
     hover=null;
     $('i-form').hidden=true;
     $('survey-form').hidden=true;
+    $('survey-files').open=false;
+    $('survey-status').textContent='Лише фактичні заміри. Наявні записи не замінюються.';
+    $('work-info').hidden=$('survey-files').hidden=true;
     panel.scrollTop=0;
   }
   function close(){
@@ -356,20 +376,31 @@
     if(current?.device?.xyz)current.showRoute=wiring.active;
     update();
   });
-  const formSurvey=$('survey-form');
-  const surveyKey=()=> 'house.survey.1.'+current.device.id;
+  const formSurvey=$('survey-form'),work=window.HOUSE_WORK;
   function showSurvey(){
-    let record=null;
-    try {record=JSON.parse(localStorage.getItem(surveyKey()));}catch{}
-    const h=record?.height, side=record?.left;
-    const valid=Number.isInteger(h) && h>=0 && h<=5000;
-    const delta=h-current.t.h;
-    $('survey-result').textContent=valid?'Факт · '+h+' мм від підлоги ('+
-      (delta>0?'+':'')+delta+' мм до проєкту)'+(Number.isInteger(side)?' · зліва '+side+' мм':''):'';
-    $('i-survey').textContent=valid?'Змінити замір':'Внести фактичний замір';
-    formSurvey.elements.height.value=valid?h:'';
-    formSurvey.elements.left.value=valid && Number.isInteger(side)?side:'';
-    $('survey-clear').hidden=!valid;
+    const spec=work.fields(current);
+    if(!spec?.fields.length){$('survey').hidden=true;return;}
+    const record=work.read(spec.id);
+    const result=[];
+    $('survey-inputs').replaceChildren();
+    for(const [key,label,expected] of spec.fields){
+      const value=record?.[key];
+      if(Number.isInteger(value)){
+        const delta=value-expected;
+        result.push(label+' '+value+' мм ('+(delta>0?'+':'')+delta+' мм до проєкту)');
+      }
+      const row=document.createElement('label');
+      const input=document.createElement('input');
+      input.name=key;input.type='number';input.min=0;input.max=30000;input.step=1;
+      input.placeholder=String(expected);input.inputMode='numeric';
+      input.required=!!current.t && key==='height';
+      if(Number.isInteger(value))input.value=value;
+      row.append(label+', мм',input);
+      $('survey-inputs').append(row);
+    }
+    $('survey-result').textContent=result.length?'Факт · '+result.join(' · '):'';
+    $('i-survey').textContent=result.length?'Змінити замір':'Внести фактичний замір';
+    $('survey-clear').hidden=!result.length;
   }
   $('i-survey').onclick=()=>{
     formSurvey.hidden=!formSurvey.hidden;
@@ -377,20 +408,49 @@
     api.markDirty();
   };
   function saveSurvey(record){
+    const key=work.prefix+work.fields(current).id;
     try{
-      if(record)localStorage.setItem(surveyKey(),JSON.stringify(record));
-      else localStorage.removeItem(surveyKey());
+      if(record)localStorage.setItem(key,JSON.stringify(record));
+      else localStorage.removeItem(key);
       formSurvey.hidden=true;
-      showSurvey();
+      update();
       api.markDirty();
     }catch{$('survey-result').textContent='Браузер заблокував збереження.';}
   }
   formSurvey.onsubmit=e=>{
     e.preventDefault();
-    const {height,left}=formSurvey.elements;
-    saveSurvey({height:height.valueAsNumber,left:left.valueAsNumber});
+    const record={};
+    for(const input of $('survey-inputs').querySelectorAll('input')){
+      if(input.value!=='')record[input.name]=input.valueAsNumber;
+    }
+    if(!Object.keys(record).length){$('survey-result').textContent='Внесіть хоча б один замір.';return;}
+    saveSurvey(record);
   };
   $('survey-clear').onclick=()=>saveSurvey(null);
+  $('survey-out').onclick=()=>{
+    try{
+      const data=work.pack();
+      if(!data.records.length){$('survey-status').textContent='Збережених замірів поки немає.';return;}
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+      a.download='house-survey.json';a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+      $('survey-status').textContent='Експортовано замірів · '+data.records.length;
+    }catch{$('survey-status').textContent='Не вдалося зчитати заміри.';}
+  };
+  $('survey-in').onclick=()=>$('survey-file').click();
+  $('survey-file').onchange=async e=>{
+    const file=e.target.files[0];
+    if(!file)return;
+    try{
+      if(file.size>1000000)throw Error('large');
+      const data=JSON.parse(await file.text()),added=work.merge(data);
+      if(current)update();
+      $('survey-status').textContent='Додано '+added+' із '+data.records.length+'. Наявні заміри збережено.';
+    }catch{$('survey-status').textContent='Файл не вдалося прочитати. Оберіть JSON з цього переглядача.';}
+    e.target.value='';
+  };
+  window.addEventListener('worktoggle',close);
   $('i-close').onclick=close;
   $('i-measure').onclick=()=>{measuring=!measuring;update();};
   $('i-base').onclick=()=>{rough=!rough;update();};
@@ -398,7 +458,10 @@
     const form=$('i-form');
     form.hidden=!form.hidden;
     api.markDirty();
-    if(!form.hidden)for(const [k,v] of Object.entries(dim.params[floor()]))form.elements[k].value=v;
+    if(!form.hidden){
+      for(const [k,v] of Object.entries(dim.params[floor()]))form.elements[k].value=v;
+      form.scrollIntoView({block:'nearest'});
+    }
   };
   $('i-form').onsubmit=e=>{
     e.preventDefault();
@@ -470,6 +533,7 @@
   const aim=()=>identify(centerPointer());
   function sameItem(a,b){
     if(!a || !b)return false;
+    if(a.t?.kind==='SERVICE' || b.t?.kind==='SERVICE')return a.part===b.part;
     if(a.device || b.device)return !!a.device && a.device===b.device && a.index===b.index;
     if(a.node || b.node)return a.members?.[0]===b.members?.[0];
     return a.w===b.w && a.o===b.o && a.levels===b.levels;
@@ -477,7 +541,7 @@
   const shortcuts=[
     ['R','Розміри й траса під прицілом'],['Пробіл','Дія або світло'],['1 / 2','Ліва / права клавіша'],
     ['Z','Розміри'],['T','Траса точки'],['C','Чистові / чорнові'],['X','Закрити картку'],
-    ['B','Меблі'],['V','Проводка поверху'],['N','День / ніч'],['P','Прогулянка / вихід'],
+    ['B','Меблі'],['V','Проводка поверху'],['G','Розмітка для майстрів'],['N','День / ніч'],['P','Прогулянка / вихід'],
     ['M','Рулетка · Пробіл для точки'],['WASD','Рух'],['Q / E','Поворот'],['Esc / F','Курсор / огляд']
   ];
   $('viewport').insertAdjacentHTML('beforeend',`
@@ -520,6 +584,7 @@
     },140);
   }
   const modes={
+    KeyG:['work-toggle','Розмітку вимкнено','Розмітка · блакитні точки води, охра — котел'],
     KeyB:['electrical-toggle','Меблі видно','Меблі сховано'],
     KeyV:['wiring-toggle','Проводку сховано','Проводку видно'],
     KeyN:['night-toggle','День','Ніч']

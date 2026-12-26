@@ -160,7 +160,7 @@
     const diningTop = /^LIB_Dining_(Leaf_Top|Console_(Top|Wing))/.test(mesh.name);
     if (!diningTop && !basin && height < 0.34) return;
     if (!diningTop && (width < 0.055 || depth < 0.055 || width > 4.5 || depth > 4.5)) return;
-    if (box.max.y < 0.05 || box.min.y > floorOffset + 2.8) return;
+    if (box.max.y < (mesh.userData.viewer_exterior_navigation==='obstacle'?-.43:.05) || box.min.y > floorOffset + 2.8) return;
     const item = { minX: box.min.x, maxX: box.max.x, minZ: box.min.z, maxZ: box.max.z, minY: box.min.y, maxY: box.max.y };
     addToGrid(grid, item.minX, item.maxX, item.minZ, item.maxZ, item);
   }
@@ -755,7 +755,7 @@
   window.addEventListener('housesettings', stopInput);
 
   window.HOUSE_WALK = {
-    release, refreshDining, get floor(){return feetY>=floorOffset/2?2:1;}, get looking(){return looking;},
+    release, refreshDining, positionAllowed, get floor(){return feetY>=floorOffset/2?2:1;}, get looking(){return looking;},
     get active() { return active; },
     update() {
       const now = performance.now();

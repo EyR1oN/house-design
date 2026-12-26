@@ -75,6 +75,7 @@
 
   const tasks = new Map();
   function refresh() {
+    window.HOUSE_YARD.sync(enabled);
     for (const [id,uniform] of tasks) uniform.value = Number(enabled(id));
     for (const [material,uniform] of diffusers) {
       uniform.value = Number(enabled(material.userData.fixtureId));
@@ -245,6 +246,7 @@
           ambient *= 1.0 - .91 * furnished * max(roomNormal.y,0.0) * contact;
           vec3 lit = totalDiffuse`);
     }
+    if (this.userData.outside) window.HOUSE_YARD.shade(shader);
     if (this.userData.deskHead) {
       // The shade, arm and base use one material. Light only the underside of the head.
       shader.fragmentShader = shader.fragmentShader.replace('vec3 outgoingLight = lit + emission;', `
@@ -342,7 +344,7 @@
       if (volume.value) {
         material.onBeforeCompile = shade;
         const key = material.name === 'WEB_LIBRARY_PBR_Oak_Floor' ? 'room-oak'
-          : material.userData.deskHead ? 'room-desk' : 'room-field';
+          : material.userData.outside ? 'outside' : material.userData.deskHead ? 'room-desk' : 'room-field';
         material.customProgramCacheKey = () => key + (material.userData.floorShadow ? '-floor' : '');
       }
       // The library's reading sconces use a very high emission intended for Blender.

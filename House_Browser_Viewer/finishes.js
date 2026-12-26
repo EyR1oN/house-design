@@ -49,6 +49,8 @@
   const mirrorNames = /^(WEB_Mirror\.001|F70_mirror|R12 Polished makeup mirror)$/;
   function finish(m,node) {
     const name=m.name;
+    if (m.userData.outside && /GOBI|ICELAND|DIAMOND|stucco/.test(name)) return 'stucco';
+    if (m.userData.outside && /greige paving/.test(name)) return 'tile';
     if (name==='WEB_glass') return 'glass';
     if (name==='WEB_R3 clear shower glass') return 'shower';
     if (/^(F69_glass|R45 Smoked glass|WEB_Vidro\.001)$/.test(name)) return 'smoke';
@@ -79,6 +81,10 @@
       diffuseColor.rgb *= 1.0+base*lip*.12*min(1.,.004/feather)-.15*base*(1.-smoothstep(0.,.012,h));
       roughnessFactor = mix(.85,.49,base);
       bump = grain.y*.00054 + cloud*.00063;`,
+    stucco:`
+      diffuseColor.rgb *= .96+.14*grain.x+.09*grain.y+.073*cloud;
+      roughnessFactor=.86;
+      bump=grain.x*.00081+grain.y*.00096+cloud*.00053;`,
     plaster:`
       diffuseColor.rgb *= 1.0+.068*grain.y+.05*cloud;
       roughnessFactor = .84;
