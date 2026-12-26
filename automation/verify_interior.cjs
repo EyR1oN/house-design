@@ -45,6 +45,10 @@ const path=require('node:path');
        units.get(id).push(node);
      }
      check(units.get('LIB_Storage_Basket')?.[0].children.length===2,'empty or detached pull-out');
+     const hooks=models[2].getObjectByName('LIB_Upper_Bath_Hooks');
+     const hookBox=new VIEWER_TEST.Box3().setFromObject(hooks,true);
+     check(Math.abs(hookBox.min.z+7.110)<.001 && Math.abs(hookBox.max.y-4.674)<.001 &&
+       Math.abs(hookBox.max.x-hookBox.min.x-.688)<.001,'upper bath towel hook alignment');
      const original=new Map();
      scene.updateMatrixWorld(true);
      for(const parts of units.values())for(const part of parts)original.set(part,part.matrix.clone());

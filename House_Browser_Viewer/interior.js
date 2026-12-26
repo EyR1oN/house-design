@@ -98,7 +98,7 @@
       const accent=place(root,books.mesh(solid),'LIB_Coffee_Accent');
       accent.userData.label_uk='Книги й кераміка';
     }
-    else upper(furnish);
+    else {upper(furnish);bathHooks(root,solid,mats);}
     windows(root,level,solid);
     curtains(root,level,solid,mats);
     trim(root,solid);
@@ -221,6 +221,47 @@
         for(let j=0;j<4;j++)b.jar(8580+132*j,3654,h,50,144+24*(j%2),[clay,sage,sand][(i+j)%3]);
       },['Pantry0','Pantry1']);
     }
+  }
+
+  // The finished return opposite the upper vanity is at plan Y=7110.
+  // Keep the hardware selectable separately from the hanging textile.
+  function bathHooks(root,solid,mats){
+    const rail=new Batch(), wall=7110, height=1450;
+    for(const x of [9460,9780,10100]){
+      // Revolve a stepped wall rosette, narrow neck and raised retaining lip.
+      const start=rail.xyz.length;
+      rail.lathe(x,0,0,[[24,0],[24,4],[22,6],[10,6],[8,9],[8,43],
+        [10,46],[16,46],[17,48],[17,53],[15,55],[0,55]],0x323331,24);
+      for(let i=start;i<rail.xyz.length;i+=3){
+        const z=rail.xyz[i+2];
+        rail.xyz[i+2]=rail.xyz[i+1]-wall*.001;
+        rail.xyz[i+1]=height*.001-z;
+      }
+    }
+    const metal=solid.clone();
+    metal.metalness=.55;metal.roughness=.37;
+    const hooks=rail.mesh(metal);
+    hooks.name='LIB_Upper_Bath_Hooks';
+    hooks.userData.label_uk='Гачки для рушників';
+    root.add(hooks);
+    const cloth=new Batch(),cols=40;
+    const rows=[0,.024,.08,.18,.32,.55,.82,.92,.93,.96,.975,.99,1];
+    for(const [r,t] of rows.entries())for(let i=0;i<=cols;i++){
+      const u=i/cols*2-1;
+      const phase=u*11+.42*Math.sin(t*5+u*3);
+      const fold=Math.sin(phase)+.32*Math.sin(2*phase);
+      const x=9460+u*(12+125*(1-Math.exp(-4*t)))+t*7;
+      const y=wall-32-t*10+fold*(2+14*Math.sqrt(t));
+      const h=1459-605*t-69*u*u*(1-t)-t*(18*Math.cos(4*u)+10*fold);
+      const k=cloth.point(x,y,h,r===8||r===10?0xece1c5:0x939874,(u+1)/2,t,.85+.14*Math.cos(phase));
+      if(i&&r)cloth.quad(k-cols-2,k-cols-1,k,k-1);
+    }
+    const fabric=mats.get('F69_oat').clone();
+    fabric.vertexColors=true;fabric.side=2;
+    const towel=cloth.mesh(fabric);
+    towel.name='LIB_Upper_Bath_Hand_Towel';
+    towel.userData.label_uk='Рушник на гачку';
+    root.add(towel);
   }
 
   function upper(furnish){
