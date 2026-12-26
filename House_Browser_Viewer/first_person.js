@@ -442,7 +442,7 @@
     else if (!looking && !initializing) release();
   }
   document.addEventListener('keydown',event=>{
-    if (!active || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+    if (!active || event.defaultPrevented || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
     if (event.key==='Escape' && looking) {
       release();
       event.preventDefault();
@@ -718,7 +718,7 @@
   });
   document.addEventListener('keydown', event => {
     if (!active || !['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight'].includes(event.code)) return;
-    if (document.querySelector('.settings-open,dialog[open]') ||
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || document.querySelector('.settings-open,dialog[open]') ||
         (event.target instanceof HTMLElement && event.target.closest('input,select,textarea'))) return;
     event.preventDefault();
     keyState.add(event.code);
@@ -730,7 +730,7 @@
   window.addEventListener('housesettings', stopInput);
 
   window.HOUSE_WALK = {
-    release, refreshDining, get looking(){return looking;},
+    release, refreshDining, get floor(){return feetY>=floorOffset/2?2:1;}, get looking(){return looking;},
     get active() { return active; },
     update() {
       const now = performance.now();

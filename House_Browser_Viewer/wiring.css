@@ -1,0 +1,33 @@
+#wire-key{position:absolute;top:calc(var(--top) + 57px);left:50%;transform:translateX(-50%);display:flex;gap:3px;align-items:center;background:var(--panel);box-shadow:var(--shadow);border-radius:16px;padding:3px 5px 3px 12px;font-size:13px;white-space:nowrap}
+#wire-key button{min-height:40px;min-width:35px;padding:0 8px;gap:4px;font-size:inherit;border-radius:12px}
+#wire-key strong{margin-right:5px}
+#wire-key #wire-off{font-size:20px}
+#wire-key button[aria-pressed=true]{background:var(--green);color:white}
+#wire-key:has([aria-pressed=true]) button[aria-pressed=false]{opacity:.65}
+#wire-key[hidden]{display:none}
+#wire-key button:where(:not(#wire-off)):before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#008dea;margin-right:5px}
+#wire-key button:nth-child(3):before{background:#f08a00}
+#wire-key button:nth-child(4):before{background:#9347df}
+#wire-note{font-size:12px;line-height:1.45;color:#605136;margin-top:6px}
+#inspect #i-route{background:#e1eef9;color:#175384}
+#inspect #i-route[aria-pressed=true]{background:#145988;color:white}
+#inspect #i-tools{flex-wrap:wrap}
+#inspect #i-tools button{flex:1 1 auto}
+#inspect #i-survey{width:100%;margin-top:8px;font-size:12px;min-height:36px}
+#survey-form{margin-top:8px;font-size:12px}
+#survey-form label{display:flex;justify-content:space-between;gap:6px;margin-bottom:5px;align-items:center}
+#survey-form input{font-size:16px;width:94px;padding:5px;border:1px solid var(--line);border-radius:8px}
+#survey-form div{display:flex;gap:6px}
+#survey-result:not(:empty){margin-top:6px;color:var(--green);font-size:13px}
+@media(min-width:1130px){
+ body:not(.walk-mode) #wire-key{left:18px;top:var(--top);transform:none}
+}
+@media(max-width:540px){
+ #wire-key{font-size:11px;gap:0;padding:2px 4px 2px 8px}
+ #wire-key button{padding:0 4px;gap:1px}
+ #wire-key strong{margin-right:1px}
+ .compact:not(.walk-mode) #wire-key{top:9px}
+ #inspect #i-tools button{padding:6px;font-size:12px}
+}
+@media(max-height:540px){.compact.inspecting #wire-key{display:none}}
+.compact.walk-mode.inspecting #wire-key,.looking #wire-key{display:none}

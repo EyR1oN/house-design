@@ -8,4 +8,5 @@
 .measuring canvas{cursor:crosshair}
 #i-form:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;font-size:12px;margin-top:8px}
 #i-form input{width:100%;padding:6px 3px;border-radius:8px;border:1px solid var(--line);font-size:16px}
-#i-form button{grid-column:1/-1}
+#i-form button,#i-form>div{grid-column:1/-1}
+#i-form>div{line-height:1.4;margin-bottom:4px}

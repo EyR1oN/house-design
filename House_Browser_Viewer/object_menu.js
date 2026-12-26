@@ -1,6 +1,7 @@
 // One selection for the visible geometry, its actions and its measurements.
 (() => {
   const api=window.VIEWER_TEST, dim=window.HOUSE_DIMENSIONS, circuits=window.HOUSE_CIRCUITS;
+  const wiring=window.HOUSE_WIRING;
   const canvas=api.renderer.domElement, body=document.body, $=id=>document.getElementById(id);
   const kinds={SOCKET:'Розетка',SWITCH:'Вимикач',PANEL:'Щиток',HOB_CONNECTION:'Підключення',
     LIGHT_POINT:'Світло',LOCAL:'Світло',FAN_POINT:'Вентиляція'};
@@ -53,7 +54,7 @@
     for(const root of [api.models[1],api.models[2]]) for(const part of root.children) {
       part.traverse(mesh=>{
         if(!mesh.isMesh)return;
-        const id=dim.fixture(part,mesh) || part.userData.point_id || part.name.match(/^E\d_\d+_(?:SOCKET|SWITCH|PANEL|HOB_CONNECTION)/)?.[0];
+        const id=dim.fixture(part,mesh) || part.userData.point_id || part.name.match(/^E\d_\d+_(?:SOCKET|SWITCH|PANEL|HOB_CONNECTION|FAN_POINT)/)?.[0];
         if(!circuits.devices.has(id))return;
         if(!devices.has(id))devices.set(id,[]);
         devices.get(id).push(mesh);
@@ -71,8 +72,7 @@
     const p=circuits.devices.get(item.id);
     if(p) {
       if(!devices)indexDevices();
-      const dx='EW'.includes(p.face)?p.xyz?.[2]-item.hit?.z:item.hit?.x-p.xyz?.[0];
-      item.index=p.keys?.length===2 && ('NW'.includes(p.face)?-dx:dx)>0?1:0;
+      item.index=circuits.keyIndex(p,item.hit);
       item.name=p.name;
       item.device=p;
       item.targets=devices.get(p.id)||[];
@@ -128,6 +128,7 @@
     });
   }
   function sync(){
+    trackAim();
     for(const {mesh,copy} of marks) {
       let visible=true;
       for(let n=mesh;n;n=n.parent)if(!n.visible){visible=false;break;}
@@ -136,12 +137,22 @@
       copy.matrixWorldNeedsUpdate=true;
     }
   }
+  function keyParts(parts,p,index) {
+    if(p?.keys?.length!==2)return parts;
+    const center=new api.Vector3();
+    return parts.filter(mesh=>mesh.name.includes('_rocker') &&
+      circuits.keyIndex(p,new api.Box3().setFromObject(mesh,true).getCenter(center))===index);
+  }
   function highlight(){
     clearMarks();
     if(current) {
-      tint(current.targets,0x1bd3aa,.27);
+      const self=keyParts(current.targets,current.device,current.index);
+      tint(self,0x1bd3aa,.27);
       const target=current.device && circuits.controls(current.device)[current.index];
-      if(target)for(const id of target.related)tint(devices.get(id)||[],0xffc451,.5);
+      if(target)for(const id of target.related) {
+        const p=circuits.devices.get(id);
+        tint(keyParts(devices.get(id)||[],p,circuits.linkedKey(p,target)),0xffc451,.5);
+      }
     }
     if(hover && hover.targets[0]!==current?.targets[0])tint(hover.targets,0x59e6ca,.34);
     canvas.classList.toggle('pointable',!!hover);
@@ -152,18 +163,30 @@
       <div class="i-head"><div><small id="i-type"></small><strong id="i-title"></strong></div>
         <button id="i-close" aria-label="Закрити">×</button></div>
       <div id="i-actions"></div>
-      <div id="i-note"></div>
+      <div id="i-note"></div><div id="wire-note" hidden></div>
       <div id="i-tools"><button id="i-measure" aria-pressed="false">
         ${$('measure-toggle').querySelector('svg').outerHTML}Розміри</button>
+        <button id="i-route" hidden>Траса</button>
         <button id="i-base" hidden></button><button id="i-config" hidden>Шари</button>
       </div>
       <div id="tape-msg" aria-live="polite"></div>
       <form id="i-form" hidden>
+        <div>Чистові розміри враховують готову підлогу, оздоблення стін і стелю. Чорнові рахуються від бетону та стін до оздоблення. Нижче вкажіть товщину шарів і висоту контрольної лінії в мм.</div>
         <label>Підлога<input name="floor" type="number" required min="0" max="500"></label>
         <label>Стіна<input name="wall" type="number" required min="0" max="50"></label>
         <label>Стеля<input name="ceiling" type="number" required min="0" max="500"></label>
         <label>Контроль<input name="mark" type="number" required min="100" max="2000"></label>
         <button type="submit">Застосувати · мм</button></form>
+      <div id="survey" hidden>
+        <div id="survey-result"></div>
+        <button id="i-survey">Внести фактичний замір</button>
+        <form id="survey-form" hidden>
+          <label>Від чистої підлоги, мм<input name="height" type="number" min="0" max="5000" required></label>
+          <label>Від лівого краю стіни, мм<input name="left" type="number" min="0" max="20000"></label>
+          <p>До центра блоку. Зберігається тільки в цьому браузері.</p>
+          <div><button type="submit">Зберегти</button><button type="button" id="survey-clear">Стерти замір</button></div>
+        </form>
+      </div>
     </section>`);
   const panel=$('inspect'), actions=$('i-actions'), ruler=$('measure-toggle');
   let current,hover,down,ruling=false,measuring=false,rough=false,snap=true,resume=false;
@@ -186,7 +209,7 @@
     if(p){
       const keys=circuits.controls(p);
       keys.forEach((key,i)=>{
-        const label=keys.length>1?(i+1)+' · '+key.name:key.fan?'Вентилятор':'Світло';
+        const label=keys.length>1?(i?'Права · ':'Ліва · ')+key.name:key.remote?'Пульт LED':key.fan?'Вентилятор':p.keys?key.name:p.group==='STAIR_LIGHT'?'Обидва бра':'Світло';
         const b=action(label,()=>{
           current.index=i;
           key.toggle();
@@ -200,7 +223,6 @@
         b.append(state);
       });
       note=circuits.detail(p,index);
-      if(keys.some(k=>k.pending))note+='  LED · прив’язку уточнити.';
       if(keys[index]?.fan)note+='  Умовний стан вентилятора.';
     } else if(kind) {
       const boiler=kind==='boiler', opened=boiler?window.HOUSE_BOILER.open:window.HOUSE_TABLES.state===kind;
@@ -212,12 +234,27 @@
         update();
       }).className='i-primary';
     }
+    wiring.select(p,index,current.showRoute);
+    $('i-route').hidden=!p?.xyz;
+    $('i-route').setAttribute('aria-pressed',String(wiring.active));
+    $('i-route').textContent=p?.kind==='PANEL'?'Проводка':'Траса';
+    $('wire-note').hidden=!p?.xyz;
+    $('wire-note').textContent=p?wiring.detail(p,index)+(wiring.active && p.xyz?' · Ескіз, не для монтажу':''):'';
     $('i-note').textContent=note.trim();
-    $('i-tools').hidden=!(node || w || current.lamp);
+    $('survey').hidden=!(measuring && current.t && p?.xyz);
+    if(!$('survey').hidden)showSurvey();
+    $('i-tools').hidden=!(node || w || current.lamp || p?.xyz);
+    $('i-measure').hidden=!(node || w || current.lamp);
     $('i-measure').setAttribute('aria-pressed',String(measuring));
     $('i-base').hidden=$('i-config').hidden=!measuring || !!node;
     $('i-base').textContent=rough?'Чорнові':'Чистові';
+    $('i-base').title=rough?'Показати розміри після оздоблення':'Показати розміри до оздоблення';
     if(!measuring)$('i-form').hidden=true;
+    if(wiring.active && measuring && w && !current.o && !['Балкони','Фасад'].includes(w.room)){
+      $('wire-note').hidden=false;
+      $('wire-note').textContent+=($('wire-note').textContent?' · ':'')+
+        'Підлога ±0,000 · контроль +'+dim.params[floor()].mark+' мм';
+    }
     if(measuring)dim.measure(current,rough);else dim.clear();
     highlight();
   }
@@ -230,10 +267,12 @@
     }
     hover=null;
     $('i-form').hidden=true;
+    $('survey-form').hidden=true;
     panel.scrollTop=0;
   }
   function close(){
     hover=down=current=null;
+    wiring.select(null);
     if(!panel.hidden) {
       panel.hidden=true;
       if(resume && !$('auto').checked && !window.HOUSE_WALK.active)$('auto').click();
@@ -244,17 +283,19 @@
     dim.clear();
     highlight();
   }
-  function toggleTape(){
+  function toggleTape(keepAim=false){
     if(ruling){close();return;}
-    window.HOUSE_WALK.release();
+    if(!keepAim)window.HOUSE_WALK.release();
     show();
     current=null;
+    wiring.select(null);
+    $('wire-note').hidden=$('survey').hidden=$('i-form').hidden=true;
     measuring=false;
     ruling=true;
     body.classList.add('measuring');
     ruler.setAttribute('aria-pressed','true');
     $('i-type').textContent='Рулетка · мм';
-    $('i-title').textContent='Виберіть дві точки в 3D';
+    $('i-title').textContent=keepAim?'Пробіл · позначити точку':'Виберіть дві точки в 3D';
     $('i-note').textContent='';
     $('i-tools').hidden=true;
     actions.replaceChildren();
@@ -269,7 +310,50 @@
   }
   ruler.setAttribute('aria-pressed','false');
   ruler.title='Рулетка · M';
-  ruler.onclick=toggleTape;
+  ruler.onclick=()=>toggleTape();
+  $('i-route').onclick=()=>{
+    current.showRoute=!current.showRoute;
+    update();
+  };
+  window.addEventListener('wiretoggle',()=>{
+    if(current?.device?.xyz)current.showRoute=wiring.active;
+    update();
+  });
+  const formSurvey=$('survey-form');
+  const surveyKey=()=> 'house.survey.1.'+current.device.id;
+  function showSurvey(){
+    let record=null;
+    try {record=JSON.parse(localStorage.getItem(surveyKey()));}catch{}
+    const h=record?.height, side=record?.left;
+    const valid=Number.isInteger(h) && h>=0 && h<=5000;
+    const delta=h-current.t.h;
+    $('survey-result').textContent=valid?'Факт · '+h+' мм від підлоги ('+
+      (delta>0?'+':'')+delta+' мм до проєкту)'+(Number.isInteger(side)?' · зліва '+side+' мм':''):'';
+    $('i-survey').textContent=valid?'Змінити замір':'Внести фактичний замір';
+    formSurvey.elements.height.value=valid?h:'';
+    formSurvey.elements.left.value=valid && Number.isInteger(side)?side:'';
+    $('survey-clear').hidden=!valid;
+  }
+  $('i-survey').onclick=()=>{
+    formSurvey.hidden=!formSurvey.hidden;
+    if(!formSurvey.hidden)formSurvey.scrollIntoView({block:'nearest'});
+    api.markDirty();
+  };
+  function saveSurvey(record){
+    try{
+      if(record)localStorage.setItem(surveyKey(),JSON.stringify(record));
+      else localStorage.removeItem(surveyKey());
+      formSurvey.hidden=true;
+      showSurvey();
+      api.markDirty();
+    }catch{$('survey-result').textContent='Браузер заблокував збереження.';}
+  }
+  formSurvey.onsubmit=e=>{
+    e.preventDefault();
+    const {height,left}=formSurvey.elements;
+    saveSurvey({height:height.valueAsNumber,left:left.valueAsNumber});
+  };
+  $('survey-clear').onclick=()=>saveSurvey(null);
   $('i-close').onclick=close;
   $('i-measure').onclick=()=>{measuring=!measuring;update();};
   $('i-base').onclick=()=>{rough=!rough;update();};
@@ -328,20 +412,146 @@
       if(hit)dim.tape(hit);
       return;
     }
-    const item=identify(e);
+    select(identify(e));
+  },true);
+
+  function select(item){
     if(!item){close();return;}
     show();
     current=item;
-    measuring=!item.device && !item.action;
+    measuring=!!(item.node || item.w || item.lamp);
+    item.showRoute=!!item.device?.xyz;
     update();
-  },true);
-
+  }
+  // The crosshair and the mouse use the same hit test, including wall clipping,
+  // grouped cabinets, hidden furniture and individual switch keys.
+  function centerPointer(){
+    const r=canvas.getBoundingClientRect();
+    api.camera.updateMatrixWorld(true);
+    return {pointerType:'mouse',clientX:r.left+r.width/2,clientY:r.top+r.height/2};
+  }
+  const aim=()=>identify(centerPointer());
+  function sameItem(a,b){
+    if(!a || !b)return false;
+    if(a.device || b.device)return !!a.device && a.device===b.device && a.index===b.index;
+    if(a.node || b.node)return a.members?.[0]===b.members?.[0];
+    return a.w===b.w && a.o===b.o && a.levels===b.levels;
+  }
+  const shortcuts=[
+    ['R','Розміри й траса під прицілом'],['Пробіл','Дія або світло'],['1 / 2','Ліва / права клавіша'],
+    ['Z','Розміри'],['T','Траса точки'],['C','Чистові / чорнові'],['X','Закрити картку'],
+    ['B','Меблі'],['V','Проводка поверху'],['N','День / ніч'],['P','Прогулянка / вихід'],
+    ['M','Рулетка · Пробіл для точки'],['WASD','Рух'],['Q / E','Поворот'],['Esc / F','Курсор / огляд']
+  ];
+  $('viewport').insertAdjacentHTML('beforeend',`
+    <div id="aim-tip" hidden></div><div id="key-status" role="status" hidden></div>
+    <section id="key-guide" hidden aria-label="Керування з клавіатури">
+      <div class="i-head"><strong>Клавіші</strong><button aria-label="Закрити довідку">H ×</button></div>
+      ${shortcuts.map(([key,label])=>'<div><kbd>'+key+'</kbd>'+label+'</div>').join('')}
+    </section>`);
+  const guide=$('key-guide'), tip=$('aim-tip'), status=$('key-status');
+  guide.querySelector('button').onclick=()=>guide.hidden=true;
+  let statusTimer,aimTimer,lastView='';
+  function feedback(text){
+    clearTimeout(statusTimer);
+    status.textContent=text;
+    status.hidden=false;
+    statusTimer=setTimeout(()=>status.hidden=true,1500);
+  }
+  // Only inspect after the camera settles. Never raycast the whole house every frame.
+  function trackAim(){
+    const cam=api.camera;
+    if(!window.HOUSE_WALK.looking || current || ruling){
+      clearTimeout(aimTimer);
+      tip.hidden=true;
+      lastView='';
+      return;
+    }
+    const view=[...cam.position.toArray(),...cam.quaternion.toArray(),cam.fov].join('/');
+    if(lastView===view)return;
+    lastView=view;
+    clearTimeout(aimTimer);
+    tip.hidden=true;
+    aimTimer=setTimeout(()=>{
+      if(!window.HOUSE_WALK.looking || current || ruling)return;
+      const item=aim();
+      if(!item?.action && !item?.device)return;
+      const keys=item.device?circuits.controls(item.device):[];
+      const action=keys.length>1?'1 / 2 · клавіші':item.action || keys.length?'Пробіл · дія':'R · розміри й траса';
+      tip.textContent=item.name+'　'+action;
+      tip.hidden=false;
+    },140);
+  }
+  const modes={
+    KeyB:['electrical-toggle','Меблі видно','Меблі сховано'],
+    KeyV:['wiring-toggle','Проводку сховано','Проводку видно'],
+    KeyN:['night-toggle','День','Ніч']
+  };
+  const tools={KeyZ:'i-measure',KeyT:'i-route',KeyC:'i-base'};
   document.addEventListener('keydown',e=>{
-    if(e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey ||
-      e.target.closest('input,select,textarea') || document.querySelector('.settings-open,#photos.open'))return;
-    if(e.key==='Escape')close();
-    if(e.code==='KeyM' && !ruler.disabled)toggleTape();
+    if(e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.isComposing ||
+      e.target.closest?.('input,select,textarea,[contenteditable]') ||
+      document.querySelector('.settings-open,#photos.open,dialog[open]') || !window.VIEWER_READY)return;
+    const code=e.code, looking=window.HOUSE_WALK.looking;
+    if(code==='Space' && !looking && e.target.closest?.('button,a'))return;
+    const local=code==='KeyR' || code==='Space' || code==='Digit1' || code==='Digit2' || tools[code];
+    const tapePoint=looking && ruling && code==='Space';
+    if(local && !tapePoint && ((!looking && !current) || ruling))return;
+    if(!(local || modes[code] || ['KeyM','KeyH','KeyX','KeyP','Escape'].includes(code)))return;
+    if(code==='Escape' && guide.hidden && panel.hidden)return;
+    e.preventDefault();
+    if(e.repeat)return;
+    if(code==='KeyH'){guide.hidden=!guide.hidden;return;}
+    if(!guide.hidden){guide.hidden=true;if(code==='Escape')return;}
+    if(code==='Escape' || code==='KeyX'){close();return;}
+    if(code==='KeyM'){if(!ruler.disabled)toggleTape(looking);return;}
+    if(tapePoint){
+      const hit=dim.pick(centerPointer(),true);
+      if(hit)dim.tape(hit);
+      return;
+    }
+    if(code==='KeyP'){$('walk-toggle').click();return;}
+    if(modes[code]){
+      const [id,off,on]=modes[code], button=$(id);
+      if(button.disabled){feedback('Недоступно в цьому режимі');return;}
+      if(code==='KeyV' && current?.device?.xyz)close();
+      button.click();
+      feedback(button.getAttribute('aria-pressed')==='true'?on:off);
+      return;
+    }
+    const item=looking?aim():current;
+    if(!item){close();feedback('Наведіть приціл на предмет');return;}
+    const same=sameItem(current,item);
+    if(code==='KeyR'){
+      if(same && measuring && (!item.device?.xyz || current.showRoute))close();
+      else select(item);
+      return;
+    }
+    if(tools[code]){
+      if(!same){
+        select(item);
+        if(code==='KeyZ' || code==='KeyT' && item.showRoute)return;
+      }
+      const tool=$(tools[code]);
+      if(!tool.hidden)tool.click();
+      else feedback(code==='KeyT'?'Для цього предмета немає траси':'Спершу відкрийте розміри');
+      return;
+    }
+    const i=code==='Digit2'?1:code==='Digit1'?0:item.index || 0;
+    if(!same)select(item);
+    const action=actions.children[i];
+    if(action)action.click();
+    else if(code!=='Space')feedback('Немає такої клавіші');
   });
+  function resetAim(){
+    guide.hidden=tip.hidden=true;
+    clearTimeout(aimTimer);
+    lastView='';
+  }
+  for(const event of ['housefloor','housevisibility','housesettings','housepose','blur'])window.addEventListener(event,resetAim);
+  $('walk-toggle').addEventListener('click',resetAim);
+  window.addEventListener('houselook',()=>{if(ruling)$('i-title').textContent='Пробіл · позначити точку';});
+  $('photos-button').addEventListener('click',resetAim);
   for(const id of ['photos-button','walk-toggle','reset'])$(id).addEventListener('click',close,true);
   $('rooms').addEventListener('change',close);
   window.addEventListener('houselook',resetHover);

@@ -30,7 +30,7 @@
 <polygon points="239.9,299.5 239.9,694.0 264.3,694.0 268.6,694.0 268.6,693.4 268.6,680.2 264.3,680.2 253.6,680.2 253.6,299.5 396.6,299.5 400.8,299.5 400.8,263.3 400.8,250.1 396.6,250.1 239.9,250.1" fill="#cdc5b5" stroke="#948a78" stroke-width="1"/>
 <rect x="367.50" y="140.85" width="368.00" height="115.00" fill="none" stroke="#737986" stroke-dasharray="5 4"/>
 <rect x="738.95" y="1410.45" width="115.00" height="270.25" fill="none" stroke="#737986" stroke-dasharray="5 4"/>
-<circle cx="396.25" cy="679.583" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E2_027_SWITCH / Bedroom ceiling light and LED strip dimmer; ceiling control shared with both bedsides / 0.90m</title></circle>
+<circle cx="396.25" cy="679.583" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E2_027_SWITCH / Bedroom ceiling light shared with both bedsides / 0.90m</title></circle>
 <circle cx="803.883" cy="358.2" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_028_SOCKET / Left bedside charging / 0.68m</title></circle>
 <circle cx="803.883" cy="650.3" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_029_SOCKET / Right bedside charging / 0.68m</title></circle>
 <circle cx="803.883" cy="358.2" r="5" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E2_030_SWITCH / Left wall light and shared bedroom ceiling control / 0.82m</title></circle>
@@ -67,7 +67,7 @@
 <circle cx="764.825" cy="1044.225" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E2_108_SOCKET / Desk 2 double outlet on the opposite side wall centered above the desktop / 1.09m</title></circle>
 <circle cx="317.475" cy="1164.867" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E2_112_SWITCH / Two-way hall control by child room and office / 0.90m</title></circle>
 <circle cx="291.6" cy="1416.2" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L2_113 / Child room ceiling light / 2.69m</title></circle>
-<circle cx="188.675" cy="1008.525" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L2_114 / Shelf LED supply with ceiling light / 2.59m</title></circle>
+<circle cx="188.675" cy="1008.525" r="8" fill="#9b873d" stroke="#fff" stroke-width="2"><title>L2_114 / Shelf LED supply, remote only / 2.59m</title></circle>
 <circle cx="792.77" cy="1142.5" r="8" fill="#268488" stroke="#fff" stroke-width="2"><title>E2_119_AC / Office indoor unit above the entrance desk / 2.39m</title></circle>
 <circle cx="365.2" cy="879.15" r="8" fill="#476397" stroke="#fff" stroke-width="2"><title>E2_123_WIFI / Ceiling Wi-Fi access point / 2.68m</title></circle>
 <circle cx="665.35" cy="1700.94" r="8" fill="#4b5074" stroke="#fff" stroke-width="2"><title>E2_124_CAMERA / Driveway / 0.52m</title></circle>

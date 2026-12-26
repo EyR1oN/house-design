@@ -70,27 +70,128 @@ const root = path.resolve(target);
     };
     await wait(600);
     await shot('start');
+    const routes=await page.evaluate(()=>{
+      const errors=[], points=[...HOUSE_CIRCUITS.devices.values()].filter(p=>p.xyz && p.kind!=='PANEL');
+      const stairs=['L1_097','L2_096','E1_094_SWITCH','E2_050_SWITCH'];
+      for(const p of points)for(let k=0;k<(p.keys?.length || 1);k++){
+        const line=HOUSE_WIRING.route(p,k);
+        if(!line.flat().every(Number.isFinite) || line.some((v,i)=>i &&
+          v.filter((x,j)=>Math.abs(x-line[i-1][j])>.00001).length!==1))errors.push(p.id);
+        const paired=stairs.includes(p.id) && k===0;
+        const panel=paired?1:p.floor;
+        const end=line.at(-1), expected=HOUSE_CIRCUITS.devices.get(panel===1?'E1_106_PANEL':'E2_146_PANEL').xyz;
+        if(end.some((x,j)=>Math.abs(x-expected[j]-(j===1?(panel-1)*3.2:0))>.001))errors.push(p.id);
+        if(p.id==='E1_021_SOCKET'){
+          for(let i=1;i<line.length;i++){
+            const [x,y,z]=line[i-1], [X,Y,Z]=line[i];
+            if(Math.min(x,X)<6.62 && Math.max(x,X)>6.49 && Math.min(y,Y)<2.1 &&
+               Math.min(z,Z)<-7.98 && Math.max(z,Z)>-8.68)errors.push('storage doorway');
+          }
+        }
+        if(p.keys){
+          const control=HOUSE_CIRCUITS.controls(p)[k];
+          const others=points.filter(q=>q!==p && q.keys?.some(group=>group.includes(p.keys[k][0])));
+          for(const q of others){
+            const index=HOUSE_CIRCUITS.linkedKey(q,control);
+            if(!control.related.includes(q.id) || q.keys[index]?.join()!==p.keys[k].join())errors.push('link '+p.id);
+          }
+          if(p.keys.length===2 && HOUSE_CIRCUITS.keyIndex(p,{x:line[0][0],z:line[0][2]})!==k)
+            errors.push('rocker '+p.id);
+        }
+        if(paired){
+          const ids=HOUSE_CIRCUITS.controls(p)[k].related;
+          if(ids.length!==3 || !stairs.every(id=>id===p.id || ids.includes(id)))errors.push('group '+p.id);
+          // No segment may enter the open flight, including long spans with both ends outside.
+          for(let i=1;i<line.length;i++){
+            const [x,,z]=line[i-1], [X,,Z]=line[i];
+            if(Math.min(z,Z)<-7.41 && Math.max(z,Z)>-11.83 &&
+               Math.min(x,X)<6.49 && Math.max(x,X)>5.53)errors.push('through stairs '+p.id);
+          }
+        }
+      }
+      return [points.length,errors,VIEWER_TEST.models[1].children.some(n=>n.name.startsWith('E1_019'))];
+    });
+    console.log('Routes',routes);
+    assert(routes[0]>70 && !routes[1].length && !routes[2]);
+    const basket=await page.evaluate(()=>{
+      const a=VIEWER_TEST;
+      const box=new a.Box3().setFromObject(a.models[1].getObjectByName('LIB_Understair_Basket'),true);
+      return [...box.min.toArray(),...box.max.toArray()];
+    });
+    assert(basket.every((v,i)=>Math.abs(v-[5.56,.001,-10.37,5.84,.251,-10.03][i])<.002));
+    async function wiring(){
+      if(mobile)await click('#settings-toggle');
+      await click('#wiring-toggle');
+      await wait(350);
+    }
+    await wiring();
+    await shot('routes');
+    const palette=await page.locator('#wire-key button:not(#wire-off)').evaluateAll(nodes=>
+      nodes.map(n=>getComputedStyle(n,'::before').backgroundColor));
+    assert.equal(new Set(palette).size,3);
+    await click('#wire-key button:first-of-type');
+    await wait(400);
+    assert.equal(await page.evaluate(()=>VIEWER_TEST.scene.children.filter(n=>n.name==='Route').length),1);
+    await shot('sockets');
+    await wiring();
     assert.equal(await page.locator('#leaf-toggle,#dining-toggle,#wire-pick,#boiler-toggle,#dims').count(),0);
     await page.evaluate(()=>VIEWER_TEST.setCut(false));
+    await page.evaluate(()=>{
+      const {Box3,models}=VIEWER_TEST;
+      const bounds=(floor,name)=>{
+        // Three.js strips periods from imported names.
+        const node=models[floor].getObjectByName(name) || models[floor].getObjectByName(name.replaceAll('.',''));
+        if(!node)throw Error('Missing '+name);
+        return new Box3().setFromObject(node,true);
+      };
+      const at=(a,b)=>{if(Math.abs(a-b)>.0002)throw Error('Elevation '+a+' vs '+b)};
+      for(const n of ['LIB_Laundry_Washer_Feet_PREPARED','R9_Tower_Side_2.652','R9_Tower_Side_3.288',
+          'R11_Side_Pantry_Side_8.499','R11_Side_Pantry_Side_9.121'])at(bounds(1,n).min.y,0);
+      const kit=bounds(1,'R7_Laundry_Stacking_Kit');
+      at(bounds(1,'LIB_Laundry_Washer_Top_PREPARED').max.y,kit.min.y);
+      at(bounds(1,'LIB_Laundry_Dryer_Back_PREPARED').min.y,kit.max.y);
+      const top=models[2].position.y;
+      at(bounds(2,'LIB_Upper_Bath_Tub').min.y,top);
+      const infill=bounds(2,'R_L2_STAIR_INFILL');
+      at(infill.min.y,top-.3);at(infill.max.y,top);at(infill.min.z,-7.41018);
+    });
     await aim([6.74,.91,-4.162],[7.816,.9,-4.162]);
+    const pressed=async id=>(await page.getAttribute('#'+id,'aria-pressed'))==='true';
+    assert(await pressed('i-measure') && await pressed('i-route'));
+    assert(!await pressed('wiring-toggle'));
     await shot('switch');
-    assert.match(await page.innerText('#i-actions button:first-child'),/Кухня/);
-    assert.match(await page.innerText('#i-actions button:last-child'),/Вітальня/);
+    assert.match(await page.innerText('#i-actions button:first-child'),/Ліва · Вітальня/);
+    assert.match(await page.innerText('#i-actions button:last-child'),/Права · Кухня/);
     assert.equal(await page.locator('#i-actions button').count(),2);
     assert(await page.evaluate(()=>HOUSE_LIGHTING.enabled('L1_054')));
-    await click('#i-actions button:nth-child(2)');
+    await click('#i-actions button:first-child');
     assert(!await page.evaluate(()=>HOUSE_LIGHTING.enabled('L1_054')));
     assert(await page.evaluate(()=>HOUSE_LIGHTING.enabled('L1_052')));
-    await click('#i-measure');
     await shot('dimensions');
     const label=await page.locator('#tape-line text').filter({hasText:'900'}).boundingBox();
     const card=await page.locator('#inspect').boundingBox();
     assert(label && (label.y+label.height<card.y || label.x+label.width<card.x));
     assert.match(await page.innerText('#tape-msg'),/900 від підлоги/);
+    await click('#i-base');
+    assert.match(await page.innerText('#tape-msg'),/1040 від бетону/);
+    await click('#i-base');
+    await click('#i-measure');
+    assert(!await pressed('i-measure') && await pressed('i-route'));
+    await click('#i-route');
+    assert(!await pressed('i-route'));
+    await close();
+    await aim([7.5,.92,-10.64],[6.65,.9,-10.64]);
+    assert(await pressed('i-measure') && await pressed('i-route'));
+    await shot('tv-switch');
+    assert.match(await page.innerText('#i-actions button:first-child'),/Ліва · Кухня/);
+    assert.equal(await page.getAttribute('#i-actions button:last-child','aria-pressed'),'false');
+    await click('#i-actions button:first-child');
+    assert(!await page.evaluate(()=>HOUSE_LIGHTING.enabled('L1_052')));
     await close();
     await aim([9.7,1.6,-5.96],[9.808,1.62,-4.62]);
     await shot('boiler');
     assert.equal(await title(),'Шафа котла');
+    assert(await pressed('i-measure') && await page.isHidden('#i-route'));
     const hinge=()=>page.evaluate(()=>{
       const parts=[];
       VIEWER_TEST.models[1].traverse(n=>{if(n.userData.boiler_hinge)parts.push(n.quaternion.toArray())});
@@ -108,6 +209,7 @@ const root = path.resolve(target);
       const pt=await center('LIB_Dining_'+part+'_Top');
       console.log(part,pt);
       await aim([pt[0]-.13,pt[1]+1.28,pt[2]-.25],pt);
+      assert.match(await page.innerText('#tape-msg'),/габарити/);
       await shot(part);
       await run();
       assert.equal(await page.evaluate(()=>HOUSE_TABLES.state),layout);
@@ -117,8 +219,35 @@ const root = path.resolve(target);
     if(mobile)await click('#settings-toggle');
     await click('#electrical-toggle');
     if(mobile)await click('#dismiss');
+    await aim([6.8,.55,-2.25],[8.335,.3,-2.25]);
+    assert(await pressed('i-route') && await pressed('i-measure'));
+    await wait(500);
+    await shot('route');
+    assert.match(await page.innerText('#wire-note'),/Підлога ±0,000/);
+    assert.match(await page.innerText('#wire-note'),/Загальні розетки/);
+    assert(await page.evaluate(()=>VIEWER_TEST.scene.children.some(n=>n.name==='Route')));
+    await click('#i-survey');
+    await page.fill('#survey-form input[name=height]','305');
+    await click('#survey-form button[type=submit]');
+    await close();
+    assert(!await page.evaluate(()=>HOUSE_WIRING.active));
+    await tap();
+    assert.match(await page.innerText('#survey-result'),/305.*\+5/);
+    await click('#i-survey');
+    await click('#survey-clear');
+    assert(await page.evaluate(()=>HOUSE_WIRING.active));
+    await close();
+    await wiring();
+    await click('#wire-key button:first-of-type');
+    await tap();
+    await click('#i-route');
+    assert(!await pressed('i-route') && await pressed('wiring-toggle'));
+    await close();
+    assert(await page.evaluate(()=>HOUSE_WIRING.active));
+    assert.equal(await page.getAttribute('#wire-key button:first-of-type','aria-pressed'),'true');
+    await wiring();
     await aim([8.3,1.4,-5.2],[9.18,2.83,-5.3]);
-    await click('#i-measure');
+    assert(await pressed('i-route') && await pressed('i-measure'));
     console.log(await page.innerText('#tape-msg'));
     assert.match(await page.innerText('#tape-msg'),/L1_052/);
     await shot('lamp');
@@ -128,6 +257,24 @@ const root = path.resolve(target);
     assert.match(await page.innerText('#tape-msg'),/мм/);
     await close();
     await page.evaluate(()=>VIEWER_TEST.showFloor(2));
+    await aim([7.7,4.45,-5.4],[7.0355,4.1,-6.04]);
+    assert.equal(await title(),'Гардеробна');
+    {
+      const shelf=await page.evaluate(()=>HOUSE_LIGHTING.enabled('L2_114'));
+      await click('#i-actions button');
+      assert.equal(await page.evaluate(()=>HOUSE_LIGHTING.enabled('L2_114')),shelf);
+      await close();
+    }
+    await aim([7.85,4.4,-10],[7.85,4.1,-8.525]);
+    assert.equal(await page.locator('#i-actions button').count(),1);
+    await click('#i-base');
+    assert.match(await page.innerText('#tape-msg'),/985 від бетону/);
+    await click('#i-base');
+    const led=await page.evaluate(()=>HOUSE_LIGHTING.enabled('Bedroom_LED'));
+    await click('#i-actions button');
+    assert.equal(await page.evaluate(()=>HOUSE_LIGHTING.enabled('Bedroom_LED')),led);
+    await shot('bedroom');
+    await close();
     await aim([10.1,4.7,-11.32],[11.395,4.5,-11.32]);
     await shot('sconce');
     assert.equal(await title(),'Ліве бра');
@@ -159,7 +306,100 @@ const root = path.resolve(target);
       await page.keyboard.press('f');
       await page.waitForFunction(()=>!HOUSE_WALK.looking);
       await close();
+      await page.keyboard.press('f');
+      const key=code=>page.keyboard.press(code);
+      const look=async(eye,target)=>{
+        await page.evaluate(({eye,target})=>{
+          const a=VIEWER_TEST;
+          a.camera.position.set(...eye);
+          a.camera.lookAt(...target);
+          a.camera.updateMatrixWorld(true);
+          a.markDirty();
+        },{eye,target});
+        await wait(400);
+      };
+      await key('h');
+      assert(await page.isVisible('#key-guide'));
+      await shot('keys');
+      await key('h');
+      if(await pressed('electrical-toggle'))await key('b');
+      await look([6.06,3.22,-9.56],[6,3.03,-7.41]);
+      await shot('stair-fix');
+      await key('b');
+      assert(await pressed('electrical-toggle'));
+      assert(await page.evaluate(()=>VIEWER_TEST.models[2].getObjectByName('R_L2_STAIR_INFILL').visible));
+      await shot('stair-empty');
+      await key('b');
+      await key('v');
+      assert(await pressed('wiring-toggle'));
+      await key('v');
+      await key('n');
+      assert(await pressed('night-toggle'));
+      await key('n');
+      const lights=()=>page.evaluate(()=>['L1_097','L2_096','L2_069'].map(id=>HOUSE_LIGHTING.enabled(id)));
+      const [stairsOn,upperOn,hallOn]=await lights();
+      assert.equal(stairsOn,upperOn);
+      await look([6.18,2.31,-11.48],[5.505,2.67,-10.7]);
+      await key('r');
+      assert.equal(await title(),'Нижнє бра сходів');
+      assert.match(await page.innerText('#wire-note'),/Щиток 1/);
+      await key('z');
+      await look([6.34,2.23,-11.57],[5.5,3.23,-9.95]);
+      await shot('stair-pair');
+      await key('x');
+      await look([6.55,1.42,-11.01],[6.542,.9,-11.819]);
+      await key('Space');
+      assert.deepEqual(await lights(),[!stairsOn,!stairsOn,hallOn]);
+      await key('x');
+      await look([6.73,4.49,-7.91],[6.7475,4.1,-7.167]);
+      await key('Space');
+      assert.deepEqual(await lights(),[stairsOn,stairsOn,hallOn]);
+      assert.match(await page.innerText('#wire-note'),/Щиток 1/);
+      await key('2');
+      assert.deepEqual(await lights(),[stairsOn,stairsOn,!hallOn]);
+      assert.match(await page.innerText('#wire-note'),/Щиток 2/);
+      await key('2');
+      await key('x');
+      await look([6.74,.91,-4.162],[7.816,.9,-4.162]);
+      await page.waitForSelector('#aim-tip');
+      await shot('aim');
+      await key('r');
+      await shot('keyboard-switch');
+      assert.equal(await title(),'Вхід на кухню');
+      assert(await pressed('i-measure') && await pressed('i-route'));
+      await key('t');await key('z');
+      assert(!await pressed('i-measure') && !await pressed('i-route'));
+      await key('r');await key('c');
+      assert.match(await page.innerText('#tape-msg'),/1040 від бетону/);
+      await key('c');
+      const kitchen=()=>page.evaluate(()=>HOUSE_LIGHTING.enabled('L1_052'));
+      const wasOn=await kitchen();
+      await key('1');assert.equal(await kitchen(),wasOn);
+      await key('2');assert.notEqual(await kitchen(),wasOn);
+      await key('x');
+      assert(!await page.isVisible('#inspect'));
+      await look([9.7,1.6,-5.96],[9.808,1.62,-4.62]);
+      await key('Space');
+      assert(await page.evaluate(()=>HOUSE_BOILER.open && HOUSE_WALK.looking));
+      await wait(820);
+      await key('x');
+      await key('m');
+      assert(await page.evaluate(()=>HOUSE_WALK.looking));
+      await key('Space');
+      await look([6.74,.91,-4.162],[7.816,.9,-4.162]);
+      await key('Space');
+      assert.match(await page.innerText('#tape-msg'),/мм/);
+      await key('m');
+      const table=await center('LIB_Dining_Console_Top');
+      const layout=await page.evaluate(()=>HOUSE_TABLES.state);
+      await look([table[0]-.13,table[1]+1.28,table[2]-.25],table);
+      await key('Space');
+      assert.notEqual(await page.evaluate(()=>HOUSE_TABLES.state),layout);
+      await key('p');
+      await page.waitForFunction(()=>!HOUSE_WALK.active);
     }else{
+      await wiring();
+      assert.equal(await page.evaluate(()=>HOUSE_WALK.floor),2);
       await page.setViewportSize({width:844,height:390});
       await wait(600);await tap(.42,.44);
       await shot('wide');

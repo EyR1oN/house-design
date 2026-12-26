@@ -31,7 +31,7 @@
 <rect x="689.50" y="1637.00" width="43.70" height="43.70" fill="none" stroke="#737986" stroke-dasharray="5 4"/>
 <circle cx="451.99" cy="1401.25" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_001_SOCKET / Double outlet under the entry switches / 0.30m</title></circle>
 <circle cx="451.99" cy="1420.8" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_003_SWITCH / Entry and hall together / independent porch light / 0.90m</title></circle>
-<circle cx="393.317" cy="1177" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_004_SWITCH / Kitchen and living ceiling lights, keys 1 and 2 / 0.90m</title></circle>
+<circle cx="393.317" cy="1177" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_004_SWITCH / Living and kitchen ceiling lights, left and right / 0.90m</title></circle>
 <circle cx="452.6" cy="1208.58" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_007_SOCKET / Fridge; accessible upper cabinet service position / 2.22m</title></circle>
 <circle cx="514.7" cy="1208.58" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_008_SOCKET / Oven outlet below oven / 0.22m</title></circle>
 <circle cx="545.75" cy="1208.58" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_009_SOCKET / Microwave outlet above microwave / 1.65m</title></circle>
@@ -40,7 +40,6 @@
 <circle cx="688.879" cy="875.7" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_012_SOCKET / Extractor hood; service access required / 2.30m</title></circle>
 <circle cx="257.27" cy="568.65" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_013_SOCKET / Visible double outlet below the living room TV / 0.80m</title></circle>
 <circle cx="688.879" cy="652.6" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_016_SOCKET / Low general outlet beside the sofa and dining chair / 0.30m</title></circle>
-<circle cx="393.317" cy="1156.3" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_019_SWITCH / Living ceiling and LED strips / 0.90m</title></circle>
 <circle cx="257.272" cy="650.875" r="8" fill="#4a8263" stroke="#fff" stroke-width="2"><title>E1_020_SWITCH / Storage light / 0.90m</title></circle>
 <circle cx="125.481" cy="702.05" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_021_SOCKET / Robot charging directly above the dock / 0.24m</title></circle>
 <circle cx="688.879" cy="1321.325" r="8" fill="#ae6928" stroke="#fff" stroke-width="2"><title>E1_022_SOCKET / Washer outlet on rear wall above towel shelf / 1.64m</title></circle>

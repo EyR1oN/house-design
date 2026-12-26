@@ -8,7 +8,7 @@
   const sides = {N:-1,S:1,W:-1,E:1};
   const coordSign = w => alongY(w)?sides[w.face]:-sides[w.face];
   const ids = new Map(walls.flatMap(w=>w.points.map(t=>[t.id,{w,t}])));
-  const electricalNode = name => ids.get(name.match(/^E\d_\d+_(?:SOCKET|SWITCH|PANEL|HOB_CONNECTION)/)?.[0]);
+  const electricalNode = name => ids.get(name.match(/^E\d_\d+_(?:SOCKET|SWITCH|PANEL|HOB_CONNECTION|FAN_POINT)/)?.[0]);
   const objects = /^(?:LIB_|Kitchen_|R15_|Wardrobe_Slider_|R9_Tower_|R11_Side_|R12_(?:Vanity_|Round_Mirror_)|R7_(?:Gas_Boiler|Boiler_)|R\d+_(?:Kitchen|Dining|Laundry|Office|Hood))/;
   const structure = /^(?:Walls|R7_TV_Continuous_Plaster|Bath_Wall_Cladding)/;
   const frames = /^(?:PART_R_L\d_(?:WINDOWS|DOORS)|LIB_Door_|.*(?:Sill|Glazing|Glazed))/i;
@@ -234,6 +234,18 @@
     const v=(u,h)=>V(w,u,h);
     const title=`${w.room} · ${w.title}`, datum=external || w.room.startsWith('Сходи')?'від рівня поверху':raw()?'від бетону':'від підлоги';
     const hint=external?'За моделлю · мм':'Попередньо · мм';
+    if(!s.levels && !external && !o && window.HOUSE_WIRING?.active) {
+      const station=t?.u ?? mid;
+      for(const [h,color] of [[0,green],[p.mark,blue]]) {
+        let lo=a,hi=b;
+        for(const gap of w.openings)if(gap.bottom<=h && gap.top>h) {
+          if(gap.b<=station)lo=Math.max(lo,gap.b);
+          else if(gap.a>=station)hi=Math.min(hi,gap.a);
+          else hi=lo;
+        }
+        if(hi>lo)span(v(lo,h),v(hi,h),h?'+'+h+' мм':'±0,000',color);
+      }
+    }
     if(t) {
       const pt=V(w,t.u,t.h,t.depth);
       marker=pt;
@@ -370,7 +382,10 @@
       if(value==null)continue;
       const width=String(value).length*7.8+16;
       if((hi-lo)*len<Math.min(width+6,Math.abs(dx/len)*width+34))continue;
-      for(const k of [.5,.33,.67,.2,.8]) {
+      // A phone card can cover most of a long dimension. Try a fixed inset
+      // from either visible endpoint if proportional placements are blocked.
+      const inset=Math.min(.5,(32+Math.abs(dx/len)*width/2)/((hi-lo)*len));
+      for(const k of [.5,.33,.67,.2,.8,inset,1-inset]) {
         const t=lo+(hi-lo)*k, X=x(t),Y=y(t);
         if(behindCard(X,Y,width) || X<width/2+2 || X>W-width/2-2 || Y<14 || Y>H-14 ||
            used.some(o=>Math.abs(X-o.X)<(width+o.width)/2+4 && Math.abs(Y-o.Y)<26))continue;
