@@ -82,7 +82,7 @@ def geometry(level, accents, night_accents, layout=None):
             points = values(p['attributes']['POSITION'], 3) @ world[:3, :3].T + world[:3, 3]
             # Portable lamps and built-in strips have no separate outlet
             # coordinates for each emitter. Sample their actual geometry.
-            if name.startswith('LIB_Office_Task_Lamp_') or name == 'LIB_Child_Task_Lamp':
+            if name.startswith(('LIB_Office_Task_Lamp_', 'LIB_Child_Task_Lamp')):
                 head = points[points[:, 1] > points[:, 1].max() - .08]
                 center = (head.min(0) + head.max(0)) * .5
                 if name == 'LIB_Child_Task_Lamp':

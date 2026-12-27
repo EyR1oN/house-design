@@ -99,20 +99,21 @@ const root = path.resolve(target);
     await shot('switch900');
     assert.match(await page.innerText('#tape-msg'),/E1_024/);
     assert.match(await page.innerText('#tape-msg'),/900 від підлоги/);
+    // The glass at 1.5 m sits above the default cut plane.
+    await page.evaluate(()=>window.VIEWER_TEST.setCut(false));
     await aim([9,1.5,-5.2],[10.4,1.5,-5.2]);
     await shot('window');
     assert.match(await page.innerText('#tape-msg'),/1500 × 1530/);
-    await page.evaluate(()=>window.VIEWER_TEST.setCut(false));
-    await aim([8.3,1.4,-5.2],[9.18,2.83,-5.3]);
+    await aim([8.3,1.4,-5.2],[9.18,2.83,-5.5]);
     assert.match(await page.innerText('#tape-msg'),/L1_052/);
     // Also look up at the lamp, as in walking mode.
     await page.evaluate(()=>{window.VIEWER_TEST.controls.maxPolarAngle=Math.PI;});
-    await aim([8.3,1.4,-5.2],[9.18,2.83,-5.3]);
+    await aim([8.3,1.4,-5.2],[9.18,2.83,-5.5]);
     await shot('fixture');
     assert.match(await page.innerText('#tape-msg'),/L1_052/);
-    assert.match(await page.innerText('#tape-msg'),/1215.*1375/s);
+    assert.match(await page.innerText('#tape-msg'),/1215.*1575/s);
     await click('#i-base');
-    assert.match(await page.innerText('#tape-msg'),/1220.*1380/s);
+    assert.match(await page.innerText('#tape-msg'),/1220.*1580/s);
     await shot('fixture-raw');
     await click('#i-base');
     await aim([8.4,1.6,-6],[8.6,0,-6.1]);
@@ -147,7 +148,7 @@ const root = path.resolve(target);
     await page.evaluate(()=>window.HOUSE_ELECTRICAL_MODE.setActive(false));
     const table=await page.evaluate(()=>{
       const {Box3,models,Vector3}=window.VIEWER_TEST;
-      const bounds=new Box3().setFromObject(models[2].children.find(n=>n.name.startsWith('LIB_Bedroom_Nightstand_11')),true);
+      const bounds=new Box3().setFromObject(models[2].getObjectByName('LIB_F74_NightB'),true);
       return bounds.getCenter(new Vector3()).toArray();
     });
     await aim([table[0]-.95,table[1]+.3,table[2]],table);

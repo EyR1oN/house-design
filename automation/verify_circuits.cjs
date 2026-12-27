@@ -145,7 +145,7 @@ const root = path.resolve(target);
         return new Box3().setFromObject(node,true);
       };
       const at=(a,b)=>{if(Math.abs(a-b)>.0002)throw Error('Elevation '+a+' vs '+b)};
-      for(const n of ['LIB_Laundry_Washer_Feet_PREPARED','R9_Tower_Side_2.652','R9_Tower_Side_3.288',
+      for(const n of ['LIB_Laundry_Washer_Feet_PREPARED','LIB_Laundry_CableSide','R9_Tower_Side_3.288',
           'R11_Side_Pantry_Side_8.499','R11_Side_Pantry_Side_9.121'])at(bounds(1,n).min.y,0);
       const kit=bounds(1,'R7_Laundry_Stacking_Kit');
       at(bounds(1,'LIB_Laundry_Washer_Top_PREPARED').max.y,kit.min.y);
@@ -282,7 +282,7 @@ const root = path.resolve(target);
         function assertPose(ok,what){if(!ok)throw Error(what+' '+id);}
       }
       // Check the original assemblies and the additional viewer mechanisms separately.
-      for(const id of ['Washer','Dryer','Curtain_0','LIB_Storage_Basket'])
+      for(const id of ['Washer','Dryer','Curtain_0','LIB_Storage_Basket','ShowerFold','LIB_Sink_Access'])
         if(!ground.delete(id))throw Error('Missing '+id);
       const sashes=[...ground.keys()].filter(k=>k.startsWith('LIB_Sash_'));
       if(sashes.length!==4 || ground.size-sashes.length!==25)throw Error('Ground mechanisms: '+ground.size);
@@ -310,7 +310,7 @@ const root = path.resolve(target);
         return material;
       };
       if(face('LIB_F74_Junior0')!==face('LIB_F74_Junior1'))throw Error('Different child wardrobe finishes');
-      for(const id of ['LIB_Office_Task_Lamp_1','LIB_Office_Task_Lamp_2','LIB_Child_Task_Lamp']){
+      for(const id of ['LIB_Office_Task_Lamp_1','LIB_Office_Task_Lamp_2','LIB_Child_Task_Lamp','LIB_Child_Task_Lamp_Desk']){
         const lamp=find(id), mat=lamp.material;
         if(!mat.userData.taskOn || !bounds(lamp).containsPoint(mat.userData.deskHead) ||
            mat.userData.fixtureId!==id)throw Error('Check task lamp '+id);
@@ -345,7 +345,7 @@ const root = path.resolve(target);
       }
       return [ids.size,doors.size];
     });
-    assert.deepEqual(upper,[38+3+3,7]); // three tilting sashes and three curtain tracks
+    assert.deepEqual(upper,[38+3+3+3,7]); // sashes, curtain tracks and the three bed drawers
     await page.emulateMedia({reducedMotion:'no-preference'});
     await aim([7.35,1.42,-5.47],[6.83,1.25,-5.018]);
     assert.equal(await title(),'Двері душової');
@@ -419,7 +419,7 @@ const root = path.resolve(target);
     assert(await page.evaluate(()=>HOUSE_WIRING.active));
     assert.equal(await page.getAttribute('#wire-key button:first-of-type','aria-pressed'),'true');
     await wiring();
-    await aim([8.3,1.4,-5.2],[9.18,2.83,-5.3]);
+    await aim([8.3,1.4,-5.2],[9.18,2.83,-5.5]);
     assert(await pressed('i-route') && await pressed('i-measure'));
     console.log(await page.innerText('#tape-msg'));
     assert.match(await page.innerText('#tape-msg'),/L1_052/);

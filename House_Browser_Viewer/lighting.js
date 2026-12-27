@@ -291,7 +291,7 @@
           mesh.material.userData.hoodLight = true;
           mesh.material.userData.fixtureId = id;
         }
-        if (mesh.name.startsWith('LIB_Office_Task_Lamp_') || mesh.name === 'LIB_Child_Task_Lamp') {
+        if (node.userData.task_lens) {
           mesh.material = mesh.material.clone();
           mesh.material.userData.fixtureId = id;
           mesh.material.userData.taskOn = {value:Number(enabled(id))};

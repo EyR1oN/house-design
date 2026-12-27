@@ -5,7 +5,8 @@
   const controllers=new Map();
   const extra = [
     ['Living_LED','LED вітальні',1],['Bedroom_LED','LED спальні',2],
-    ['Hood','Світло витяжки',1],['LIB_Child_Task_Lamp','Лампа в дитячій',2],
+    ['Hood','Світло витяжки',1],['LIB_Child_Task_Lamp','Лампа біля дитячого ліжка',2],
+    ['LIB_Child_Task_Lamp_Desk','Лампа на письмовому столі',2],
     ['LIB_Office_Task_Lamp_1','Лампа біля балкона',2],['LIB_Office_Task_Lamp_2','Лампа біля входу',2]
   ];
   for (const [id,name,floor] of extra) rows.push({id,name,floor,kind:id.endsWith('LED')?'LIGHT_POINT':'LOCAL'});

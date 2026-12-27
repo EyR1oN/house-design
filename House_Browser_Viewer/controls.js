@@ -178,6 +178,12 @@
         node.position.copy(position);
         if(angle){
           node.position.sub(delta).applyAxisAngle(axis,angle*value).add(delta);
+          // A folding leaf rotates about the moving hinge on its neighbour.
+          if(data.fold_parent){
+            const base=unit.parts.find(p=>p.node.name===data.fold_parent);
+            const joint=delta.clone().sub(base.delta).applyAxisAngle(base.axis,base.angle*value).add(base.delta);
+            node.position.add(joint.sub(delta));
+          }
           if(unit.contact){
             const contact=unit.contact;
             contact.quaternion.setFromAxisAngle(axis,angle*value);

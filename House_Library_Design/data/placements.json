@@ -1857,8 +1857,8 @@
         9.390000343322754
       ],
       [
-        5.090000152587891,
-        5.510000228881836
+        5.29,
+        5.71
       ],
       [
         2.7850000858306885,
@@ -2792,8 +2792,8 @@
     "license": "royalty_free",
     "bounds": [
       [
-        7.974999904632568,
-        8.225000381469727
+        7.875,
+        8.125
       ],
       [
         0.8700000047683716,
@@ -8954,7 +8954,7 @@
     "bounds": [
       [
         6.06,
-        6.89
+        6.87
       ],
       [
         6.435,
@@ -8984,7 +8984,7 @@
     "bounds": [
       [
         6.06,
-        6.89
+        6.87
       ],
       [
         6.435,
@@ -9212,6 +9212,71 @@
     ],
     "objects": [
       "LIB_F74_Horizon"
+    ]
+  },
+  {
+    "label": "Child_Task_Lamp_Desk",
+    "role": "desk_lamp",
+    "group": "Child_Room",
+    "level": 2,
+    "source_url": "https://www.blenderkit.com/asset-gallery-detail/a65e7882-2580-43a1-bf12-009357404065/",
+    "license": "royalty_free",
+    "bounds": [
+      [
+        7.999,
+        8.131
+      ],
+      [
+        1.62,
+        2.02
+      ],
+      [
+        3.967,
+        4.3562
+      ]
+    ],
+    "scale": [
+      0.65,
+      0.65,
+      0.65
+    ],
+    "objects": [
+      "LIB_Child_Task_Lamp_Desk"
+    ]
+  },
+  {
+    "label": "Storage_Wall_Sconce",
+    "role": "sconce",
+    "group": "Stair_storage",
+    "level": 1,
+    "source_url": "https://www.blenderkit.com/asset-gallery-detail/31efb392-2e16-4b9c-8046-8bf1f5f1f56c/",
+    "license": "royalty_free",
+    "scale": [
+      1.0,
+      1.0,
+      0.6122445881442772
+    ],
+    "bounds": [
+      [
+        6.37,
+        6.49
+      ],
+      [
+        8.815,
+        8.935
+      ],
+      [
+        1.41,
+        1.71
+      ]
+    ],
+    "objects": [
+      "L1_059",
+      "L1_059_Library_1",
+      "L1_059_Library_2",
+      "L1_059_Library_3",
+      "L1_059_Library_4",
+      "L1_059_Library_5"
     ]
   }
 ]
