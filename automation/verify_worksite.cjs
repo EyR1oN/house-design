@@ -58,7 +58,7 @@ const path=require('node:path');
      const path=a.models[1].getObjectByName('LIB_Yard_Walk');
      return [pins.length,pins.find(m=>m.userData.install.t.zone)?.userData.install.w.room,path.userData.viewer_exterior_navigation];
    });
-   const path=await p.evaluate(()=>{
+   const blocked=await p.evaluate(()=>{
      const check=HOUSE_WALK.positionAllowed;
      const bad=[];
      for(let i=0;i<=133;i++){
@@ -70,7 +70,7 @@ const path=require('node:path');
      }
      return bad;
    });
-   assert.deepEqual(path,[]);
+   assert.deepEqual(blocked,[]);
    assert.deepEqual(n,[10,'Кухня','surface']);
    await aim([9.25,1.5,-4.33],[10.30,1.41,-4.275]);
    assert.match(await p.innerText('#i-title'),/Котел/);
@@ -95,7 +95,8 @@ const path=require('node:path');
    await p.waitForFunction(()=>document.querySelector('#survey-status').textContent.includes('Додано 0'));
    await click('#i-close');
    await aim([9.74,4.68,-5.965],[9.78,4.52,-7.11]);
-   assert.match(await p.innerText('#tape-msg'),/Виступ під полицею/);
+   assert.match(await p.innerText('#i-title'),/Виступ під полицею/);
+   assert.match(await p.innerText('#tape-msg'),/Довжина 1179 · висота 2640/);
    await shot('wall');
    await click('#i-close');
    await toggle('electrical-toggle');
