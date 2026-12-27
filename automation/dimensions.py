@@ -76,7 +76,11 @@ ROOMS = {
             ('Умивальник', 'N', 5480, 8460, 11400),
             ('Вхід', 'E', 8460, 5480, 7370),
             ('Вікно', 'W', 11400, 5480, 7370),
-            ('До спальні', 'S', 7370, 8460, 11400)],
+            ('За унітазом', 'S', 7370, 8460, 9231),
+            ('Бік виступу', 'W', 9231, 7110, 7370, 'oi'),
+            ('Виступ під полицею', 'S', 7110, 9231, 10400, 'oo'),
+            ('Бік біля ванни', 'E', 10400, 7110, 7370, 'oi'),
+            ('За ванною', 'S', 7370, 10400, 11400)],
         'Гардеробна': [
             ('Вхід', 'W', 6910, 4300, 7030),
             ('До дитячої', 'N', 4300, 5490, 6910),
@@ -181,6 +185,8 @@ def add_dimensions(template):
     js = js.replace('__LIGHT_POINTS__', json.dumps(light_points(), separators=(',', ':')))
     css += '\n' + (viewer / 'wiring.css').read_text(encoding='utf8')
     js += '\n' + (viewer / 'wiring.js').read_text(encoding='utf8')
+    js += '\n' + (viewer / 'worksite.js').read_text(encoding='utf8').replace(
+        '__SERVICES__', json.dumps(json.loads((DATA / 'plumbing_fixture_points.json').read_text(encoding='utf-8-sig')), separators=(',', ':')))
     js += '\n' + (viewer / 'object_menu.js').read_text(encoding='utf8')
     data = json.dumps(schedule(), ensure_ascii=False, separators=(',', ':'))
     if template.count('__DIMENSIONS__') != 1:

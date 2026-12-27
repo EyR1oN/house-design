@@ -34,9 +34,9 @@
     "room": "Ground_WC",
     "level": 1,
     "type": "SHOWER_MIXER",
-    "x_m": 5.75,
-    "y_m": 3.97,
-    "height_aff_m": 1.04,
+    "x_m": 5.516,
+    "y_m": 4.37,
+    "height_aff_m": 1.05,
     "status": "PROPOSED_CONNECTION_POINT"
   },
   {
@@ -64,9 +64,9 @@
     "room": "Upper_Bath",
     "level": 2,
     "type": "BATH_MIXER",
-    "x_m": 11.36,
-    "y_m": 6.37,
-    "height_aff_m": 0.76,
+    "x_m": 10.971,
+    "y_m": 7.288,
+    "height_aff_m": 0.563,
     "status": "PROPOSED_CONNECTION_POINT"
   },
   {
@@ -91,11 +91,11 @@
   },
   {
     "id": "P1_BOILER_CONNECTION_ZONE",
-    "room": "Laundry",
+    "room": "Kitchen",
     "level": 1,
     "type": "BOILER_SERVICE_ZONE",
     "x_m": 10.3,
-    "y_m": 2.88,
+    "y_m": 4.275,
     "height_aff_m": 1.41,
     "status": "PROPOSED_ONLY_GAS_FLUE_CONDENSATE_ENGINEERING_REQUIRED"
   }

@@ -59,6 +59,7 @@
     $(open ? 'dismiss' : 'settings-toggle').focus({preventScroll:true});
   }
   window.addEventListener('wiretoggle',()=>sheet(false));
+  window.addEventListener('plumbingtoggle',()=>sheet(false));
   $('veil').onclick = $('dismiss').onclick = () => sheet(false);
   $('settings-toggle').onclick = () => sheet(true);
   $('fold').onclick = () => body.classList.add('folded');

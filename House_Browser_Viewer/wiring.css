@@ -1,3 +1,9 @@
+#inspect #work-info{margin-top:8px;padding:8px 10px;background:#e0f1f4;border-radius:10px;font-size:12px;color:#18465b;line-height:1.4;overflow-wrap:anywhere}
+#survey-files{font-size:13px;color:var(--green);margin-top:5px}
+#survey-files summary{padding:10px 1px;cursor:pointer}
+#survey-files div{display:flex;gap:6px}
+#survey-files p{font-size:12px;margin:6px 0}
+#survey-inputs input{flex:none}
 #wire-key{position:absolute;top:calc(var(--top) + 57px);left:50%;transform:translateX(-50%);display:flex;gap:3px;align-items:center;background:var(--panel);box-shadow:var(--shadow);border-radius:16px;padding:3px 5px 3px 12px;font-size:13px;white-space:nowrap}
 #wire-key button{min-height:40px;min-width:35px;padding:0 8px;gap:4px;font-size:inherit;border-radius:12px}
 #wire-key strong{margin-right:5px}
@@ -31,3 +37,12 @@
 }
 @media(max-height:540px){.compact.inspecting #wire-key{display:none}}
 .compact.walk-mode.inspecting #wire-key,.looking #wire-key{display:none}
+@media(max-width:600px) and (orientation:portrait){
+  .compact #inspect{scroll-padding-block:60px 8px}
+  .compact:not(.walk-mode) #inspect{max-height:calc(50% - var(--bottom) - 78px)}
+  .compact.walk-mode #inspect{max-height:calc(50% - var(--top) - 79px)}
+  .compact #inspect .i-head{position:sticky;top:-10px;z-index:1;background:var(--panel);padding-block:4px}
+  .compact #inspect #i-tools{margin-top:6px}
+  .compact #survey-files[open]{padding-bottom:10px}
+  body.compact #inspect:has(#survey:not([hidden]) #survey-form:not([hidden]),#i-form:not([hidden]),#survey-files[open]:not([hidden])){max-height:calc(100% - var(--top) - 150px)}
+}
