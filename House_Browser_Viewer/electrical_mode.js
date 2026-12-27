@@ -16,12 +16,12 @@
 
   function keepByName(name) {
     if (!name) return null;
-    if (/^LIB_(?:Office_Task_Lamp_[12]|Child_Task_Lamp)$/i.test(name)) return false;
+    if (/^LIB_(?:Office_Task_Lamp_[12]|Child_Task_Lamp(?:_Desk)?)$/i.test(name)) return false;
     if (/^(?:Walls|PART_R_|PART_Electrical_|E[12]_)/i.test(name)) return true;
     if (/^LIB_.*(?:socket|switch|outlet|data|fan_point|connection)/i.test(name)) return true;
     if (/^(?:R_STAIR_|R3_Stair_|R3_LED_|R7_TV_|R18_Ceiling_)/.test(name)) return true;
     if (name === 'R_L2_STRUCTURAL_SLAB' || name === 'R_L2_SCREED') return true;
-    // Built-in hood lights are fixed fixtures, unlike the two portable desk lamps.
+    // Built-in hood lights are fixed fixtures, unlike portable lamps.
     if (/^R15_Hood_Underside_Light_/i.test(name)) return true;
     if (name === 'Corner_LED_strip' || name === 'PART_DESIGN_Lighting_Decor') return true;
     if (/^LIB_Door_/i.test(name)) return true;
@@ -68,6 +68,7 @@
   }
 
   function setEnabled(value) {
+    window.dispatchEvent(new Event('housebeforevisibility'));
     enabled = value;
     window.HOUSE_LIGHTING?.setElectrical(enabled);
     if (enabled) {

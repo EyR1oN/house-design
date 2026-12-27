@@ -75,8 +75,9 @@
       return path;
     }
     if(p.id==='L1_059'){
-      // The fixture sits under the flight, past the storage door jamb.
-      path.push([6.645,y,Z],[6.645,top,Z]);
+      // Join the switch riser on the other face of the same partition.
+      const [sx,,sz]=drop(devices.get('E1_020_SWITCH')).at(-1);
+      path.push([X,y,sz],[sx,y,sz],[sx,top,sz]);
       return path;
     }
     if(X>10.9 && !upper)X=10.37;

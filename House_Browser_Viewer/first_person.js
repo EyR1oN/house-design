@@ -206,7 +206,7 @@
         }
         continue;
       }
-      if (part.userData.curtain!=null) continue;
+      if (part.userData.curtain!=null || (!part.visible && part.name==='LIB_F69_OvenBase')) continue;
       if (part.userData.cabinet_motion || part.userData.boiler_hinge) {
         const box=new api.Box3().setFromObject(part);
         const item={minX:box.min.x,maxX:box.max.x,minZ:box.min.z,maxZ:box.max.z,minY:box.min.y,maxY:box.max.y};

@@ -77,12 +77,52 @@ const path=require('node:path');
      for(const [k,v] of [['LIB_F69_Pan1','LIB_F69_Bar11'],['LIB_F74_Junior0','LIB_F74_Junior1'],['LIB_F69_Drainer','LIB_F69_Waste']]){
        c.toggle(k);c.toggle(v);check(!c.open(k)&&c.open(v),k+' collision');c.toggle(v);
      }
+     const bounds=n=>new VIEWER_TEST.Box3().setFromObject(n,true);
+     const node=(f,id)=>models[f].getObjectByName(id);
+     c.toggle('ShowerFold');
+     for(const part of units.get('ShowerFold')){
+       const b=bounds(part);
+       check(b.min.x>6.21 && b.max.x<6.38 && b.min.z>-4.84 && b.max.z< -4.37,'Folded shower clearance');
+     }
+     c.toggle('ShowerFold');
+     for(const id of ['ChildBed1','ChildBed2','ChildBed3']){
+       c.toggle(id);
+       check(units.get(id).length===3 && units.get(id).every(n=>bounds(n).max.x<7.12),'Bed clearance '+id);
+       c.toggle(id);
+     }
+     for(const id of ['LIB_F74_Closet10','LIB_F74_Closet11']){
+       c.toggle(id);
+       check(bounds(node(2,id)).max.x<6.871,'Wardrobe mirror clearance');
+       c.toggle(id);
+     }
+     check(bounds(node(2,'E2_048_SOCKET')).min.y>4.16,'Wardrobe outlet');
+     check(bounds(node(2,'LIB_Child_Desk_Books')).max.x<8.13,'Desk books');
+     const sconce=models[1].children.filter(n=>n.name.startsWith('L1_059'));
+     check(sconce.length===6&&!node(1,'LIB_Ground_Flush_Storage'),'Storage sconce assembly');
+     const fixture=sconce.reduce((box,n)=>box.union(bounds(n)),new VIEWER_TEST.Box3());
+     check(Math.abs(fixture.max.x-6.49)<.001 && Math.abs(fixture.min.x-6.37)<.001 &&
+       fixture.min.z> -8.936 && fixture.max.z< -8.814 &&
+       Math.abs(fixture.min.y-1.41)<.001 && Math.abs(fixture.max.y-1.71)<.001,'Storage wall mount');
+     const storageSwitch=HOUSE_CIRCUITS.controls(HOUSE_CIRCUITS.devices.get('E1_020_SWITCH'))[0];
+     check(storageSwitch.loads.join(',')==='L1_059','Storage light independent of stairs');
+     for(const id of ['L1_059','LIB_Child_Task_Lamp_Desk']){
+       const device=HOUSE_CIRCUITS.devices.get(id);
+       const control=id==='L1_059'?storageSwitch:HOUSE_CIRCUITS.controls(device)[0],state=HOUSE_LIGHTING.enabled(id);
+       control.toggle();
+       check(HOUSE_LIGHTING.enabled(id)!==state,'Light did not toggle '+id);
+       control.toggle();
+     }
      const count=prefix=>[...units.keys()].filter(k=>k.startsWith(prefix)).length;
      check(count('LIB_Sash_')===7 && count('Curtain_')===4 && stock.length>=30,'missing mechanisms');
      return {units:units.size,stored:stock.length,parts:original.size};
    });
    console.log(report);
    for(const [id,eye,target] of [
+     ['ShowerFold',[5.94,1.51,-5.54],[6.05,1.32,-4.81]],
+     ['ChildBed2',[7.01,3.90,-1.79],[6.49,3.51,-1.79]],
+     ['LIB_Sink_Access',[9.22,.11,-5.56],[9.82,.05,-5.56]],
+     ['LIB_F69_Waste',[9.17,.44,-5.41],[9.75,.45,-5.41]],
+     ['LIB_F69_OvenBase',[8.88,.53,-5.52],[8.88,.22,-4.61]],
      ['Washer',[8.84,1.09,-3.28],[9.7,.44,-3.45]],
      ['Dryer',[8.84,1.49,-3.28],[9.7,1.32,-3.45]],
      ['LIB_Sash_1_2',[9.13,1.58,-5.34],[10.59,1.72,-5]],
@@ -102,6 +142,25 @@ const path=require('node:path');
      assert.equal(await p.locator(button).count(),1,id);
      await click(button);
      assert(await p.evaluate(k=>HOUSE_CABINETS.open(k),id),id);
+     if(id==='LIB_F69_Waste'){
+       await click(button);
+       await click('#i-actions button:nth-child(2)');
+       assert(await p.evaluate(()=>HOUSE_CABINETS.open('LIB_Sink_Access')));
+       await click(button);
+       assert(!await p.evaluate(()=>HOUSE_CABINETS.open('LIB_Sink_Access')));
+       await click('#i-close');
+       continue;
+     }
+     if(id==='LIB_F69_OvenBase'){
+       const drawerVisible=()=>p.evaluate(()=>VIEWER_TEST.models[1].getObjectByName('LIB_F69_OvenBase').visible);
+       await click('#i-actions button:nth-child(2)');
+       assert(!await drawerVisible());
+       assert.match(await p.innerText('#tape-msg'),/E1_008/);
+       await click('#i-actions button');
+       assert(await drawerVisible());
+       await p.evaluate(k=>HOUSE_CABINETS.toggle(k),id);
+       continue;
+     }
      await click(button);
      assert(!await p.evaluate(k=>HOUSE_CABINETS.open(k),id),id);
      await click('#i-close');

@@ -486,6 +486,6 @@
     if(node.name.startsWith('R3_LED_Closet_'))return 'L2_114';
     if(mesh.material.name==='WEB_R3 LED warm dimmable diffuser')return 'Bedroom_LED';
     if(node.name.startsWith('R15_Hood_Underside_Light'))return 'Hood';
-    if(/^LIB_(Child_Task_Lamp|Office_Task_Lamp_[12])$/.test(node.name))return node.name;
+    if(/^LIB_(Child_Task_Lamp(?:_Desk)?|Office_Task_Lamp_[12])$/.test(node.name))return node.name;
     return lampPoint(node)?.id;
   }

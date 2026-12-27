@@ -138,9 +138,9 @@
                         + totalSpecular*(.65+.38*edgeLight);
           diffuseColor.a = .062+.25*edgeLight+.055*nightMode;
           ${kind==='shower' ? `
-            // Polished edge of the fixed 8 mm pane in PART_DESIGN_WC.
+            // The horizontal polished edges keep their height as the leaves fold.
             vec2 pos = (cameraPosition - vViewPosition * mat3(viewMatrix)).xy;
-            float rim = min(6.359-pos.x,2.027-pos.y);
+            float rim = min(pos.y-.037,2.027-pos.y);
             float bevel = 1.-smoothstep(.002,.004+fwidth(rim),rim);
             outgoingLight = mix(outgoingLight,vec3(.19,.32,.32),bevel);
             diffuseColor.a += .052+.39*bevel;

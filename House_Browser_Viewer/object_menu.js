@@ -235,6 +235,27 @@
     actions.append(b);
     return b;
   }
+  // Service view lasts only while inspecting the outlet. Restore the drawer
+  // before the global furniture toggle snapshots each object's visibility.
+  let detached;
+  function restoreDrawer(){
+    if(!detached)return;
+    detached.visible=true;
+    detached=null;
+    window.HOUSE_WALK?.refreshDining();
+    api.markDirty();
+  }
+  function inspectOvenOutlet(node){
+    const id='E1_008_SOCKET', device=circuits.devices.get(id);
+    const w=dim.walls.find(w=>w.points.some(p=>p.id===id));
+    if(!devices)indexDevices();
+    if(!device || !w || !devices.has(id))return;
+    detached=node;
+    node.visible=false;
+    window.HOUSE_WALK?.refreshDining();
+    select({id,w,t:w.points.find(p=>p.id===id),device,index:0,name:device.name,targets:devices.get(id)});
+  }
+  window.addEventListener('housebeforevisibility',restoreDrawer);
   function update(){
     if(!current)return;
     const {name,device:p,w,node,index,action:kind}=current;
@@ -259,6 +280,7 @@
         b.append(state);
       });
       note=circuits.detail(p,index);
+      if(detached)action('Повернути шухляду',close);
       if(keys[index]?.fan)note+='  Умовний стан вентилятора.';
     } else if(kind==='cabinet') {
       const key=current.cabinet;
@@ -269,6 +291,14 @@
         window.HOUSE_CABINETS.toggle(key);
         update();
       }).className='i-primary';
+      if(key==='LIB_F69_OvenBase' && opened && !window.HOUSE_CABINETS.busy)
+        action('Зняти шухляду для доступу до розетки',()=>inspectOvenOutlet(node));
+      if(key==='LIB_F69_Waste')action('Доступ до розетки посудомийки',()=>{
+        const panel=node.parent.getObjectByName('LIB_Sink_Access');
+        if(!window.HOUSE_CABINETS.open(panel.name))window.HOUSE_CABINETS.toggle(panel.name);
+        select({node:panel,name:panel.userData.label_uk,floor:1,action:'cabinet',cabinet:panel.name,
+          members:[panel],targets:[panel]});
+      });
     } else if(kind) {
       const boiler=kind==='boiler', opened=boiler?window.HOUSE_BOILER.open:window.HOUSE_TABLES.state===kind;
       const label=boiler?(opened?'Закрити шафу':'Відкрити шафу'):
@@ -327,6 +357,7 @@
     panel.scrollTop=0;
   }
   function close(){
+    restoreDrawer();
     hover=down=current=null;
     wiring.select(null);
     if(!panel.hidden) {
@@ -340,6 +371,7 @@
     highlight();
   }
   function toggleTape(keepAim=false){
+    restoreDrawer();
     if(ruling){close();return;}
     if(!keepAim)window.HOUSE_WALK.release();
     show();
@@ -518,6 +550,7 @@
   },true);
 
   function select(item){
+    if(item?.id!=='E1_008_SOCKET')restoreDrawer();
     if(!item){close();return;}
     show();
     current=item;
