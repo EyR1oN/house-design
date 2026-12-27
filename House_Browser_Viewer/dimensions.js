@@ -75,7 +75,15 @@
       const mat = Array.isArray(m)?m[hit.face.materialIndex]:m;
       return !mat.visible || mat.clippingPlanes?.some(p=>p.distanceToPoint(pt)<-.0001);
     };
-    const hit=hits.sort((a,b)=>a.distance-b.distance).find(h=>h.face && !clipped(h,h.point));
+    hits.sort((a,b)=>a.distance-b.distance);
+    if(mode!=='tape' && window.HOUSE_WORK.active){
+      const pin=hits.find(h=>h.object.userData.install && !clipped(h,h.point) && window.HOUSE_WORK.overlay(h.object,camera));
+      if(pin){
+        const part=pin.object, sel=part.userData.install;
+        return {...sel,id:sel.t.id,part,mesh:part,hit:pin.point};
+      }
+    }
+    const hit=hits.find(h=>h.face && (mode!=='tape' || !h.object.userData.install) && !clipped(h,h.point));
     if(mode!=='tape') {
       const gap=ceilingHit(query,hit?.distance ?? query.far);
       if(gap)return {lamp:gap.lamp,id:gap.lamp.id};

@@ -69,4 +69,5 @@ body:not(.looking) #aim-tip,.inspecting #aim-tip{display:none}
   #night-toggle:before{content:"N"}
   #electrical-toggle:before{content:"B"}
   #wiring-toggle:before{content:"V"}
+  #plumbing-toggle:before{content:"G"}
 }

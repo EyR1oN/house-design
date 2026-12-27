@@ -300,16 +300,15 @@
         'Підлога ±0,000 · контроль +'+dim.params[floor()].mark+' мм';
     }
     if(measuring)dim.measure(current,rough);else dim.clear();
-    $('survey').hidden=!(measuring && (work.active || current.t && p?.xyz));
-    if(!$('survey').hidden)showSurvey();
-    $('survey-files').hidden=!work.active;
+    $('survey').hidden=!measuring;
+    if(measuring)showSurvey();
+    $('survey-files').hidden=$('survey').hidden;
     const info=$('work-info');
-    info.hidden=!work.active;
-    if(work.active){
-      info.textContent=current.t?.zone?'Зона котла за 3D-моделлю. Точки підключення визначає проєктант.':
-        current.t?.kind==='SERVICE'?current.t.id+' · орієнтир підключення, без траси труб':
-        p?.xyz?wiring.breakdown(p,index):'Розмітка · усі розміри за моделлю, у мм';
-    }
+    info.textContent=!measuring?'':
+      current.t?.zone?'Зона котла за 3D-моделлю. Точки підключення визначає проєктант.':
+      current.t?.kind==='SERVICE'?'Орієнтир підключення. Траси труб поки не визначені.':
+      p?.xyz && p.kind!=='PANEL'?wiring.breakdown(p,index):'';
+    info.hidden=!info.textContent;
     highlight();
   }
   function show(){
@@ -450,7 +449,10 @@
     }catch{$('survey-status').textContent='Файл не вдалося прочитати. Оберіть JSON з цього переглядача.';}
     e.target.value='';
   };
-  window.addEventListener('worktoggle',close);
+  window.addEventListener('plumbingtoggle',()=>{
+    resetAim();
+    if(current?.t?.kind==='SERVICE' && !work.active)close();
+  });
   $('i-close').onclick=close;
   $('i-measure').onclick=()=>{measuring=!measuring;update();};
   $('i-base').onclick=()=>{rough=!rough;update();};
@@ -541,7 +543,7 @@
   const shortcuts=[
     ['R','Розміри й траса під прицілом'],['Пробіл','Дія або світло'],['1 / 2','Ліва / права клавіша'],
     ['Z','Розміри'],['T','Траса точки'],['C','Чистові / чорнові'],['X','Закрити картку'],
-    ['B','Меблі'],['V','Проводка поверху'],['G','Розмітка для майстрів'],['N','День / ніч'],['P','Прогулянка / вихід'],
+    ['B','Меблі'],['V','Проводка поверху'],['G','Сантехніка'],['N','День / ніч'],['P','Прогулянка / вихід'],
     ['M','Рулетка · Пробіл для точки'],['WASD','Рух'],['Q / E','Поворот'],['Esc / F','Курсор / огляд']
   ];
   $('viewport').insertAdjacentHTML('beforeend',`
@@ -584,7 +586,7 @@
     },140);
   }
   const modes={
-    KeyG:['work-toggle','Розмітку вимкнено','Розмітка · блакитні точки води, охра — котел'],
+    KeyG:['plumbing-toggle','Сантехніку приховано','Сантехніка · блакитні точки води й зливу, охриста — котел'],
     KeyB:['electrical-toggle','Меблі видно','Меблі сховано'],
     KeyV:['wiring-toggle','Проводку сховано','Проводку видно'],
     KeyN:['night-toggle','День','Ніч']

@@ -213,8 +213,8 @@
     span(A,B,mm(size.x)); span(A,C,mm(size.z)); span(A,D,mm(size.y),blue);
     const parts=[`По підлозі ${mm(size.x)} × ${mm(size.z)}`,`Висота ${mm(size.y)}`];
     item.workRefs=[['width','Розмір X',mm(size.x)],['depth','Розмір Y',mm(size.z)],['height','Висота',mm(size.y)]];
-    if(window.HOUSE_WORK.active && !node.userData.proposal && floor<=2){
-      const c=box.getCenter(vector()),z0=base(floor)*.001, p=params[floor];
+    if(!node.userData.proposal && floor<=2){
+      const c=box.getCenter(vector()),z0=base(floor)*.001;
       const h=Math.round((min.y-z0)*1000);
       if(h>1){
         span(A,vector().set(A.x,z0,A.z),h,amber);
@@ -238,8 +238,8 @@
         parts.push(`${w.title} · ${value}`);
       }
     }
-    describe(name+' · габарити, мм',parts,window.HOUSE_WORK.active?
-      (node.userData.proposal?'Ескіз благоустрою':'Поточне положення · до площин стін моделі'):'');
+    describe(name+' · габарити, мм',parts,
+      node.userData.proposal?'Ескіз благоустрою':'Поточне положення · до площин стін моделі');
   }
   function surfaceBelow(w,t) {
     const root=api.models[w.floor];
@@ -270,14 +270,13 @@
   }
   function measureWall(s) {
     const {w,t,o}=s;
-    const work=window.HOUSE_WORK.active;
     const clean=dimClean(w);
     const {a,b,top,bottom,p,width,external,points:catalog}=layout();
     const L=reverse(w)?b:a, R=reverse(w)?a:b, mid=(a+b)/2;
     const v=(u,h)=>V(w,u,h);
     const title=`${w.room} · ${w.title}`, datum=external || w.room.startsWith('Сходи')?'від рівня поверху':raw()?'від бетону':'від підлоги';
     const hint=external?'За моделлю · мм':'Попередньо · мм';
-    if(!s.levels && !external && !o && (work || window.HOUSE_WIRING?.active)) {
+    if(!s.levels && !external && !o) {
       const station=t?.u ?? mid;
       for(const [h,color] of [[0,green],[p.mark,blue]]) {
         let lo=a,hi=b;
@@ -298,25 +297,23 @@
       span(pt,V(w,L,t.h,t.depth),left);
       span(pt,V(w,R,t.h,t.depth),right);
       const details=[`${t.h-origin} ${datum}`,`ліворуч ${left}`,`праворуч ${right}`];
-      if(work){
-        const rise=p.mark-t.h;
-        if(!external && Math.abs(rise)>1){
-          const u=t.u+(t.u<=mid?1:-1)*Math.min(125,width/4);
-          span(v(u,t.h),v(u,p.mark),Math.abs(rise),amber);
-          details.push(`${rise>0?'Нижче':'Вище'} контрольної на ${Math.abs(rise)}`);
-        }
-        const drop=Math.abs(t.depth-w.plane);
-        if(drop>1 && t.kind==='SERVICE')details.push(`Від площини стіни ${drop}`);
-        const actual=window.HOUSE_WORK.read(t.id);
-        if(Number.isInteger(actual?.height)){
-          const edge=w.ends[reverse(w)?1:0];
-          const datumX=(reverse(w)?w.b:w.a)+(reverse(w)?-1:1)*(edge==='i'?1:edge==='o'?-1:0)*(external?0:p.wall);
-          const x=actual.left==null?t.u:datumX+(reverse(w)?-1:1)*actual.left;
-          const fact=V(w,x,actual.height,t.depth);
-          span(pt,fact,null,amber);
-          span(fact.clone().add(vector().set(.036,.036,0)),fact.clone().sub(vector().set(.036,.036,0)),null,amber);
-          span(fact.clone().add(vector().set(0,-.036,.036)),fact.clone().sub(vector().set(0,-.036,.036)),null,amber);
-        }
+      const rise=p.mark-t.h;
+      if(!external && Math.abs(rise)>1){
+        const u=t.u+(t.u<=mid?1:-1)*Math.min(125,width/4);
+        span(v(u,t.h),v(u,p.mark),Math.abs(rise),amber);
+        details.push(`${rise>0?'Нижче':'Вище'} контрольної на ${Math.abs(rise)}`);
+      }
+      const drop=Math.abs(t.depth-w.plane);
+      if(drop>1 && t.kind==='SERVICE')details.push(`Від площини стіни ${drop}`);
+      const actual=window.HOUSE_WORK.read(t.id);
+      if(Number.isInteger(actual?.height)){
+        const edge=w.ends[reverse(w)?1:0];
+        const datumX=(reverse(w)?w.b:w.a)+(reverse(w)?-1:1)*(edge==='i'?1:edge==='o'?-1:0)*(external?0:p.wall);
+        const x=actual.left==null?t.u:datumX+(reverse(w)?-1:1)*actual.left;
+        const fact=V(w,x,actual.height,t.depth);
+        span(pt,fact,null,amber);
+        span(fact.clone().add(vector().set(.036,.036,0)),fact.clone().sub(vector().set(.036,.036,0)),null,amber);
+        span(fact.clone().add(vector().set(0,-.036,.036)),fact.clone().sub(vector().set(0,-.036,.036)),null,amber);
       }
       const edges=w.openings.flatMap(g=>[g.a,g.b].map(u=>({g,u,d:Math.abs(t.u-u)})))
         .filter(e=>t.u<e.g.a || t.u>e.g.b).sort((i,j)=>i.d-j.d);
@@ -379,11 +376,11 @@
       describe(`${w.floor} поверх · підлога ±0,000`, [`бетон −${p.floor}`,`контроль +${p.mark}`,`стеля ${top}`],hint);
     } else {
       s.workRefs=[['width','Довжина стіни',clean.width],['height','Чиста висота',clean.height]];
-      const y=work?Math.min(top-50,p.mark+350):Math.min(1000,top/2);
+      const y=Math.min(top-50,p.mark+350);
       span(v(a,y),v(b,y),width);
       span(v(mid,bottom),v(mid,top),top-bottom,blue);
       for(const g of w.openings)span(v(g.a,g.top),v(g.b,g.top),g.b-g.a,amber);
-      if(work && indoor(w)){
+      if(indoor(w)){
         span(v(a,top),v(b,top),number(top)+' м',amber);
         // Keep floor and ceiling datums on the selected face, including the return.
         for(const pnt of w.points){
@@ -391,7 +388,7 @@
         }
       }
       describe(title,[`Довжина ${width}`,`висота ${top-bottom}`,`прорізів ${w.openings.length}`],
-        work&&indoor(w)?hint+' · відлік від ±0,000 · контроль +'+p.mark:hint);
+        indoor(w)?hint+' · відлік від ±0,000 · контроль +'+p.mark:hint);
     }
   }
 
