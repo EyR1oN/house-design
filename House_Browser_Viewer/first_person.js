@@ -213,7 +213,7 @@
         addToGrid(dining,item.minX,item.maxX,item.minZ,item.maxZ,item);
         continue;
       }
-      if (!part.name.startsWith('LIB_Dining_') || part.userData.diningHidden) continue;
+      if (part.userData.diningHidden || !(part.userData.dining_stow || part.name.startsWith('LIB_Dining_'))) continue;
       part.traverse(node=>{if (node.isMesh) addObstacleBox(node,dining);});
     }
   }
@@ -227,7 +227,16 @@
       root.updateMatrixWorld(true);
       root.traverse(mesh => {
         if (!mesh.isMesh || !mesh.geometry?.attributes?.position) return;
-        const exterior = mesh.userData.viewer_exterior_navigation;
+        const exterior = mesh.userData.viewer_exterior_navigation || mesh.parent.userData.viewer_exterior_navigation;
+        // Long fence sections exceed the furniture size filter. Keep each side
+        // separate, and leave gates to the existing moving-leaf collision grid.
+        if(exterior==='obstacle' && mesh.parent.name.startsWith('LIB_Yard_') &&
+           !mesh.parent.userData.cabinet_motion){
+          const {min,max}=new api.Box3().setFromObject(mesh,true);
+          addToGrid(obstacles,min.x,max.x,min.z,max.z,
+            {minX:min.x,maxX:max.x,minZ:min.z,maxZ:max.z,minY:min.y,maxY:max.y});
+          return;
+        }
         if (exterior === 'ignore') return;
         if (exterior === 'railing') {
           // The top rail represents a barrier from the deck up to hand height.
@@ -285,7 +294,7 @@
         // doorway as one giant furniture obstacle.
         if (mesh.userData.viewer_clip_with_walls) return;
         for (let node = mesh; node; node = node.parent) {
-          if (node.userData.cabinet_motion || node.userData.boiler_hinge || node.name.startsWith('LIB_Dining_') || node.userData?.diningHidden) return;
+          if (node.userData.cabinet_motion || node.userData.boiler_hinge || node.name.startsWith('LIB_Dining_') || node.userData.dining_stow || node.userData.diningHidden) return;
         }
         if (isPartOf(mesh, 'LIB_Living_Corner_Sofa')) return;
         addObstacleBox(mesh);

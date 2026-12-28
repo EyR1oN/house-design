@@ -96,6 +96,7 @@
   // One entry per movable front, including its handle and stored contents.
   function setupCabinets() {
     const units=new Map(), moving=new Set();
+    const cornerID='LIB_F69_Drainer';
     let frame=0;
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     // Exclude concealed parts from both draw submission and raycasts. Leave
@@ -154,11 +155,24 @@
         if(!units.has(id))units.set(id,{value:0,target:0,parts:[],door:!!node.userData.door_leaf});
         // Source displacements are Blender XYZ. Hinge axes are already in viewer space.
         const angle=h?Math.sign(h[3])*Math.min(Math.abs(h[3]),86*Math.PI/180):m[6];
-        if(m && !angle && m[0] && m[1])units.get(id).diagonal=true;
+
         const delta=h?new api.Vector3().fromArray(h):new api.Vector3(m[0],m[2],-m[1]);
         units.get(id).parts.push({node,angle,position:node.position.clone(),rotation:node.quaternion.clone(),
           delta,
           axis:h?new api.Vector3(0,1,0):new api.Vector3(m[3],m[4],m[5])});
+      }
+      const tray=root.children.find(n=>n.userData.carousel_pivot);
+      if(tray){
+        // Index the carrier alongside its single front, irrespective of export order.
+        const corner=units.get(cornerID);
+        const front=corner.parts[0];
+        const [dx,dy]=front.node.userData.carousel_inset;
+        front.inset=new api.Vector3(dx,0,-dy);
+        corner.corner=true;
+        corner.direction=1;
+        corner.parts.push({node:tray,position:tray.position.clone(),rotation:tray.quaternion.clone(),
+          delta:front.delta,axis:front.axis,angle:front.angle});
+        interiors.push({ids:[cornerID],parts:[tray]});
       }
       for(const mesh of root.children){
         const id=mesh.userData.contactLeaf;
@@ -169,7 +183,11 @@
     }
     function pose(unit,value){
       unit.value=value;
-      for(const {node,angle,position,rotation,delta,axis} of unit.parts){
+      // 0 = flush, then retract into the missing quadrant. Stops 1, 2 and 3
+      // present the three loaded sectors. Reversals follow the same path.
+      const slide=unit.corner?Math.min(1,value/.25):0;
+      const turns=unit.corner && value<1?Math.max(0,(value-.25)/.75):value;
+      for(const {node,angle,position,rotation,delta,axis,inset} of unit.parts){
         const data=node.userData;
         if(data.curtain!=null){
           node.scale[data.side?'z':'x']=data.stack+(data.extended-data.stack)*value;
@@ -177,7 +195,10 @@
         }
         node.position.copy(position);
         if(angle){
-          node.position.sub(delta).applyAxisAngle(axis,angle*value).add(delta);
+          if(inset)node.position.addScaledVector(inset,slide);
+          const radians=angle*turns;
+          // Keep the exact closed position even when the leaf has a nonzero GLB offset.
+          if(radians)node.position.sub(delta).applyAxisAngle(axis,radians).add(delta);
           // A folding leaf rotates about the moving hinge on its neighbour.
           if(data.fold_parent){
             const base=unit.parts.find(p=>p.node.name===data.fold_parent);
@@ -191,7 +212,7 @@
             contact.updateMatrixWorld(true);
           }
           node.quaternion.copy(rotation);
-          node.rotateOnWorldAxis(axis,angle*value);
+          node.rotateOnWorldAxis(axis,radians);
         }else node.position.addScaledVector(delta,value);
         node.updateMatrixWorld(true);
       }
@@ -201,7 +222,8 @@
       let finished=false;
       for(const unit of moving){
         const t=unit.duration?Math.min(1,Math.max(0,(now-unit.start)/unit.duration)):1;
-        pose(unit,t===1?unit.target:unit.from+(unit.target-unit.from)*t*t*(3-2*t));
+        const eased=t*t*(3-2*t);
+        pose(unit,t===1?unit.target:unit.from+(unit.target-unit.from)*eased);
         if(t===1){moving.delete(unit);finished=true;}
       }
       contents();
@@ -213,10 +235,14 @@
       if(moving.size)frame=requestAnimationFrame(step);
     }
     function move(unit,target,start){
+      if(unit.corner && !target)unit.direction=1;
       unit.from=unit.value;
       unit.target=target;
       unit.start=start;
-      unit.duration=reduced.matches?0:(unit.diagonal?620:420)*Math.abs(target-unit.value);
+      const distance=Math.abs(target-unit.value);
+      unit.duration=reduced.matches?0:unit.corner?
+        Math.min(1480,(Math.min(target,unit.value)<1?800:580)*distance):
+        (unit.parts[0].node.name==='LIB_Yard_Gate'?1850:420)*distance;
       moving.add(unit);
       return start+unit.duration;
     }
@@ -225,7 +251,7 @@
       ['LIB_F74_Suite0','LIB_F74_Suite1'],['LIB_F74_Suite2','LIB_F74_Suite3'],
       ['LIB_F74_Junior0','LIB_F74_Junior1'],['LIB_F74_West','LIB_F74_Closet'],
       ['LIB_F69_Pan','LIB_F69_Bar1'],['LIB_F69_MW','boiler'],['Pantry0','Pantry1'],['LIB_F69_Oven','LIB_F69_Waste'],
-      ...['Oven','Waste'].flatMap(id=>['Drainer','Bowls'].map(other=>['LIB_F69_'+id,'LIB_F69_'+other]))
+      ['LIB_F69_Oven',cornerID],['LIB_F69_Waste',cornerID]
     ];
     function conflicts(a,b){
       return corners.some(group=>group.some(p=>a.startsWith(p) &&
@@ -235,7 +261,8 @@
       if(!window.VIEWER_READY)return;
       index();
       const unit=units.get(id);
-      if(!unit || (!unit.door && !unit.parts[0].node.userData.sash && window.HOUSE_ELECTRICAL_MODE?.active))return;
+      if(!unit || (!unit.door && !unit.parts[0].node.userData.sash &&
+        !id.startsWith('LIB_Yard_') && window.HOUSE_ELECTRICAL_MODE?.active))return;
       sheet(false);
       const now=performance.now();
       const target=unit.target?0:1;
@@ -265,7 +292,23 @@
       const unit=units.get(id);
       return unit?.door ? !unit.target : !!unit?.target;
     }
-    window.HOUSE_CABINETS={toggle,open,get busy(){return !!moving.size;}};
+    function canTurn(){
+      const unit=units.get(cornerID);
+      return !!unit?.corner && unit.value>=1 && !moving.has(unit)
+        && !window.HOUSE_ELECTRICAL_MODE?.active;
+    }
+    function turn(){
+      if(!canTurn())return;
+      const now=performance.now();
+      const unit=units.get(cornerID);
+      // The fourth sector is the facade itself, so shuttle between 1 and 3.
+      if(unit.value===3)unit.direction=-1;
+      if(unit.value===1)unit.direction=1;
+      move(unit,unit.value+unit.direction,now);
+      if(frame)cancelAnimationFrame(frame);
+      step(now);
+    }
+    window.HOUSE_CABINETS={toggle,open,turn,canTurn,get busy(){return !!moving.size;}};
     window.HOUSE_BOILER={toggle:()=>toggle('boiler'),get open(){return open('boiler')}};
   }
   setupCabinets();

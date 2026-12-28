@@ -4426,8 +4426,8 @@
     "license": "royalty_free",
     "bounds": [
       [
-        9.270000457763672,
-        9.730000495910645
+        9.14,
+        9.6
       ],
       [
         7.699999809265137,
@@ -4891,36 +4891,6 @@
     ]
   },
   {
-    "label": "F69_CoffeeCase",
-    "role": "interior",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": null,
-    "license": "project geometry",
-    "bounds": [
-      [
-        9.341,
-        9.774
-      ],
-      [
-        3.937,
-        4.567
-      ],
-      [
-        0.096,
-        0.87
-      ]
-    ],
-    "scale": [
-      1,
-      1,
-      1
-    ],
-    "objects": [
-      "LIB_F69_CoffeeCase"
-    ]
-  },
-  {
     "label": "F69_CoffeeTray",
     "role": "interior",
     "group": "Kitchen",
@@ -4967,8 +4937,8 @@
         4.6495
       ],
       [
-        0.35,
-        0.9532
+        0.5,
+        1.1032
       ]
     ],
     "scale": [
@@ -4997,8 +4967,8 @@
         4.58
       ],
       [
-        1.05,
-        1.45
+        1.2,
+        1.6
       ]
     ],
     "scale": [
@@ -6005,36 +5975,6 @@
     ]
   },
   {
-    "label": "F69_Waste",
-    "role": "moving_front",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": null,
-    "license": "project geometry",
-    "bounds": [
-      [
-        9.75,
-        10.21
-      ],
-      [
-        5.052,
-        5.693
-      ],
-      [
-        0.097,
-        0.656
-      ]
-    ],
-    "scale": [
-      1,
-      1,
-      1
-    ],
-    "objects": [
-      "LIB_F69_Waste"
-    ]
-  },
-  {
     "label": "F69_Dishwasher",
     "role": "moving_front",
     "group": "Kitchen",
@@ -6262,7 +6202,7 @@
       ],
       [
         0.0979,
-        0.328
+        0.478
       ]
     ],
     "scale": [
@@ -6291,7 +6231,7 @@
         4.61
       ],
       [
-        1.459,
+        1.609,
         2.8741
       ]
     ],
@@ -6321,8 +6261,8 @@
         4.634
       ],
       [
-        0.3508,
-        0.8532
+        0.5008,
+        1.0032
       ]
     ],
     "scale": [
@@ -6351,8 +6291,8 @@
         4.634
       ],
       [
-        1.0508,
-        1.4352
+        1.2008,
+        1.5852
       ]
     ],
     "scale": [
@@ -6572,276 +6512,6 @@
     ],
     "objects": [
       "LIB_F69_Store11"
-    ]
-  },
-  {
-    "label": "F69_DrainCase",
-    "role": "interior",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": null,
-    "license": "project geometry",
-    "bounds": [
-      [
-        9.6765,
-        10.382
-      ],
-      [
-        3.937,
-        5.05
-      ],
-      [
-        0.001,
-        0.87
-      ]
-    ],
-    "scale": [
-      1,
-      1,
-      1
-    ],
-    "objects": [
-      "LIB_F69_DrainCase"
-    ]
-  },
-  {
-    "label": "F69_BowlsTrack0",
-    "role": "moving_front",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": null,
-    "license": "project geometry",
-    "bounds": [
-      [
-        9.6786,
-        10.2853
-      ],
-      [
-        4.0883,
-        4.695
-      ],
-      [
-        0.121,
-        0.128
-      ]
-    ],
-    "scale": [
-      1,
-      1,
-      1
-    ],
-    "objects": [
-      "LIB_F69_BowlsTrack0"
-    ]
-  },
-  {
-    "label": "F69_BowlsTrack1",
-    "role": "moving_front",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": null,
-    "license": "project geometry",
-    "bounds": [
-      [
-        9.6807,
-        10.2832
-      ],
-      [
-        4.0904,
-        4.6929
-      ],
-      [
-        0.128,
-        0.135
-      ]
-    ],
-    "scale": [
-      1,
-      1,
-      1
-    ],
-    "objects": [
-      "LIB_F69_BowlsTrack1"
-    ]
-  },
-  {
-    "label": "F69_BowlsTrack2",
-    "role": "moving_front",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": null,
-    "license": "project geometry",
-    "bounds": [
-      [
-        9.6828,
-        10.281
-      ],
-      [
-        4.0925,
-        4.6907
-      ],
-      [
-        0.135,
-        0.142
-      ]
-    ],
-    "scale": [
-      1,
-      1,
-      1
-    ],
-    "objects": [
-      "LIB_F69_BowlsTrack2"
-    ]
-  },
-  {
-    "label": "F69_Bowls",
-    "role": "moving_front",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": null,
-    "license": "project geometry",
-    "bounds": [
-      [
-        9.4424,
-        10.3369
-      ],
-      [
-        4.0437,
-        4.9966
-      ],
-      [
-        0.097,
-        0.423
-      ]
-    ],
-    "scale": [
-      1,
-      1,
-      1
-    ],
-    "objects": [
-      "LIB_F69_Bowls"
-    ]
-  },
-  {
-    "label": "F69_DrainerTrack0",
-    "role": "moving_front",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": null,
-    "license": "project geometry",
-    "bounds": [
-      [
-        9.6786,
-        10.2853
-      ],
-      [
-        4.0883,
-        4.695
-      ],
-      [
-        0.449,
-        0.456
-      ]
-    ],
-    "scale": [
-      1,
-      1,
-      1
-    ],
-    "objects": [
-      "LIB_F69_DrainerTrack0"
-    ]
-  },
-  {
-    "label": "F69_DrainerTrack1",
-    "role": "moving_front",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": null,
-    "license": "project geometry",
-    "bounds": [
-      [
-        9.6807,
-        10.2832
-      ],
-      [
-        4.0904,
-        4.6929
-      ],
-      [
-        0.456,
-        0.463
-      ]
-    ],
-    "scale": [
-      1,
-      1,
-      1
-    ],
-    "objects": [
-      "LIB_F69_DrainerTrack1"
-    ]
-  },
-  {
-    "label": "F69_DrainerTrack2",
-    "role": "moving_front",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": null,
-    "license": "project geometry",
-    "bounds": [
-      [
-        9.6828,
-        10.281
-      ],
-      [
-        4.0925,
-        4.6907
-      ],
-      [
-        0.463,
-        0.47
-      ]
-    ],
-    "scale": [
-      1,
-      1,
-      1
-    ],
-    "objects": [
-      "LIB_F69_DrainerTrack2"
-    ]
-  },
-  {
-    "label": "F69_Drainer",
-    "role": "moving_front",
-    "group": "Kitchen",
-    "level": 1,
-    "source_url": null,
-    "license": "project geometry",
-    "bounds": [
-      [
-        9.4424,
-        10.3369
-      ],
-      [
-        4.0437,
-        4.9966
-      ],
-      [
-        0.428,
-        0.866
-      ]
-    ],
-    "scale": [
-      1,
-      1,
-      1
-    ],
-    "objects": [
-      "LIB_F69_Drainer"
     ]
   },
   {
@@ -9277,6 +8947,186 @@
       "L1_059_Library_3",
       "L1_059_Library_4",
       "L1_059_Library_5"
+    ]
+  },
+  {
+    "label": "F69_DrainCase",
+    "role": "interior",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.341,
+        10.382
+      ],
+      [
+        3.937,
+        5.05
+      ],
+      [
+        0.001,
+        0.87
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_DrainCase"
+    ]
+  },
+  {
+    "label": "F69_Drainer",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.367,
+        9.847
+      ],
+      [
+        4.5,
+        5.004
+      ],
+      [
+        0.118,
+        0.846
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Drainer"
+    ]
+  },
+  {
+    "label": "F69_Carousel",
+    "role": "interior",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.391,
+        10.329
+      ],
+      [
+        4.021,
+        4.959
+      ],
+      [
+        0.126,
+        0.712
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Carousel"
+    ]
+  },
+  {
+    "label": "F69_Waste",
+    "role": "moving_front",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.75,
+        9.771
+      ],
+      [
+        5.052,
+        5.693
+      ],
+      [
+        0.097,
+        0.656
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Waste"
+    ]
+  },
+  {
+    "label": "F69_Siphon",
+    "role": "interior",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        10.026,
+        10.321
+      ],
+      [
+        5.23,
+        5.474
+      ],
+      [
+        0.351,
+        0.78
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_Siphon"
+    ]
+  },
+  {
+    "label": "F69_SinkBin",
+    "role": "interior",
+    "group": "Kitchen",
+    "level": 1,
+    "source_url": null,
+    "license": "project geometry",
+    "bounds": [
+      [
+        9.803,
+        10.1125
+      ],
+      [
+        5.1805,
+        5.5795
+      ],
+      [
+        0.11,
+        0.438
+      ]
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "objects": [
+      "LIB_F69_SinkBin"
     ]
   }
 ]

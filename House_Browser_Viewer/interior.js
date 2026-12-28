@@ -97,6 +97,7 @@
       books.lathe(8701,9988,445,[[0,0],[60,0],[91,36],[90,40],[84,40],[56,8],[0,8]],sage,32);
       const accent=place(root,books.mesh(solid),'LIB_Coffee_Accent');
       accent.userData.label_uk='Книги й кераміка';
+      accent.userData.dining_stow=true;
     }
     else {upper(furnish);bathHooks(root,solid,mats);}
     windows(root,level,solid);
@@ -137,8 +138,8 @@
     }
     furnish('LIB_Kitchen_Oven_Housing_Shelf5',b=>{
       for(let i=0;i<3;i++){
-        b.jar(8832+182*i,4423,1850,69,210-i*19,[clay,sage,ivory][i]);
-        b.stack(8832+182*i,4423,2210,79,4,ivory);
+        b.jar(8832+182*i,4423,2000,69,210-i*19,[clay,sage,ivory][i]);
+        b.stack(8832+182*i,4423,2310,79,4,ivory);
       }
     },['LIB_F69_Tall']);
     const drawer=(id,build)=>furnish('LIB_F69_'+id,build,['LIB_F69_'+id]);
