@@ -194,18 +194,22 @@ const root = path.resolve(target);
     // Try a real pick and reversal on both touch and desktop, then cycle every
     // movable module without rendering ~30 animations in the smoke test.
     await aim([8.14,.72,-4.82],[9.75,.72,-4.82]);
-    assert.equal(await title(),'Сушка для тарілок');
+    assert.equal(await title(),'Кутова сушка');
     const home=await center('LIB_F69_Drainer');
-    const lower=await center('LIB_F69_Bowls');
+    const rotor=()=>page.evaluate(()=>VIEWER_TEST.models[1].getObjectByName('LIB_F69_Carousel').matrix.toArray());
+    const start=await rotor();
     assert.equal(await page.locator('#i-actions button').count(),1);
     await run();
-    const out=await center('LIB_F69_Drainer');
-    const offset=.78/Math.SQRT2;
-    assert(Math.abs(home[0]-out[0]-offset)<.001);
-    assert(Math.abs(home[2]-out[2]-offset)<.001);
-    assert.deepEqual(await center('LIB_F69_Bowls'),lower);
-    await shot('diagonal-drying');
+    const openFront=await center('LIB_F69_Drainer');
+    assert(openFront[2]>home[2]+.35 && openFront[0]>9.35);
+    assert.notDeepEqual(await rotor(),start);
+    await run('#i-actions button:has-text("Повернути на 90°")');
+    assert.notDeepEqual(await rotor(),start);
+    assert.notDeepEqual(await center('LIB_F69_Drainer'),openFront);
+    await shot('corner-carousel');
     await run();
+    await page.waitForFunction(()=>!HOUSE_CABINETS.busy);
+    assert.deepEqual(await rotor(),start);
     assert.deepEqual(await center('LIB_F69_Drainer'),home);
     await close();
     await page.emulateMedia({reducedMotion:'reduce'});
@@ -246,17 +250,18 @@ const root = path.resolve(target);
       ctrl.toggle('LIB_F69_Pan0');
       if(ctrl.open('LIB_F69_Bar10'))throw Error('Corner collision');
       ctrl.toggle('LIB_F69_Pan0');
-      for(const [first,second] of [['Drainer','Oven'],['Waste','Oven'],['Bowls','OvenBase']]){
+      for(const [first,second] of [['Drainer','Oven'],['Waste','Oven'],['Drainer','OvenBase']]){
         ctrl.toggle('LIB_F69_'+first);
         ctrl.toggle('LIB_F69_'+second);
         if(ctrl.open('LIB_F69_'+first))throw Error('Conflict '+first+' / '+second);
         ctrl.toggle('LIB_F69_'+second);
       }
       const waste='LIB_F69_Waste';
-      for(const id of ['LIB_F69_Drainer','LIB_F69_Bowls']){
+      {
+        const id='LIB_F69_Drainer';
         ctrl.toggle(waste);
         ctrl.toggle(id);
-        if(ctrl.open(waste)||!ctrl.open(id))throw Error('Sink base did not retract');
+        if(ctrl.open(waste)||!ctrl.open(id))throw Error('Sink door did not close');
         ctrl.toggle(waste);
         if(!ctrl.open(waste)||ctrl.open(id))throw Error('Corner did not retract');
         ctrl.toggle(waste);
@@ -282,13 +287,14 @@ const root = path.resolve(target);
         function assertPose(ok,what){if(!ok)throw Error(what+' '+id);}
       }
       // Check the original assemblies and the additional viewer mechanisms separately.
-      for(const id of ['Washer','Dryer','Curtain_0','LIB_Storage_Basket','ShowerFold','LIB_Sink_Access'])
+      for(const id of ['Washer','Dryer','Curtain_0','LIB_Storage_Basket','ShowerFold','LIB_Sink_Access',
+                       'LIB_Yard_Gate','LIB_Yard_Wicket'])
         if(!ground.delete(id))throw Error('Missing '+id);
       const sashes=[...ground.keys()].filter(k=>k.startsWith('LIB_Sash_'));
       if(sashes.length!==4 || ground.size-sashes.length!==25)throw Error('Ground mechanisms: '+ground.size);
       return checks.size;
     });
-    assert.equal(checked,29);
+    assert.equal(checked,28);
     const upper=await page.evaluate(()=>{
       const {models,Box3}=VIEWER_TEST, ctrl=HOUSE_CABINETS;
       const ids=new Set(), doors=new Set();
@@ -384,7 +390,7 @@ const root = path.resolve(target);
         const chairs=root.children.filter(n=>n.name.startsWith('LIB_Dining_Chair_')&&n.visible);
         if(chairs.length!==4)throw Error('Check guest seats');
         const leaf=new VIEWER_TEST.Box3().setFromObject(root.getObjectByName('LIB_Dining_Console_WingL'),true);
-        if(leaf.min.z< -9.43 || leaf.min.x<8.46 || leaf.max.x>9.29)throw Error('Check console rotation');
+        if(leaf.min.z< -9.43 || Math.abs(leaf.min.x-8.32)>.001 || Math.abs(leaf.max.x-9.12)>.001)throw Error('Check console rotation');
       });
       assert.notDeepEqual(await center('LIB_Dining_'+part+'_Top'),pt);
       await close();

@@ -11,8 +11,8 @@
   },
   {
     "path": "House_Library_Design.blend",
-    "bytes": 473344896,
-    "sha256": "65400197d02182275e1123b2c0b3362ffd8040c7829b286f97ed35c287885ff1"
+    "bytes": 466009026,
+    "sha256": "8b7e617a9eaef11280835e73f34540966953bfe50fe040b38bf0b5bb5e5d9652"
   },
   {
     "path": "Open_Library_Design.ps1",
@@ -746,8 +746,8 @@
   },
   {
     "path": "data/electrical_points.json",
-    "bytes": 35003,
-    "sha256": "e6f708eb216ab371211236a671a7e03954b491a54ea95151d97be9706681dca8"
+    "bytes": 35002,
+    "sha256": "5eb2c0a433f46cca04e70d41b88ecda4f4fad906aa7b4582979a3bdd9531f80f"
   },
   {
     "path": "data/extracted_walls.json",
@@ -771,8 +771,8 @@
   },
   {
     "path": "data/interior_F.json",
-    "bytes": 19085,
-    "sha256": "f3f0b9dc2c1c1488f10fb7603cb3750717948ddb453e47826dc583f8ae576275"
+    "bytes": 16706,
+    "sha256": "61228d3c9bbcf28f45874caf68599bcecb8105816eb7e9f2dab8853a0d980f49"
   },
   {
     "path": "data/library_audit.json",
@@ -801,8 +801,8 @@
   },
   {
     "path": "data/placements.json",
-    "bytes": 178032,
-    "sha256": "dd59154f9aefa90c6adfc3f0bc542c4d174f62e8c297b751790df1089a5f80d3"
+    "bytes": 175804,
+    "sha256": "08a0a282c3cc5bacb12eac2af64a19cefba2642f7eb1805998220d42e88afde2"
   },
   {
     "path": "data/plumbing_fixture_points.json",

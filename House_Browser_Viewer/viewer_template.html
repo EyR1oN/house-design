@@ -4165,6 +4165,10 @@ ju();El(1);window.VIEWER_TEST={Group:un,Texture:bt,DataTexture:Js,Box3:Zt,Ray:Vn
         const inverse = daily.rotation.clone().invert();
         hinges.push({...part, pivot, inverse, top: node.name === 'LIB_Dining_Leaf_Top'});
       } else if (node.name.startsWith('LIB_Dining_Console_')) {
+        // Register the moving hinges to the exported tabletop.
+        if (node.name === 'LIB_Dining_Console_Top') {
+          offset.copy(extended.position).sub(daily.position.clone().applyQuaternion(turn));
+        }
         if (data.gateleg_pivot) {
           part.pivot = new api.Vector3().fromArray(data.gateleg_pivot);
           part.inverse = daily.rotation.clone().invert();
@@ -4231,7 +4235,7 @@ ju();El(1);window.VIEWER_TEST={Group:un,Texture:bt,DataTexture:Js,Box3:Zt,Ray:Vn
     }
   }
   const turn = api.camera.quaternion.clone().setFromAxisAngle(new api.Vector3(0,1,0),Math.PI/2);
-  const offset = new api.Vector3(8.87,0,-9.56).sub(new api.Vector3(10.22,0,-8).applyQuaternion(turn));
+  const offset = new api.Vector3();
 
   function finish() {
     cancelAnimationFrame(animation);

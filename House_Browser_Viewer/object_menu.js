@@ -2,6 +2,7 @@
 (() => {
   const api=window.VIEWER_TEST, dim=window.HOUSE_DIMENSIONS, circuits=window.HOUSE_CIRCUITS;
   const wiring=window.HOUSE_WIRING;
+  const carousel='LIB_F69_Drainer';
   const canvas=api.renderer.domElement, body=document.body, $=id=>document.getElementById(id);
   const kinds={SOCKET:'Розетка',SWITCH:'Вимикач',PANEL:'Щиток',HOB_CONNECTION:'Підключення',
     LIGHT_POINT:'Світло',LOCAL:'Світло',FAN_POINT:'Вентиляція'};
@@ -87,7 +88,10 @@
       item.members=id?item.node.parent.children.filter(n=>n.userData.cabinet_group===id):[item.node];
       item.targets=item.members;
       item.name=label_uk;
-      if(motion){
+      if(item.node.userData.carousel_pivot || item.node.userData.carousel_case){
+        item.action='cabinet';
+        item.cabinet=carousel;
+      }else if(motion){
         item.action='cabinet';
         item.cabinet=id || item.node.name;
       }
@@ -104,7 +108,8 @@
     } else return;
     const appliance=item.node?.name.match(/^LIB_Laundry_(Washer|Dryer)_/)?.[1] ||
       ({LIB_F69_OvenBody:'LIB_F69_Oven',LIB_F69_DishBody:'LIB_F69_Dishwasher',
-        LIB_F69_MWBody:'LIB_F69_MW'})[item.node?.name];
+        LIB_F69_MWBody:'LIB_F69_MW',LIB_F69_SinkBin:'LIB_F69_Waste',LIB_F69_Siphon:'LIB_F69_Waste',
+        LIB_Yard_Pier2:'LIB_Yard_Gate',LIB_Yard_Pier3:'LIB_Yard_Gate',LIB_Yard_Pier1:'LIB_Yard_Wicket'})[item.node?.name];
     if(appliance){item.action='cabinet';item.cabinet=appliance;}
     if(item.part?.userData.install){
       item.targets=[item.part];item.name=item.t.caption;
@@ -291,6 +296,16 @@
         window.HOUSE_CABINETS.toggle(key);
         update();
       }).className='i-primary';
+      if(key===carousel && opened){
+        const spin=action('Повернути на 90°',()=>{
+          window.HOUSE_CABINETS.turn();
+          update();
+        });
+        spin.disabled=!window.HOUSE_CABINETS.canTurn();
+        // The crosshair moves from the front to the dishes as the corner opens.
+        // Keep the same primary action on the front, the case and the tray.
+        spin.dataset.shortcut='2';
+      }
       if(key==='LIB_F69_OvenBase' && opened && !window.HOUSE_CABINETS.busy)
         action('Зняти шухляду для доступу до розетки',()=>inspectOvenOutlet(node));
       if(key==='LIB_F69_Waste')action('Доступ до розетки посудомийки',()=>{
@@ -575,6 +590,7 @@
   }
   const shortcuts=[
     ['R','Розміри й траса під прицілом'],['Пробіл','Дія або світло'],['1 / 2','Ліва / права клавіша'],
+    ['2','Повернути відкриту карусель'],
     ['Z','Розміри'],['T','Траса точки'],['C','Чистові / чорнові'],['X','Закрити картку'],
     ['B','Меблі'],['V','Проводка поверху'],['G','Сантехніка'],['N','День / ніч'],['P','Прогулянка / вихід'],
     ['M','Рулетка · Пробіл для точки'],['WASD','Рух'],['Q / E','Поворот'],['Esc / F','Курсор / огляд']
@@ -613,7 +629,9 @@
       const item=aim();
       if(!item?.action && !item?.device)return;
       const keys=item.device?circuits.controls(item.device):[];
-      const action=keys.length>1?'1 / 2 · клавіші':item.action || keys.length?'Пробіл · дія':'R · розміри й траса';
+      const action=item.cabinet===carousel?
+        (window.HOUSE_CABINETS.open(carousel)?'Пробіл · закрити　2 · повернути':'Пробіл · відкрити'):
+        keys.length>1?'1 / 2 · клавіші':item.action || keys.length?'Пробіл · дія':'R · розміри й траса';
       tip.textContent=item.name+'　'+action;
       tip.hidden=false;
     },140);
@@ -676,7 +694,7 @@
     }
     const i=code==='Digit2'?1:code==='Digit1'?0:item.index || 0;
     if(!same)select(item);
-    const action=actions.children[i];
+    const action=code==='Space' && item.cabinet===carousel?actions.querySelector('.i-primary'):actions.children[i];
     if(action)action.click();
     else if(code!=='Space')feedback('Немає такої клавіші');
   });

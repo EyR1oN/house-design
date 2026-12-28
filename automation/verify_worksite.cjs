@@ -64,10 +64,32 @@ const path=require('node:path');
    const blocked=await p.evaluate(()=>{
      const check=HOUSE_WALK.positionAllowed;
      const bad=[];
-     for(let i=0;i<=133;i++){
+     const a=VIEWER_TEST,root=a.models[1];
+     const box=k=>new a.Box3().setFromObject(root.getObjectByName('LIB_Yard_'+k),true);
+     const paved=box('Walk'),grass=box('Lawn');
+     if(Math.abs(paved.max.x-15.3)>.001 || Math.abs(paved.min.x-5.3)>.001||
+        Math.abs(paved.max.z-3.8)>.001 || Math.abs(grass.min.z+16.2)>.001||
+        Math.abs(paved.min.z+6.1)>.001||paved.min.z!==grass.max.z||
+        Math.abs((paved.max.x-paved.min.x)*(paved.max.z-grass.min.z)-200)>.001||
+        paved.max.x!==grass.max.x||paved.min.x!==grass.min.x)bad.push('plot');
+     if(root.children.some(o=>/^LIB_Yard_(Entry|Seat|Side|Border|Back|Terrace)$/.test(o.name)))bad.push('decor');
+     const car=box('Elantra'),side=box('Right');
+     if(Math.abs(car.max.z-car.min.z-4.505)>.001 || Math.abs(car.max.y-car.min.y-1.48)>.001 ||
+       side.min.x-car.max.x<1 || car.min.x-10.937<1 || car.min.z< -6.10)bad.push('parking');
+     if(check(13.1,-3,-.48)!==null || check(15.13,-6,-.48)!==null)bad.push('solid obstacles');
+     for(let i=-20;i<=168;i++){
        const z=1-i*.1;
-       if(check(12.48,z,-.48)===null)bad.push(z);
+       if(check(11.55,z,-.48)===null || check(14.62,z,-.48)===null)bad.push(z);
      }
+     const gate='LIB_Yard_Gate',wicket='LIB_Yard_Wicket',c=HOUSE_CABINETS;
+     if(check(13.1,3.44,-.48)!==null || check(6.92,3.65,-.48)!==null)bad.push('closed');
+     c.toggle(gate);
+     c.toggle(wicket);
+     if(box('Gate').max.x>box('Pier2').max.x || box('Gate').min.x<box('Pier1').max.x ||
+       box('Gate').intersectsBox(box('Wicket')) || check(6.92,3.65,-.48)===null ||
+       check(13.1,3.44,-.48)===null)bad.push('opened');
+     c.toggle(wicket);
+     c.toggle(gate);
      for(let i=0;i<30;i++){
        if(check(12.48-.1*i,-12.93,-.48)===null)bad.push(i);
      }

@@ -35,7 +35,7 @@ def geometry(level, accents, night_accents, layout=None):
                           offset=view.get('byteOffset', 0) + a.get('byteOffset', 0),
                           strides=(view.get('byteStride', width * dtype.itemsize), dtype.itemsize))
 
-    def visit(index, parent):
+    def visit(index, parent, extra_seat=False):
         node = doc['nodes'][index]
         name = node.get('name', '')
         # Do not bake a permanent floor shadow for movable passage doors.
@@ -55,7 +55,9 @@ def geometry(level, accents, night_accents, layout=None):
                 if layout != 'daily':
                     return
             elif layout == 'guests':
-                node = dict(node, **data['dining_guest'])
+                if 'dining_extra' in data and not extra_seat:
+                    yield from visit(index, parent, True)
+                node = dict(node, **data['dining_extra' if extra_seat else 'dining_guest'])
             elif layout == 'folded' and not console:
                 return
         if 'matrix' in node:
